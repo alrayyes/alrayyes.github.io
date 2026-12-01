@@ -64,6 +64,10 @@ skips `test`, for example. GitHub counts a job skipped this way as passing,
 so every required check still reports. `commits`, the secret scan, and the
 title check always run. Touching `ci.yml` itself runs everything.
 
+Every job that waits for `changes` could be skipped by its failure, and
+GitHub counts a skipped required check as a success. So when `changes` doesn't
+succeed, those jobs run and fail.
+
 `audit` fails a pull request only on advisories the change adds over its base,
 so a newly published advisory doesn't turn unrelated pull requests red. A
 scheduled or manual run has no base to compare with, so it skips the gate and
