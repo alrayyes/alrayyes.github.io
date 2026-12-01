@@ -33,7 +33,9 @@ jobs:
   # secret scan are never filtered, and `workflow_dispatch` runs everything.
   # So does a push: a deploy replaces the whole site, and the test, coverage
   # and Lighthouse reports come from the test, lighthouse and reports jobs,
-  # so a deploy that skipped them would delete them.
+  # so a deploy that skipped them would delete them. The skip cuts both ways:
+  # a job that needs this one also runs, and fails, when this one doesn't
+  # succeed, or the skip would let a broken run merge.
   changes:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -60,10 +62,15 @@ jobs:
           fi
   lint:
     needs: changes
-    if: needs.changes.outputs.site == 'true'
+    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.site == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - name: changes didn't succeed
+        if: needs.changes.result != 'success'
+        run: |
+          echo "::error::the changes job didn't succeed, so nothing says this job isn't needed"
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -81,10 +88,15 @@ jobs:
 
   audit:
     needs: changes
-    if: needs.changes.outputs.deps == 'true'
+    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.deps == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - name: changes didn't succeed
+        if: needs.changes.result != 'success'
+        run: |
+          echo "::error::the changes job didn't succeed, so nothing says this job isn't needed"
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -105,22 +117,32 @@ jobs:
   # Semgrep Registry ruleset, no paid tier or account needed.
   security:
     needs: changes
-    if: needs.changes.outputs.security == 'true'
+    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.security == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     container:
       image: semgrep/semgrep@sha256:51c9f53a4fce0d55e9abd08d7b96968654248a4b1122e77f20e0a49c0072446c # 1.175.1
     steps:
+      - name: changes didn't succeed
+        if: needs.changes.result != 'success'
+        run: |
+          echo "::error::the changes job didn't succeed, so nothing says this job isn't needed"
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: semgrep
         run: semgrep scan --config auto --error
 
   test:
     needs: changes
-    if: needs.changes.outputs.site == 'true'
+    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.site == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - name: changes didn't succeed
+        if: needs.changes.result != 'success'
+        run: |
+          echo "::error::the changes job didn't succeed, so nothing says this job isn't needed"
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -200,7 +222,7 @@ jobs:
   # `reports`, which needs every shard: it never ships without them.
   lighthouse:
     needs: changes
-    if: needs.changes.outputs.site == 'true'
+    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.site == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -208,6 +230,11 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4]
     steps:
+      - name: changes didn't succeed
+        if: needs.changes.result != 'success'
+        run: |
+          echo "::error::the changes job didn't succeed, so nothing says this job isn't needed"
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -276,13 +303,18 @@ jobs:
   # when that catalogue should change.
   storybook:
     needs: changes
-    if: needs.changes.outputs.site == 'true'
+    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.site == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       FD_REF: 18adff570dc3d3bb9825c931595ebdc1f0cd0171
       STORYBOOK_DISABLE_TELEMETRY: "1"
     steps:
+      - name: changes didn't succeed
+        if: needs.changes.result != 'success'
+        run: |
+          echo "::error::the changes job didn't succeed, so nothing says this job isn't needed"
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
@@ -338,10 +370,15 @@ jobs:
   # comment for why they're split out.
   prose:
     needs: changes
-    if: needs.changes.outputs.prose == 'true'
+    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.prose == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - name: changes didn't succeed
+        if: needs.changes.result != 'success'
+        run: |
+          echo "::error::the changes job didn't succeed, so nothing says this job isn't needed"
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:

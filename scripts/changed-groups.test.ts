@@ -28,6 +28,7 @@ describe("changed-groups.sh", () => {
     "src/lib/themePreference.ts",
     "public/CNAME",
     "tests/layout.spec.ts",
+    "scripts/ci-gates.test.ts",
     "astro.config.mjs",
     "tsconfig.json",
     "package.json",

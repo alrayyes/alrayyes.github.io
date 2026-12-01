@@ -23,7 +23,7 @@ while IFS= read -r file; do
   # test job is what runs that test. So do the scripts the test job runs to
   # assemble the published reports.
   case "$file" in
-    scripts/changed-groups.* | scripts/assemble-reports.* | scripts/lighthouse.* | scripts/lighthouse-shard.* | \
+    scripts/changed-groups.* | scripts/ci-gates.test.ts | scripts/assemble-reports.* | scripts/lighthouse.* | scripts/lighthouse-shard.* | \
       scripts/assemble-storybook.* | scripts/render-stories.* | scripts/story-exports.* | \
       scripts/storybook-* | .storybook/* | \
       src/* | public/* | tests/* | astro.config.mjs | tsconfig.json | package.json | bun.lock | \
