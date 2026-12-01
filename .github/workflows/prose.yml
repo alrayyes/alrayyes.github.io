@@ -11,6 +11,8 @@ on:
     paths:
       - "**/*.md"
       - .vale.ini
+      - scripts/vale.sh
+      - .github/vale/**
       - .ltex.json
       - styles/**
       - .github/workflows/prose.yml
@@ -18,6 +20,8 @@ on:
     paths:
       - "**/*.md"
       - .vale.ini
+      - scripts/vale.sh
+      - .github/vale/**
       - .ltex.json
       - styles/**
       - .github/workflows/prose.yml
@@ -32,7 +36,6 @@ concurrency:
 
 env:
   LEFTHOOK: "0"
-  VALE_VERSION: v3.17.1
 
 jobs:
   mechanics:
@@ -48,13 +51,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version: "1.26"
-      - name: Install Vale
-        env:
-          GOTOOLCHAIN: auto
-        run: go install github.com/errata-ai/vale/v3/cmd/vale@${{ env.VALE_VERSION }}
       - name: Vale
         env:
           VALE_REPORT: vale.txt

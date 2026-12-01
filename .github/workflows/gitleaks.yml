@@ -36,7 +36,7 @@ jobs:
       - name: Install gitleaks
         # The module's import path is zricethezav/gitleaks; gitleaks/gitleaks
         # is only where the repository lives on GitHub. No project Go
-        # toolchain here either — same vehicle-only install as Vale's.
+        # toolchain here either — a vehicle-only install.
         run: go install github.com/zricethezav/gitleaks/v8@${{ env.GITLEAKS_VERSION }}
       # Scoped to branches and tags rather than every ref: GitHub keeps a
       # permanent refs/pull/<n>/head per pull request, which a rewritten
