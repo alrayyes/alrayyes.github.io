@@ -77,3 +77,10 @@ test("a failed grouping script fails the step", () => {
   });
   expect(runDiffStep("true", cwd).exitCode).not.toBe(0);
 });
+
+// The gated jobs now run on a cancelled run too, so `always()` would let build
+// start on a superseded one.
+test("build doesn't start on a cancelled run", () => {
+  expect(jobs.build?.if).toContain("!cancelled()");
+  expect(jobs.build?.if).not.toContain("always()");
+});

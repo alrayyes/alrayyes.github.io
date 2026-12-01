@@ -424,13 +424,14 @@ jobs:
   # on main ships nothing.
   #
   # A job that needs a skipped job is skipped too, so the gates can't simply
-  # be `needs`: a docs-only push would skip the build. `always()` lets a
+  # be `needs`: a docs-only push would skip the build. `!cancelled()` lets a
   # skipped gate through, and the two `contains` checks still stop a failed
-  # or cancelled one.
+  # or cancelled one. Not `always()`: the gates run on a cancelled run, so
+  # build would start on a superseded one.
   build:
     needs: [lint, audit, security, test, lighthouse, reports, storybook, prose]
     if: >-
-      always() && github.event_name != 'pull_request'
+      !cancelled() && github.event_name != 'pull_request'
       && !contains(needs.*.result, 'failure')
       && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-24.04
