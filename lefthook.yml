@@ -181,6 +181,9 @@ pre-push:
         - ".prettierignore"
         - ".markdownlint-cli2.yaml"
 
+    - name: test-secret-scan
+      run: ./scripts/test-secret-scan.sh
+
     - name: sort-package-json
       run: bun run sort-package-json:check
       glob:
