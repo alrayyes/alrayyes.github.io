@@ -32,7 +32,7 @@ jobs:
           fetch-depth: 0
       # Here, not in ci.yml: this job is never filtered out by what changed.
       - name: the secret scan reads a pull request's commits
-        run: ./scripts/test-secret-scan.sh && shellcheck scripts/test-secret-scan.sh
+        run: ./scripts/test-secret-scan.sh && shellcheck scripts/test-secret-scan.sh scripts/fail-on-git-error.sh
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.26"
