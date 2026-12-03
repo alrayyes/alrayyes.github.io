@@ -32,7 +32,7 @@ jobs:
           fetch-depth: 0
       # Here, not in ci.yml: this job is never filtered out by what changed.
       - name: the secret scan reads a pull request's commits
-        run: ./scripts/test-secret-scan.sh && shellcheck scripts/test-secret-scan.sh
+        run: ./scripts/test-secret-scan.sh && shellcheck scripts/test-secret-scan.sh scripts/fail-on-git-error.sh
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.26"
@@ -46,4 +46,8 @@ jobs:
       # history would still leave pointing at pre-rewrite commits. HEAD, because
       # a pull request is checked out as a detached merge commit that no branch
       # or tag reaches.
-      - run: gitleaks git --redact --no-banner --log-opts="HEAD --branches --tags" .
+      # remerge shows what a merge resolution itself added, which plain `git log -p`
+      # leaves out. It writes temporary git objects, so the checkout has to stay
+      # writable. An octopus merge gets no remerge diff, so it isn't read. gitleaks
+      # exits 0 when git fails under it, so fail-on-git-error.sh fails the step.
+      - run: ./scripts/fail-on-git-error.sh gitleaks git --redact --no-banner --log-opts="HEAD --branches --tags --diff-merges=remerge" .
