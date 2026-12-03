@@ -30,6 +30,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+      # Here, not in ci.yml: this job is never filtered out by what changed.
+      - name: the secret scan reads a pull request's commits
+        run: ./scripts/test-secret-scan.sh && shellcheck scripts/test-secret-scan.sh
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.26"
@@ -40,5 +43,7 @@ jobs:
         run: go install github.com/zricethezav/gitleaks/v8@${{ env.GITLEAKS_VERSION }}
       # Scoped to branches and tags rather than every ref: GitHub keeps a
       # permanent refs/pull/<n>/head per pull request, which a rewritten
-      # history would still leave pointing at pre-rewrite commits.
-      - run: gitleaks git --redact --no-banner --log-opts="--branches --tags" .
+      # history would still leave pointing at pre-rewrite commits. HEAD, because
+      # a pull request is checked out as a detached merge commit that no branch
+      # or tag reaches.
+      - run: gitleaks git --redact --no-banner --log-opts="HEAD --branches --tags" .
