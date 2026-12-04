@@ -14,14 +14,6 @@
         "best-practices": 99
       }
     },
-    "pipeline-analytics": {
-      "pages": 22,
-      "scores": {
-        "performance": 94,
-        "accessibility": 100,
-        "best-practices": 100
-      }
-    },
     "scaffold-astro-site": {
       "pages": 6,
       "scores": {
