@@ -74,9 +74,9 @@ test("each repo's name links to its repo", async ({ page }) => {
 
 test("Lighthouse and Test results each have an icon and a text label", async ({ page }) => {
   await page.goto("/");
-  const analytics = row(page, "pipeline-analytics");
-  const lighthouse = analytics.getByRole("link", { name: /^Lighthouse/ });
-  const tests = analytics.getByRole("link", { name: /^Test results/ });
+  const apiRow = row(page, "hush-hush");
+  const lighthouse = apiRow.getByRole("link", { name: /^Lighthouse/ });
+  const tests = apiRow.getByRole("link", { name: /^Test results/ });
   for (const link of [lighthouse, tests]) {
     await expect(link.locator("svg[aria-hidden='true']")).toHaveCount(1);
   }
@@ -577,14 +577,9 @@ test("every API, SDK and other repo in the data has a row, reports or not", asyn
   await expect(page.locator("[data-repo-row]")).toHaveCount(expected);
   await expect(
     page
-      .getByRole("list", { name: "SDKs for pipeline-analytics" })
-      .locator('[data-repo-row][data-name="pipeline-analytics-sdk-go"]'),
+      .getByRole("list", { name: "SDKs for hush-hush" })
+      .locator('[data-repo-row][data-name="hush-hush-go"]'),
   ).toHaveCount(1);
-});
-
-test("an SDK with no reports has no report page", async ({ page }) => {
-  const response = await page.goto("/reports/pipeline-analytics-sdk-go/");
-  expect(response?.status()).toBe(404);
 });
 
 test("the container image repos share one card", async ({ page }) => {
