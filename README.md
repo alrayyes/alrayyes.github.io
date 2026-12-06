@@ -81,7 +81,7 @@ bun run test:e2e              # playwright, against the built site
 bun run lint                  # biome check ., the check-only form
 bun run format                # biome check --write ., the fixer
 
-bun run format:check          # prettier --check (md/yml/astro), add --write to fix
+bun run format:check          # biome format (md/yml) and prettier --check (.astro)
 bun run lint:md
 bun run lint:prose            # vale
 bun run lint:mechanics        # ltex-cli-plus
