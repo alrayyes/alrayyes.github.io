@@ -9,7 +9,7 @@
     "check": "astro check",
     "dev": "astro dev",
     "format": "biome check --write .",
-    "format:check": "prettier --check \"**/*.{md,yml,yaml,astro}\"",
+    "format:check": "biome format . && prettier --check \"**/*.astro\"",
     "lighthouse": "./scripts/lighthouse.sh",
     "lint": "biome check .",
     "lint:md": "markdownlint-cli2",
