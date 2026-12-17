@@ -46,7 +46,7 @@
           "pattern": "^https://"
         },
         "language": {
-          "description": "What the repo is written in, shown on its report page. Leave it out for a repo with no code.",
+          "description": "What the repo is written in, no page shows it now. Leave it out for a repo with no code.",
           "type": "string",
           "minLength": 1
         },

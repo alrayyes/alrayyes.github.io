@@ -1,6 +1,11 @@
 ---
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
-import { CATEGORY_LABELS, COLUMNS, coveragePill } from "../lib/repoColumns";
+import {
+  CATEGORY_LABELS,
+  COLUMNS,
+  coveragePill,
+  testsPill,
+} from "../lib/repoColumns";
 import type { DirectoryRow } from "../lib/repoDirectory";
 import { licenceLabel, lowestScore } from "../lib/repoDirectory";
 import { bandLabel, scoreBand } from "../lib/reportDirectory";
@@ -24,7 +29,7 @@ const TestsTag = row.testsHref ? "a" : "span";
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
 const CoverageTag = row.coverage ? "a" : "div";
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
-const broken = totals ? totals.failed + totals.errors : 0;
+const testsPillView = totals ? testsPill(totals, row.name) : undefined;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
 const coverage = row.coveragePercent;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
@@ -171,21 +176,16 @@ const slot = "hidden @3xl:block";
           <TestsTag
             href={row.testsHref}
             data-tests-pill
-            data-band={broken === 0 ? "green" : "red"}
+            data-band={testsPillView?.band}
             class:list={[
               "inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-full border px-2.5 text-xs font-semibold whitespace-nowrap tabular-nums",
               row.testsHref && "hover:underline",
-              broken === 0 ? pillBand.green : pillBand.red,
+              testsPillView && pillBand[testsPillView.band],
             ]}
           >
             <span class="@3xl:sr-only">Tests </span>
-            {broken === 0 ? `✓ ${totals.tests}` : `${broken} failed`}
-            <span class="sr-only">
-              {" "}
-              {broken === 0
-                ? `${totals.tests} tests in ${row.name}, all passing`
-                : `${broken} failed of ${totals.tests} tests in ${row.name}`}
-            </span>
+            {testsPillView?.label}
+            <span class="sr-only"> {testsPillView?.description}</span>
           </TestsTag>
         </li>
       ) : (
@@ -195,7 +195,10 @@ const slot = "hidden @3xl:block";
         <li class="min-w-32 @3xl:min-w-0">
           <CoverageTag
             href={row.coverage}
-            class="flex min-h-9 items-center gap-2 rounded-md px-1 text-xs font-semibold text-slate-800 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:text-slate-100"
+            class:list={[
+              "flex min-h-9 items-center gap-2 rounded-md px-1 text-xs font-semibold text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:text-slate-100",
+              row.coverage && "hover:underline",
+            ]}
           >
             <span class="@3xl:sr-only">Coverage</span>
             <span

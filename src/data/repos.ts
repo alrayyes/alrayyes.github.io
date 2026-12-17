@@ -12,7 +12,7 @@ export interface OtherRepo {
   name: string;
   kind: string;
   repo: string;
-  // What it is written in, shown on its report page.
+  // What it is written in, no page shows it now.
   language?: string;
   // Its API reference, or its README where it has no code API.
   docs?: string;

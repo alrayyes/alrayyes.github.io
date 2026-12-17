@@ -1,5 +1,5 @@
 // Reads each repo's published JUnit files and writes the summed totals to
-// src/data/tests.json, which the front page's rows and the report page show.
+// src/data/tests.json, which the front page's rows show.
 // The `build` job in ci.yml runs it just before `bun run build`, at build time
 // so the page stays plain HTML. The copy in git is a seed so a local build and
 // the tests stay off the network.
@@ -7,7 +7,7 @@
 // The catalogue's `reports.tests` is one URL, and it is either a JUnit file or
 // the repo's tests folder. For a folder, the pipeline's index page links every
 // `.xml` file in it (forge-dashboard has unit.xml and e2e.xml), so the totals
-// sum them all and `files` keeps their URLs for the report page's Raw files.
+// sum them all and `files` keeps their URLs for the row's Raw files.
 //
 // A lookup that fails keeps that repo's previous value, and when every lookup
 // fails the file is left alone. A repo whose files hold no JUnit gets no value.

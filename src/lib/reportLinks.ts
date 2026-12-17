@@ -6,7 +6,7 @@ export interface Reports {
   tests?: string;
   coverage?: string;
   coverageXml?: string;
-  // What wrote the HTML coverage report, so the report page can name it.
+  // What wrote the HTML coverage report. No page shows it now.
   coverageTool?: CoverageTool;
 }
 

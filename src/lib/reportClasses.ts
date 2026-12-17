@@ -1,4 +1,4 @@
-// The Tailwind classes the repo report page shares between its cards. Whole
+// The Tailwind classes the repo report pages share between its cards. Whole
 // class names, so Tailwind finds them when it scans the source.
 
 export const barColour = {

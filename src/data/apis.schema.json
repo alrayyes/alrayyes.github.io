@@ -46,7 +46,7 @@
           "$ref": "#/$defs/url"
         },
         "coverageTool": {
-          "description": "What wrote the line-by-line coverage report at `coverage`, so the report page can name it. Leave it out when unsure.",
+          "description": "What wrote the line-by-line coverage report at `coverage`. No page shows it now. Leave it out when unsure.",
           "enum": ["go", "coverage.py", "phpunit", "genhtml"]
         }
       }
@@ -89,7 +89,7 @@
           "minLength": 1
         },
         "language": {
-          "description": "What the repo is written in, shown on its report page.",
+          "description": "What the repo is written in, no page shows it now.",
           "type": "string",
           "minLength": 1
         },
