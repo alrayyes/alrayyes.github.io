@@ -295,10 +295,13 @@ test("a directory with no index page still lists the reports the catalogue links
   await serveReports(page, { index: false });
   await page.goto("/reports/forge-dashboard/tests/");
   const tests = page.getByRole("region", { name: "Tests" });
-  await expect(tests.getByRole("link", { name: /Test results/ })).toHaveAttribute(
+  // The catalogue names the folder's JUnit files too (scripts/tests-repos.ts), so
+  // each one is linked and read.
+  await expect(tests.getByRole("link", { name: "Raw XML for e2e.xml" })).toHaveAttribute(
     "href",
-    "https://apis.ryankes.eu/forge-dashboard/reports/tests/",
+    "https://apis.ryankes.eu/forge-dashboard/reports/tests/e2e.xml",
   );
+  await expect(tests.getByRole("link", { name: "Raw XML for unit.xml" })).toBeVisible();
 });
 
 test("a tests folder with no index still shows the counts of the .xml file the catalogue names", async ({

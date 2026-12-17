@@ -5,6 +5,7 @@ import RepoReportHeader from "../../../components/RepoReportHeader.astro";
 import ReportSection from "../../../components/ReportSection.astro";
 import { apis } from "../../../data/apis";
 import { otherRepos } from "../../../data/repos";
+import { junitFiles } from "../../../data/tests";
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 import Layout from "../../../layouts/Layout.astro";
 import { filesOf } from "../../../lib/repoReportPage";
@@ -18,7 +19,7 @@ import { reportSections } from "../../../lib/reportsIndex";
 export function getStaticPaths() {
   // getStaticPaths runs outside this file's scope, so it can only use what it imports.
   const pages = Object.keys(import.meta.glob("/src/pages/**/*.astro"));
-  return reportSections({ pages, apis, others: otherRepos })
+  return reportSections({ pages, apis, others: otherRepos, junit: junitFiles })
     .filter((section) => filesOf(section, "Lighthouse").length > 0)
     .map((section) => ({
       params: { repo: section.name },
