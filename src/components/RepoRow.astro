@@ -1,6 +1,6 @@
 ---
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
-import { COLUMNS } from "../lib/repoColumns";
+import { CATEGORY_LABELS, COLUMNS, coveragePill } from "../lib/repoColumns";
 import type { DirectoryRow } from "../lib/repoDirectory";
 import { lowestScore } from "../lib/repoDirectory";
 import { bandLabel, scoreBand } from "../lib/reportDirectory";
@@ -17,21 +17,13 @@ interface Props {
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const { row, nested = false } = Astro.props;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
-const reports =
-  row.lighthouse || row.tests || row.coverage
-    ? `/reports/${row.name}/`
-    : undefined;
+const hasReports = Boolean(row.lighthouse || row.tests || row.coverage);
+// biome-ignore lint/correctness/noUnusedVariables: used in the template
+const reports = hasReports ? `/reports/${row.name}/` : undefined;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
 const coverage = row.coveragePercent;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
-const coverageBand =
-  coverage === undefined
-    ? undefined
-    : coverage >= 80
-      ? "green"
-      : coverage >= 50
-        ? "amber"
-        : "red";
+const coverageBand = coveragePill(coverage);
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
 const lowest = lowestScore(row.lighthouseScores);
 
@@ -41,20 +33,6 @@ const lowest = lowestScore(row.lighthouseScores);
 // below 48rem, and tests/target-size.spec.ts checks the widths that matter.
 // The OpenAPI and catalogue links are quiet text links, min-h-8 (32px), over
 // WCAG 2.5.8's 24px minimum. The buttons and pills are min-h-9 (36px).
-// The four categories in Lighthouse's own order, with a short visible label.
-// biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
-// biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
-const ringColour = {
-  green: "text-emerald-600 dark:text-emerald-400",
-  amber: "text-amber-500 dark:text-amber-400",
-  red: "text-red-600 dark:text-red-400",
-} as const;
-const categories = [
-  ["performance", "Performance", "Perf"],
-  ["accessibility", "Accessibility", "A11y"],
-  ["best-practices", "Best practices", "Practices"],
-  ["seo", "SEO", "SEO"],
-] as const;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const quiet =
   "inline-flex min-h-8 items-center gap-1 text-sm text-slate-600 underline underline-offset-2 hover:text-accent dark:text-slate-300 dark:hover:text-accent-dark";
@@ -73,14 +51,6 @@ const pillBand = {
 } as const;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
 const slot = "hidden @3xl:block";
-// biome-ignore lint/correctness/noUnusedVariables: used in the template
-const categoryShort = Object.fromEntries(
-  categories.map(([key, , short]) => [key, short]),
-);
-// biome-ignore lint/correctness/noUnusedVariables: used in the template
-const categoryName = Object.fromEntries(
-  categories.map(([key, name]) => [key, name]),
-);
 ---
 
 <li
@@ -210,12 +180,12 @@ const categoryName = Object.fromEntries(
             <span class="@3xl:sr-only">Lighthouse </span>
             {lowest.score}%
             <span class="font-normal">
-              {categoryShort[lowest.category] ?? lowest.category}
+              {CATEGORY_LABELS[lowest.category]?.short ?? lowest.category}
             </span>
             <span class="sr-only">
               {" "}
               is the lowest score of {row.name}:{" "}
-              {categoryName[lowest.category] ?? lowest.category},{" "}
+              {CATEGORY_LABELS[lowest.category]?.name ?? lowest.category},{" "}
               {bandLabel(lowest.score)}
             </span>
           </a>
