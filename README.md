@@ -176,6 +176,15 @@ repo's report page. The numbers are as of the last site build. A failed lookup
 keeps the repo's previous value, and the copy in git is a seed. Run it by hand
 with `bun scripts/tests-repos.ts`.
 
+Per-page Lighthouse scores come from the manifest. `scripts/lighthouse-pages.ts`
+reads each repo's `manifest.json`, keeps one entry per page from its
+representative run, and takes the scores from that run's report JSON. It writes
+`src/data/lighthouse-pages.json`. A category with no score is left out, so no
+cell is a made-up 0. A repo with no manifest has no entry and its Lighthouse
+page keeps the live read. A failed lookup keeps the repo's previous rows, and
+the copy in git is a seed. Run it by hand with
+`bun scripts/lighthouse-pages.ts`.
+
 ## Reports
 
 [apis.ryankes.eu/reports](https://apis.ryankes.eu/reports/) lists every repo's

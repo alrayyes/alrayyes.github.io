@@ -1,0 +1,87 @@
+{
+  "repos": {
+    "forge-dashboard": [
+      {
+        "page": "/",
+        "html": "home.report.html",
+        "scores": {
+          "performance": 77,
+          "best-practices": 100
+        }
+      },
+      {
+        "page": "/changelog.html",
+        "html": "changelog.report.html",
+        "scores": {
+          "performance": 79,
+          "best-practices": 100
+        }
+      },
+      {
+        "page": "/insights.html",
+        "html": "insights.report.html",
+        "scores": {
+          "performance": 72,
+          "best-practices": 100
+        }
+      },
+      {
+        "page": "/issues.html",
+        "html": "issues.report.html",
+        "scores": {
+          "performance": 77,
+          "best-practices": 100
+        }
+      },
+      {
+        "page": "/login.html",
+        "html": "login.report.html",
+        "scores": {
+          "performance": 100,
+          "best-practices": 96
+        }
+      },
+      {
+        "page": "/settings.html",
+        "html": "settings.report.html",
+        "scores": {
+          "performance": 100,
+          "best-practices": 100
+        }
+      }
+    ],
+    "scaffold-astro-site": [
+      {
+        "page": "/404.html",
+        "html": "404.report.html",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        }
+      },
+      {
+        "page": "/index.html",
+        "html": "index.report.html",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        }
+      }
+    ],
+    "service-not-ready": [
+      {
+        "page": "/503.html",
+        "html": "503.report.html",
+        "scores": {
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100
+        }
+      }
+    ]
+  }
+}
