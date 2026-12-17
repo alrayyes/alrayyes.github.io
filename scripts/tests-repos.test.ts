@@ -4,17 +4,17 @@ import { buildTests, junitTotals, xmlLinks } from "./tests-repos";
 describe("junitTotals", () => {
   test("reads the root's totals when it has them", () => {
     const xml = `<?xml version="1.0"?><testsuites tests="5" failures="1" errors="2" skipped="1" time="1.5"><testsuite name="a"/></testsuites>`;
-    expect(junitTotals(xml)).toEqual({ tests: 5, failed: 1, errors: 2, skipped: 1 });
+    expect(junitTotals(xml)).toEqual({ tests: 5, failed: 1, errors: 2, skipped: 1, time: 1.5 });
   });
 
   test("counts the cases when the root carries no totals, as the page's junitSummary does", () => {
     const xml = `<testsuite name="bats">
-      <testcase name="a"/>
-      <testcase name="b"><failure message="x"/></testcase>
-      <testcase name="c"><skipped/></testcase>
+      <testcase name="a" time="0.25"/>
+      <testcase name="b" time="0.5"><failure message="x"/></testcase>
+      <testcase name="c" time="0.25"><skipped/></testcase>
       <testcase name="d"><error/></testcase>
     </testsuite>`;
-    expect(junitTotals(xml)).toEqual({ tests: 4, failed: 1, errors: 1, skipped: 1 });
+    expect(junitTotals(xml)).toEqual({ tests: 4, failed: 1, errors: 1, skipped: 1, time: 1 });
   });
 
   test("is nothing for text that isn't JUnit", () => {
@@ -35,8 +35,8 @@ describe("xmlLinks", () => {
 
 describe("buildTests", () => {
   const dir = "https://apis.ryankes.eu/a/reports/tests/";
-  const one = (tests: number) =>
-    `<testsuite tests="${tests}" failures="0" errors="0" skipped="0"/>`;
+  const one = (tests: number, time = 0) =>
+    `<testsuite tests="${tests}" failures="0" errors="0" skipped="0" time="${time}"/>`;
   const served =
     (pages: Record<string, string>) =>
     async (url: string): Promise<string> => {
@@ -49,8 +49,8 @@ describe("buildTests", () => {
       entries: [{ name: "a", tests: dir }],
       fetchText: served({
         [dir]: `<a href="unit.xml">u</a><a href="e2e.xml">e</a>`,
-        [`${dir}unit.xml`]: one(3),
-        [`${dir}e2e.xml`]: one(4),
+        [`${dir}unit.xml`]: one(3, 1.26),
+        [`${dir}e2e.xml`]: one(4, 2.1),
       }),
     });
     expect(snapshot).toEqual({
@@ -60,6 +60,7 @@ describe("buildTests", () => {
           failed: 0,
           errors: 0,
           skipped: 0,
+          time: 3.4,
           files: [`${dir}unit.xml`, `${dir}e2e.xml`],
         },
       },
@@ -77,13 +78,16 @@ describe("buildTests", () => {
       failed: 0,
       errors: 0,
       skipped: 0,
+      time: 0,
       files: [file],
     });
   });
 
   test("keeps a repo's previous value when its lookup fails", async () => {
     const previous = {
-      repos: { a: { tests: 9, failed: 0, errors: 0, skipped: 0, files: [`${dir}unit.xml`] } },
+      repos: {
+        a: { tests: 9, failed: 0, errors: 0, skipped: 0, time: 0, files: [`${dir}unit.xml`] },
+      },
     };
     const file = "https://apis.ryankes.eu/b/reports/tests/unit.xml";
     const snapshot = await buildTests({

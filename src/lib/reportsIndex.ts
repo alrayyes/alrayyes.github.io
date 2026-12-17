@@ -3,7 +3,7 @@
 // so the page itself only renders.
 import type { Api } from "../data/apis";
 import type { OtherRepo } from "../data/repos";
-import type { Reports } from "./reportLinks";
+import type { CoverageTool, Reports } from "./reportLinks";
 
 // A repo's JUnit file URLs by repo name, as scripts/tests-repos.ts found them.
 export type JunitFiles = Record<string, string[]>;
@@ -21,6 +21,10 @@ export interface RepoSection {
   name: string;
   kind: string;
   repo: string;
+  // What the repo is written in, and what wrote its HTML coverage report, as
+  // the catalogue records them.
+  language?: string;
+  coverageTool?: CoverageTool;
   files: ReportFile[];
 }
 
@@ -78,17 +82,26 @@ export function catalogueRepos(apis: Api[], junit: JunitFiles = {}): RepoSection
   const sections: RepoSection[] = [];
   for (const api of apis) {
     const entries = [
-      { name: repoName(api.repo), kind: "API", repo: api.repo, reports: api.reports },
+      {
+        name: repoName(api.repo),
+        kind: "API",
+        repo: api.repo,
+        language: api.language,
+        reports: api.reports,
+      },
       ...api.sdks.map((sdk) => ({
         name: repoName(sdk.repo),
         kind: "SDK",
         repo: sdk.repo,
+        language: sdk.language,
         reports: sdk.reports,
       })),
     ];
     for (const { reports, ...entry } of entries) {
       const files = reportFiles(reports, junit[entry.name]);
-      if (files.length > 0) sections.push({ ...entry, files });
+      if (files.length > 0) {
+        sections.push({ ...entry, coverageTool: reports?.coverageTool, files });
+      }
     }
   }
   return sections;
@@ -130,7 +143,7 @@ export function siteSection(pageFiles: string[]): RepoSection {
       group: "Tests",
       label: "Playwright report",
       format: "HTML",
-      href: `${reports}/tests/playwright/`,
+      href: `${reports}/tests/playwright/index.html`,
     },
     { group: "Coverage", label: "HTML view", format: "HTML", href: `${reports}/coverage/` },
     {
@@ -152,7 +165,13 @@ export function siteSection(pageFiles: string[]): RepoSection {
       href: `${reports}/lighthouse/${page}.report.html`,
     })),
   ];
-  return { name: "alrayyes.github.io", kind: "This site", repo: SITE_REPO, files };
+  return {
+    name: "alrayyes.github.io",
+    kind: "This site",
+    repo: SITE_REPO,
+    language: "TypeScript",
+    files,
+  };
 }
 
 // Every repo that publishes reports: this site, then the catalogue's APIs and
@@ -175,6 +194,8 @@ export function reportSections({
       name: other.name,
       kind: other.kind,
       repo: other.repo,
+      language: other.language,
+      coverageTool: other.reports.coverageTool,
       files: reportFiles(other.reports, junit[other.name]),
     })),
   ];

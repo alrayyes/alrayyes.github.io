@@ -43,7 +43,10 @@ An API or SDK entry can also carry `reports`: links to the Lighthouse,
 test-result and coverage reports (`lighthouse`, `tests`, `coverage`,
 `coverageXml`) that its repo publishes at
 `apis.ryankes.eu/<repo>/reports/` (this repo, being the user site, has no
-prefix: see Reports below). Add a key only once its URL returns 200.
+prefix: see Reports below). Add a key only once its URL returns 200. Name what
+wrote the HTML coverage report in `reports.coverageTool` (`go`, `coverage.py`,
+`phpunit` or `genhtml`), and a repo's `language` where it has code: the report
+page shows both.
 
 A repo that isn't an API, such as a scaffold, a Docker image or an action, goes
 in `src/data/repos.json`, validated by `src/data/repos.schema.json`, in the same
@@ -171,11 +174,11 @@ Test totals work the same way. `scripts/tests-repos.ts` reads each repo's
 `reports.tests`, which is either one JUnit file or the repo's tests folder. For
 a folder it takes every `.xml` its index page links (forge-dashboard has
 `unit.xml` and `e2e.xml`) and sums them, using the page's rules: the root's
-totals, or the test cases counted when the root has none. The sums and the file
-URLs go to `src/data/tests.json`, and each file appears under Raw files on the
-repo's report page. The numbers are as of the last site build. A failed lookup
-keeps the repo's previous value, and the copy in git is a seed. Run it by hand
-with `bun scripts/tests-repos.ts`.
+totals, or the test cases counted when the root has none. The sums, the run
+time in seconds and the file URLs go to `src/data/tests.json`, and each file
+appears under Raw files on the repo's report page. The numbers are as of the
+last site build. A failed lookup keeps the repo's previous value, and the copy
+in git is a seed. Run it by hand with `bun scripts/tests-repos.ts`.
 
 Per-page Lighthouse scores come from the manifest. `scripts/lighthouse-pages.ts`
 reads each repo's `manifest.json`, keeps one entry per page from its
@@ -196,8 +199,10 @@ updates it with the next deploy.
 
 Each repo has a page for its Lighthouse reports, at `/reports/<repo>/lighthouse/`,
 and one for its test results, at `/reports/<repo>/tests/`, and only for a report
-it publishes. `/reports/<repo>/` is an overview with the coverage links and a
-link to each of those pages. A report page opens the repo's directory in the
+it publishes. `/reports/<repo>/` is an overview: the language and a CI pill,
+Tests, Coverage and Lighthouse cards with the HTML report first, and a Raw
+files list last, each file with a line on its format, a link to it, View and
+Download. A report page opens the repo's directory in the
 browser, reads the file names from the index page its pipeline wrote there
 (GitHub Pages can't list a directory), and shows one row per audited page with
 its four scores as percentages, each with a ring and a band word (Good, Needs

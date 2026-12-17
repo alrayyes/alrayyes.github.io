@@ -119,6 +119,28 @@ describe("catalogueRepos", () => {
     expect(sections[1]?.files.map((f) => f.group)).toEqual(["Tests"]);
   });
 
+  test("carries each repo's language and its coverage tool from the catalogue", () => {
+    const sections = catalogueRepos([
+      api({
+        language: "Go",
+        reports: { coverage: `${base}/coverage/`, coverageTool: "go" },
+        sdks: [
+          {
+            language: "PHP",
+            repo: "https://github.com/alrayyes/svc-sdk-php",
+            license: "MIT",
+            badges: [],
+            reports: { coverage: `${base}/php/coverage/`, coverageTool: "phpunit" },
+          },
+        ],
+      }),
+    ]);
+    expect(sections.map((s) => [s.language, s.coverageTool])).toEqual([
+      ["Go", "go"],
+      ["PHP", "phpunit"],
+    ]);
+  });
+
   test("leaves out an API whose reports aren't published, and keeps its SDKs that are", () => {
     const sections = catalogueRepos([
       api({
@@ -171,7 +193,7 @@ describe("siteSection", () => {
     const hrefs = Object.fromEntries(section.files.map((f) => [f.label, f.href]));
     expect(hrefs["unit.xml"]).toBe("/reports/tests/unit.xml");
     expect(hrefs["playwright.xml"]).toBe("/reports/tests/playwright.xml");
-    expect(hrefs["Playwright report"]).toBe("/reports/tests/playwright/");
+    expect(hrefs["Playwright report"]).toBe("/reports/tests/playwright/index.html");
     expect(hrefs["HTML view"]).toBe("/reports/coverage/");
     expect(hrefs["coverage.xml"]).toBe("/reports/coverage/coverage.xml");
     expect(hrefs["lcov.info"]).toBe("/reports/coverage/lcov.info");

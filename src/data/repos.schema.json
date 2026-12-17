@@ -45,6 +45,11 @@
           "format": "uri",
           "pattern": "^https://"
         },
+        "language": {
+          "description": "What the repo is written in, shown on its report page. Leave it out for a repo with no code.",
+          "type": "string",
+          "minLength": 1
+        },
         "docs": {
           "description": "Where a visitor reads how to use the repo: its published API reference, or its README where it has no code API. Leave it out for a repo with nothing to read.",
           "type": "string",
