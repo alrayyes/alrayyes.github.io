@@ -9,7 +9,7 @@ A row's badge strip SHALL show each README badge in its own colours, and SHALL l
 #### Scenario: A repo with ci and coverage badges
 
 - **WHEN** a repo's README has a `ci`, a `coverage` and a `release` badge
-- **THEN** the strip shows only the release badge, and it has no grayscale or reduced opacity
+- **THEN** the strip shows only the release badge, and it has no grey filter or reduced opacity
 
 #### Scenario: The CI stat
 
