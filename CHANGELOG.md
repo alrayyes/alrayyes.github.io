@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.57.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.56.0...alrayyes.github.io-v0.57.0) (2026-12-17)
+
+
+### Features
+
+* **directory:** add a groups jump nav and cut the intro to one sentence ([#394](https://github.com/alrayyes/alrayyes.github.io/issues/394)) ([e98032d](https://github.com/alrayyes/alrayyes.github.io/commit/e98032d62145547e6aac85e79eb70caaa6c89a75))
+
 ## [0.56.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.55.0...alrayyes.github.io-v0.56.0) (2026-12-17)
 
 
