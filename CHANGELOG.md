@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.54.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.53.0...alrayyes.github.io-v0.54.0) (2026-12-17)
+
+
+### Features
+
+* **directory:** fixed-column full-width cards ([#389](https://github.com/alrayyes/alrayyes.github.io/issues/389)) ([9488d76](https://github.com/alrayyes/alrayyes.github.io/commit/9488d76fb2f5a205bb26dd1068b783ab842ae58d))
+
 ## [0.53.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.52.0...alrayyes.github.io-v0.53.0) (2026-12-17)
 
 
