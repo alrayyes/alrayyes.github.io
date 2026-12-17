@@ -21,8 +21,15 @@ one file SHALL have no button.
 
 #### Scenario: HTML test report
 
-- **WHEN** the repo's `reports.tests` is a folder
+- **WHEN** the repo's `reports.tests` is a link to an `.html` page
 - **THEN** the card has an "Open test report" link to it
+
+#### Scenario: Folder of JUnit files
+
+- **WHEN** the repo's `reports.tests` is a folder, which only lists JUnit
+  files, and the repo has more than one
+- **THEN** the card links "Results per test suite" and has no "Open test
+  report"
 
 #### Scenario: One JUnit file
 

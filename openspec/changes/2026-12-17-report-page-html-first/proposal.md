@@ -11,7 +11,8 @@ visitor meets XML before any report. Ryan approved the new page on 2026-12-17
 - `/reports/<repo>/` shows the language and a CI pill, then Tests,
   Coverage and Lighthouse cards, each only where the repo publishes it.
 - The Tests card gives the total, the outcome and the time, and "Open test
-  report" only where the repo has an HTML test report.
+  report" only where the catalogue links an `.html` test report (a folder
+  only lists JUnit files, so it does not count).
 - The Coverage card gives the percent and bar, names the tool that wrote the
   report and opens it.
 - A "Raw files" list comes last: every JUnit, Cobertura and LCOV file with

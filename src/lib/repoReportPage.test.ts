@@ -60,14 +60,22 @@ const withFiles = (files: RepoSection["files"]): RepoSection => ({ ...section, f
 describe("testReport", () => {
   test("opens the runner's HTML report when the repo publishes one", () => {
     const report = withFiles([
-      file("Tests", "Test results", "HTML", "https://x.test/svc/reports/tests/"),
+      file("Tests", "Test results", "HTML", "https://x.test/svc/reports/tests/index.html"),
       file("Tests", "unit.xml", "JUnit XML", "https://x.test/svc/reports/tests/unit.xml"),
     ]);
     expect(testReport(report)).toEqual({
       kind: "report",
       label: "Open test report",
-      href: "https://x.test/svc/reports/tests/",
+      href: "https://x.test/svc/reports/tests/index.html",
     });
+  });
+
+  test("a link to a folder of JUnit files is not a report", () => {
+    const folder = withFiles([
+      file("Tests", "Test results", "HTML", "https://x.test/svc/reports/tests/"),
+      file("Tests", "unit.xml", "JUnit XML", "https://x.test/svc/reports/tests/unit.xml"),
+    ]);
+    expect(testReport(folder)).toBeUndefined();
   });
 
   test("links the per-suite page where there is no HTML report and more than one JUnit file", () => {
@@ -138,7 +146,13 @@ describe("testsSummary", () => {
 
   test("counts failures and errors, and skips", () => {
     expect(testsSummary({ tests: 10, failed: 2, errors: 1, skipped: 3, time: 1 })?.text).toBe(
-      "tests, 2 failed, 1 errors, 3 skipped, in 1 s",
+      "tests, 2 failed, 1 error, 3 skipped, in 1 s",
+    );
+  });
+
+  test("says one error in the singular", () => {
+    expect(testsSummary({ tests: 5, failed: 0, errors: 1, skipped: 0, time: 0 })?.text).toBe(
+      "tests, 0 failed, 1 error",
     );
   });
 

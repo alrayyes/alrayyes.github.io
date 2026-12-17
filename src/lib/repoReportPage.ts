@@ -22,17 +22,18 @@ export interface TestReportAction {
   href: string;
 }
 
-// The one button the Tests card gets. The runner's own HTML report comes first.
-// Without one, a repo with several JUnit files links the page that reads them
+// The one button the Tests card gets. A runner's own HTML report comes first;
+// it is a link to an .html page. A link to a folder is only the index of the
+// JUnit files the pipeline wrote, so it doesn't count. Without a report, a repo with several JUnit files links the page that reads them
 // one by one. With one file or none there is nothing to open.
 export function testReport(
   section: RepoSection,
   name = section.name,
 ): TestReportAction | undefined {
   const tests = filesOf(section, "Tests");
-  const html = tests.find((file) => file.format === "HTML");
+  const html = tests.find((file) => file.format === "HTML" && file.href.endsWith(".html"));
   if (html) return { kind: "report", label: "Open test report", href: html.href };
-  if (tests.length > 1) {
+  if (tests.filter((file) => file.format === "JUnit XML").length > 1) {
     return { kind: "suites", label: "Results per test suite", href: `/reports/${name}/tests/` };
   }
   return undefined;
@@ -44,7 +45,10 @@ export function testsSummary(
 ): { count: string; text: string } | undefined {
   if (!totals || totals.tests <= 0) return undefined;
   const broken = totals.failed + totals.errors;
-  const outcome = broken === 0 ? "all passing" : `${totals.failed} failed, ${totals.errors} errors`;
+  const outcome =
+    broken === 0
+      ? "all passing"
+      : `${totals.failed} failed, ${totals.errors} ${totals.errors === 1 ? "error" : "errors"}`;
   const skipped = totals.skipped > 0 ? `, ${totals.skipped} skipped` : "";
   const time = totals.time > 0 ? `, in ${totals.time} s` : "";
   return {

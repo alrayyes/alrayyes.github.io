@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { expectNoAxeViolations } from "./axe";
 
 // The seed data in src/data stands in for what the build reads: forge-dashboard-sdk-go
-// publishes an HTML test report and go tool cover's HTML, hush-hush one JUnit file,
+// publishes go tool cover's HTML, forge-dashboard two JUnit files, hush-hush one JUnit file,
 // and the site its own LCOV file.
 const card = (page: import("@playwright/test").Page, name: string) =>
   page.getByRole("region", { name });
@@ -13,12 +13,15 @@ test("the header says what the repo is written in and whether CI passes", async 
   await expect(page.getByText("✓ CI passing")).toBeVisible();
 });
 
-test("a repo with an HTML test report gets an Open test report button for it", async ({ page }) => {
-  await page.goto("/reports/forge-dashboard-sdk-go/");
+test("a folder of JUnit files is not an HTML report, so a repo with several gets the per-suite page", async ({
+  page,
+}) => {
+  await page.goto("/reports/forge-dashboard/");
   const tests = card(page, "Tests");
-  await expect(tests.getByRole("link", { name: /^Open test report/ })).toHaveAttribute(
+  await expect(tests.getByRole("link", { name: /^Open test report/ })).toHaveCount(0);
+  await expect(tests.getByRole("link", { name: /^Results per test suite/ })).toHaveAttribute(
     "href",
-    "https://apis.ryankes.eu/forge-dashboard-sdk-go/reports/tests/",
+    "/reports/forge-dashboard/tests/",
   );
 });
 
