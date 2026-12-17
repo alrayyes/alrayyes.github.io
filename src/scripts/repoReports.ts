@@ -8,6 +8,7 @@ import type { LighthouseRow, LighthouseRun } from "../lib/reportDirectory";
 import {
   bandLabel,
   directoryLinks,
+  directoryOf,
   lighthouseRowsFromFiles,
   lighthouseRowsFromManifest,
   pageFromReport,
@@ -317,13 +318,30 @@ function staleNotice() {
   });
 }
 
+// The files in a report folder, from its index page. A folder with no index
+// still has the files the catalogue names, so a tests page reads those.
+async function listFiles(section: HTMLElement, dir: string, fallback: HTMLElement) {
+  try {
+    return directoryLinks(await fetchText(dir));
+  } catch (error) {
+    if (section.dataset.kind !== "tests") throw error;
+    const base = new URL(dir, location.href).href;
+    const named = [...fallback.querySelectorAll<HTMLAnchorElement>("a[href]")]
+      .map((link) => new URL(link.href, location.href))
+      .filter((url) => url.pathname.endsWith(".xml") && directoryOf(url.href) === base)
+      .map((url) => decodeURIComponent(url.pathname.slice(url.pathname.lastIndexOf("/") + 1)));
+    if (named.length === 0) throw error;
+    return named;
+  }
+}
+
 async function enhance(section: HTMLElement) {
   const dir = section.dataset.dir;
   const rows = section.querySelector<HTMLElement>("[data-rows]");
   const fallback = section.querySelector<HTMLElement>("[data-fallback]");
   if (!dir || !rows || !fallback) return;
   try {
-    const files = directoryLinks(await fetchText(dir));
+    const files = await listFiles(section, dir, fallback);
     if (section.dataset.kind === "lighthouse") {
       // A curated index may not link manifest.json though it sits beside the
       // reports. Then only the runs the index lists are published.
