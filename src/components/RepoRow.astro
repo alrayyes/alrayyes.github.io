@@ -1,11 +1,7 @@
 ---
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
-import {
-  CATEGORY_LABELS,
-  COLUMNS,
-  coveragePill,
-  testsPill,
-} from "../lib/repoColumns";
+import { CATEGORY_LABELS, COLUMNS } from "../lib/repoColumns";
+import { coveragePill, testsPill } from "../lib/repoColumns";
 import type { DirectoryRow } from "../lib/repoDirectory";
 import { licenceLabel, lowestScore } from "../lib/repoDirectory";
 import { bandLabel, scoreBand } from "../lib/reportDirectory";
@@ -22,8 +18,8 @@ interface Props {
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const { row, nested = false } = Astro.props;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
-const totals =
-  row.testTotals && row.testTotals.tests > 0 ? row.testTotals : undefined;
+const hasTests = (row.testTotals?.tests ?? 0) > 0;
+const totals = hasTests ? row.testTotals : undefined;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
 const TestsTag = row.testsHref ? "a" : "span";
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
