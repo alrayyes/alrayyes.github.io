@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.52.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.51.0...alrayyes.github.io-v0.52.0) (2026-12-17)
+
+
+### Features
+
+* read each repo's Lighthouse pages and scores from its manifest at build time ([#384](https://github.com/alrayyes/alrayyes.github.io/issues/384)) ([8c9e222](https://github.com/alrayyes/alrayyes.github.io/commit/8c9e222f0cbc7c758a05b03cc9a2c361bca2caf7))
+
 ## [0.51.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.50.0...alrayyes.github.io-v0.51.0) (2026-12-17)
 
 
