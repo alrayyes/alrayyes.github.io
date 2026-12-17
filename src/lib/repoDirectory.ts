@@ -195,13 +195,15 @@ export function directoryRows({
 const CATEGORY_ORDER = ["performance", "accessibility", "best-practices", "seo"];
 
 // The lowest score a repo has and the category it belongs to. A repo may have
-// one to three categories, so this never assumes four.
+// one to four categories, so this never assumes four. A category outside the
+// four standard ones, such as Lighthouse's newer agentic-browsing, is ignored:
+// the site shows no label for it.
 export function lowestScore(
   scores: Record<string, number> | undefined,
 ): { category: string; score: number } | undefined {
-  const entries = Object.entries(scores ?? {}).sort(
-    ([a], [b]) => CATEGORY_ORDER.indexOf(a) - CATEGORY_ORDER.indexOf(b),
-  );
+  const entries = Object.entries(scores ?? {})
+    .filter(([category]) => CATEGORY_ORDER.includes(category))
+    .sort(([a], [b]) => CATEGORY_ORDER.indexOf(a) - CATEGORY_ORDER.indexOf(b));
   let lowest: { category: string; score: number } | undefined;
   for (const [category, score] of entries) {
     if (lowest === undefined || score < lowest.score) lowest = { category, score };

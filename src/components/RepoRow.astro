@@ -26,6 +26,8 @@ const coverage = row.coveragePercent;
 const coverageBand = coveragePill(coverage);
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
 const lowest = lowestScore(row.lighthouseScores);
+const key = lowest?.category ?? "";
+const categoryName = CATEGORY_LABELS[key]?.name ?? key;
 
 // A row skips rendering off screen (content-visibility, #235). Its placeholder
 // must be at least as tall as the row, or axe and Lighthouse see its links
@@ -171,6 +173,7 @@ const slot = "hidden @3xl:block";
             href={row.lighthouse}
             data-lighthouse-badges
             data-band={scoreBand(lowest.score)}
+            title={lowest.score < 100 ? `Lowest: ${categoryName}` : undefined}
             class:list={[
               "inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-full border px-2.5 text-xs font-semibold whitespace-nowrap hover:underline",
               pillBand[scoreBand(lowest.score)],
@@ -179,14 +182,11 @@ const slot = "hidden @3xl:block";
             <BrandIcon name="lighthouse" class="size-3.5" />
             <span class="@3xl:sr-only">Lighthouse </span>
             {lowest.score}%
-            <span class="font-normal">
-              {CATEGORY_LABELS[lowest.category]?.short ?? lowest.category}
-            </span>
             <span class="sr-only">
               {" "}
-              is the lowest score of {row.name}:{" "}
-              {CATEGORY_LABELS[lowest.category]?.name ?? lowest.category},{" "}
-              {bandLabel(lowest.score)}
+              {lowest.score < 100
+                ? `is the lowest score of ${row.name}: ${categoryName}, ${bandLabel(lowest.score)}`
+                : `of ${row.name}: ${bandLabel(lowest.score)}`}
             </span>
           </a>
         </li>
