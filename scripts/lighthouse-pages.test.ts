@@ -54,8 +54,18 @@ describe("buildPages", () => {
     expect(snapshot).toEqual({
       repos: {
         a: [
-          { page: "/", html: "home.report.html", scores: { performance: 97, seo: 90 } },
-          { page: "/b", html: "b.report.html", scores: { performance: 50 } },
+          {
+            page: "/",
+            html: "home.report.html",
+            json: "home.report.json",
+            scores: { performance: 97, seo: 90 },
+          },
+          {
+            page: "/b",
+            html: "b.report.html",
+            json: "b.report.json",
+            scores: { performance: 50 },
+          },
         ],
       },
     });
@@ -69,11 +79,17 @@ describe("buildPages", () => {
         [`${dir}home.report.json`]: report({ performance: null }),
       }),
     });
-    expect(snapshot?.repos.a).toEqual([{ page: "/", html: "home.report.html", scores: {} }]);
+    expect(snapshot?.repos.a).toEqual([
+      { page: "/", html: "home.report.html", json: "home.report.json", scores: {} },
+    ]);
   });
 
   test("keeps a repo's previous rows when its lookup fails", async () => {
-    const previous = { repos: { b: [{ page: "/", html: "old.report.html", scores: { seo: 1 } }] } };
+    const previous = {
+      repos: {
+        b: [{ page: "/", html: "old.report.html", json: "old.report.json", scores: { seo: 1 } }],
+      },
+    };
     const snapshot = await buildPages({
       entries: [
         { name: "a", lighthouse: dir },

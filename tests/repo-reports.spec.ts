@@ -1,8 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { expectNoAxeViolations } from "./axe";
 
-const DIR = "/forge-dashboard/reports";
-
 const lighthouseIndex = `<!doctype html><h1>Lighthouse</h1><ul>
 <li><a href="assertion-results.json">assertion-results.json</a></li>
 <li><a href="lhr-1.html">lhr-1.html</a></li>
@@ -43,14 +41,17 @@ async function serveReports(
     linked = withManifest,
     published,
     gone = false,
+    repo = "forge-dashboard",
   }: {
     index?: boolean;
     manifest?: boolean;
     linked?: boolean;
     published?: string;
     gone?: boolean;
+    repo?: string;
   } = {},
 ) {
+  const DIR = `/${repo}/reports`;
   await page.route(`**${DIR}/**`, async (route) => {
     const path = new URL(route.request().url()).pathname;
     const send = (body: string, type: string) =>
@@ -123,13 +124,13 @@ test("a repo with no Lighthouse report has no Lighthouse page, and its overview 
 test("when the first report file is gone, the page keeps the catalogue's link and says the list is out of date", async ({
   page,
 }) => {
-  await serveReports(page, { gone: true });
-  await page.goto("/reports/forge-dashboard/lighthouse/");
+  await serveReports(page, { repo: "hush-hush", gone: true });
+  await page.goto("/reports/hush-hush/lighthouse/");
   const lighthouse = page.getByRole("region", { name: "Lighthouse" });
   await expect(lighthouse.getByRole("status")).toContainText("just republished");
   await expect(lighthouse.getByRole("link", { name: /Lighthouse/ }).first()).toHaveAttribute(
     "href",
-    "https://apis.ryankes.eu/forge-dashboard/reports/lighthouse/report.html",
+    "https://apis.ryankes.eu/hush-hush/reports/lighthouse/",
   );
   await expect(page.locator("[data-score]")).toHaveCount(0);
   await expect(lighthouse.getByRole("link", { name: /HTML report for/ })).toHaveCount(0);
@@ -137,9 +138,9 @@ test("when the first report file is gone, the page keeps the catalogue's link an
 });
 
 test("a repo's page lists its Lighthouse pages with their scores as text", async ({ page }) => {
-  await serveReports(page);
-  await page.goto("/reports/forge-dashboard/lighthouse/");
-  await expect(page.getByRole("heading", { level: 1, name: "forge-dashboard" })).toBeVisible();
+  await serveReports(page, { repo: "hush-hush" });
+  await page.goto("/reports/hush-hush/lighthouse/");
+  await expect(page.getByRole("heading", { level: 1, name: "hush-hush" })).toBeVisible();
 
   const lighthouse = page.getByRole("region", { name: "Lighthouse" });
   const row = lighthouse.getByRole("listitem").filter({ hasText: "/login" }).first();
@@ -151,7 +152,7 @@ test("a repo's page lists its Lighthouse pages with their scores as text", async
   const html = row.getByRole("link", { name: "HTML report for /login" });
   await expect(html).toHaveAttribute(
     "href",
-    /\/forge-dashboard\/reports\/lighthouse\/login-2\.report\.html$/,
+    /\/hush-hush\/reports\/lighthouse\/login-2\.report\.html$/,
   );
   await expect(row.getByRole("link", { name: "JSON report for /login" })).toHaveAttribute(
     "href",
@@ -170,10 +171,10 @@ for (const [kind, heading] of [
   test(`the ${kind} page has the repo's GitHub mark as an icon button and a heading with an icon`, async ({
     page,
   }) => {
-    await serveReports(page);
-    await page.goto(`/reports/forge-dashboard/${kind}/`);
+    await serveReports(page, { repo: "hush-hush" });
+    await page.goto(`/reports/hush-hush/${kind}/`);
     const repo = page.getByRole("link", { name: "Repository" });
-    await expect(repo).toHaveAttribute("href", /github\.com\/alrayyes\/forge-dashboard$/);
+    await expect(repo).toHaveAttribute("href", /github\.com\/alrayyes\/hush-hush$/);
     await expect(repo.locator("svg[aria-hidden='true']")).toHaveCount(1);
     await expect(
       page.getByRole("heading", { level: 2, name: heading }).locator("svg[aria-hidden='true']"),
@@ -184,8 +185,8 @@ for (const [kind, heading] of [
 test("a Lighthouse score is a tile with a percentage, its category and its band in words", async ({
   page,
 }) => {
-  await serveReports(page);
-  await page.goto("/reports/forge-dashboard/lighthouse/");
+  await serveReports(page, { repo: "hush-hush" });
+  await page.goto("/reports/hush-hush/lighthouse/");
   const row = page
     .getByRole("region", { name: "Lighthouse" })
     .getByRole("listitem")
@@ -205,8 +206,8 @@ test("a Lighthouse score is a tile with a percentage, its category and its band 
 test("without a manifest there are no score tiles and no site average, and the links stay", async ({
   page,
 }) => {
-  await serveReports(page, { manifest: false });
-  await page.goto("/reports/forge-dashboard/lighthouse/");
+  await serveReports(page, { repo: "hush-hush", manifest: false });
+  await page.goto("/reports/hush-hush/lighthouse/");
   await expect(page.getByRole("group", { name: "Site average" })).toHaveCount(0);
   await expect(page.locator("[data-score]")).toHaveCount(0);
   await expect(
@@ -220,8 +221,8 @@ test("a curated index that doesn't link manifest.json still gets scores, and onl
   const curated = `<!doctype html><h1>Lighthouse reports</h1><ul>
 <li><a href="login-2.report.html">/login</a> (<a href="login-2.report.json">JSON</a>)</li>
 <li><a href="settings-1.report.html">/settings</a> (<a href="settings-1.report.json">JSON</a>)</li></ul>`;
-  await serveReports(page, { published: curated });
-  await page.goto("/reports/forge-dashboard/lighthouse/");
+  await serveReports(page, { repo: "hush-hush", published: curated });
+  await page.goto("/reports/hush-hush/lighthouse/");
   const lighthouse = page.getByRole("region", { name: "Lighthouse" });
   const average = page.getByRole("group", { name: "Site average" });
   await expect(average).toContainText("2 pages");
@@ -238,8 +239,8 @@ test("an index with report files but no manifest gets its scores from each repor
   const plain = `<!doctype html><h1>Lighthouse reports</h1><ul>
 <li><a href="home.html">/ (HTML)</a></li><li><a href="home.json">/ (JSON)</a></li>
 <li><a href="gone.html">/gone/ (HTML)</a></li><li><a href="gone.json">/gone/ (JSON)</a></li></ul>`;
-  await serveReports(page, { manifest: false, published: plain });
-  await page.goto("/reports/forge-dashboard/lighthouse/");
+  await serveReports(page, { repo: "hush-hush", manifest: false, published: plain });
+  await page.goto("/reports/hush-hush/lighthouse/");
   const lighthouse = page.getByRole("region", { name: "Lighthouse" });
   const home = lighthouse.getByRole("listitem").filter({ hasText: "97%" }).first();
   await expect(home).toContainText("Performance");
@@ -337,13 +338,20 @@ test("a tests folder with no index and an unreadable file keeps the catalogue's 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the page still lists the links the catalogue holds", async ({ page }) => {
-    await page.goto("/reports/forge-dashboard/lighthouse/");
+  test("a repo with no stored scores still lists the links the catalogue holds", async ({
+    page,
+  }) => {
+    await page.goto("/reports/hush-hush/lighthouse/");
     const lighthouse = page.getByRole("region", { name: "Lighthouse" });
     await expect(lighthouse.getByRole("link", { name: /Lighthouse/ }).first()).toHaveAttribute(
       "href",
-      "https://apis.ryankes.eu/forge-dashboard/reports/lighthouse/report.html",
+      "https://apis.ryankes.eu/hush-hush/reports/lighthouse/",
     );
+  });
+
+  test("a repo with stored scores gets its table as plain HTML", async ({ page }) => {
+    await page.goto("/reports/forge-dashboard/lighthouse/");
+    await expect(page.getByRole("table")).toBeVisible();
   });
 });
 
@@ -355,8 +363,7 @@ for (const scheme of ["light", "dark"] as const) {
       await page.goto(`/reports/forge-dashboard/${kind}`);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       if (kind === "tests/") await expect(page.getByText("51 tests, 0 failed")).toBeVisible();
-      if (kind === "lighthouse/")
-        await expect(page.getByText("2 other runs").first()).toBeVisible();
+      if (kind === "lighthouse/") await expect(page.getByRole("table")).toBeVisible();
       await expectNoAxeViolations(page);
     });
   }
@@ -371,8 +378,7 @@ for (const kind of ["", "lighthouse/", "tests/"]) {
     await page.goto(`/reports/forge-dashboard/${kind}`);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     if (kind === "tests/") await expect(page.getByText("51 tests, 0 failed")).toBeVisible();
-    if (kind === "lighthouse/")
-      await expect(page.getByRole("group", { name: "Site average" })).toBeVisible();
+    if (kind === "lighthouse/") await expect(page.getByRole("table")).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     );

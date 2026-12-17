@@ -4,14 +4,16 @@
       {
         "page": "/",
         "html": "home.report.html",
+        "json": "home.report.json",
         "scores": {
           "performance": 77,
-          "best-practices": 100
+          "best-practices": 96
         }
       },
       {
         "page": "/changelog.html",
         "html": "changelog.report.html",
+        "json": "changelog.report.json",
         "scores": {
           "performance": 79,
           "best-practices": 100
@@ -20,14 +22,16 @@
       {
         "page": "/insights.html",
         "html": "insights.report.html",
+        "json": "insights.report.json",
         "scores": {
-          "performance": 72,
+          "performance": 67,
           "best-practices": 100
         }
       },
       {
         "page": "/issues.html",
         "html": "issues.report.html",
+        "json": "issues.report.json",
         "scores": {
           "performance": 77,
           "best-practices": 100
@@ -36,6 +40,7 @@
       {
         "page": "/login.html",
         "html": "login.report.html",
+        "json": "login.report.json",
         "scores": {
           "performance": 100,
           "best-practices": 96
@@ -44,6 +49,7 @@
       {
         "page": "/settings.html",
         "html": "settings.report.html",
+        "json": "settings.report.json",
         "scores": {
           "performance": 100,
           "best-practices": 100
@@ -54,6 +60,7 @@
       {
         "page": "/404.html",
         "html": "404.report.html",
+        "json": "404.report.json",
         "scores": {
           "performance": 100,
           "accessibility": 100,
@@ -64,6 +71,7 @@
       {
         "page": "/index.html",
         "html": "index.report.html",
+        "json": "index.report.json",
         "scores": {
           "performance": 100,
           "accessibility": 100,
@@ -76,6 +84,7 @@
       {
         "page": "/503.html",
         "html": "503.report.html",
+        "json": "503.report.json",
         "scores": {
           "performance": 100,
           "accessibility": 100,

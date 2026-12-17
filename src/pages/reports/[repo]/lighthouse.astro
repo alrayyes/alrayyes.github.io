@@ -4,11 +4,15 @@ import RepoReportHeader from "../../../components/RepoReportHeader.astro";
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 import ReportSection from "../../../components/ReportSection.astro";
 import { apis } from "../../../data/apis";
+import { lighthousePagesByRepo } from "../../../data/lighthousePages";
 import { otherRepos } from "../../../data/repos";
 import { junitFiles } from "../../../data/tests";
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 import Layout from "../../../layouts/Layout.astro";
-import { filesOf } from "../../../lib/repoReportPage";
+import { lighthouseTable } from "../../../lib/lighthouseTable";
+import { directory, filesOf } from "../../../lib/repoReportPage";
+import { cellColour, pageLink, scoreBadge } from "../../../lib/reportClasses";
+import { bandLabel, scoreBand } from "../../../lib/reportDirectory";
 import type { RepoSection } from "../../../lib/reportsIndex";
 import { reportSections } from "../../../lib/reportsIndex";
 // One page per repo that publishes Lighthouse, at /reports/<repo>/lighthouse/. The server
@@ -32,15 +36,133 @@ interface Props {
 }
 
 const { section } = Astro.props;
+const pages = lighthousePagesByRepo[section.name] ?? [];
+const dir = directory(section, "Lighthouse") ?? "";
+// biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
+const table = pages.length > 0 ? lighthouseTable(pages, dir) : undefined;
 ---
 
 <Layout title={`${section.name} — Lighthouse`}>
   <RepoReportHeader section={section} />
-  <div class="mt-8">
-    <ReportSection section={section} group="Lighthouse" live />
-  </div>
+  {table ? (
+    <>
+      <h2 class="mt-8 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+        Lighthouse
+      </h2>
+      <p class="mt-1 max-w-prose text-sm text-slate-600 dark:text-slate-400">
+        Scores out of 100 for each page, from the last site build. Open a page
+        for Lighthouse's full report and what to fix.
+      </p>
+      <div
+        role="region"
+        aria-label={`Lighthouse scores for each page of ${section.name}`}
+        tabindex="0"
+        class="mt-4 overflow-x-auto rounded-lg border border-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:border-slate-700"
+      >
+        <table class="w-full text-sm">
+          <caption class="sr-only">
+            Lighthouse scores for each page of {section.name}, lowest first
+          </caption>
+          <thead class="bg-slate-100 text-left text-xs tracking-wide text-slate-600 uppercase dark:bg-slate-800 dark:text-slate-400">
+            <tr>
+              <th scope="col" class="px-3 py-2 font-medium">
+                Page
+              </th>
+              {table.categories.map((category) => (
+                <th scope="col" class="px-3 py-2 text-right font-medium">
+                  {category.label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white dark:divide-slate-700 dark:bg-slate-900">
+            <tr
+              data-row="average"
+              class="bg-slate-50 font-semibold dark:bg-slate-800"
+            >
+              <th scope="row" class="px-3 py-2 text-left">
+                Average of {pages.length}{" "}
+                {pages.length === 1 ? "page" : "pages"}
+              </th>
+              {table.categories.map((category) => {
+                const mean = table.average[category.key] as number;
+                return (
+                  <td class="px-3 py-2 text-right">
+                    <span
+                      class:list={[scoreBadge, cellColour[scoreBand(mean)]]}
+                    >
+                      {mean}
+                    </span>
+                    <span class="sr-only"> {bandLabel(mean)}</span>
+                  </td>
+                );
+              })}
+            </tr>
+            {table.rows.map((row) => (
+              <tr data-row="page">
+                <th scope="row" class="px-3 py-1 text-left font-normal">
+                  <a href={row.html} class={pageLink}>
+                    {row.page}
+                    <span class="sr-only"> full Lighthouse report</span>
+                  </a>
+                </th>
+                {row.cells.map((cell) => (
+                  <td class="px-3 py-1 text-right">
+                    {cell.band ? (
+                      <>
+                        <span class:list={[scoreBadge, cellColour[cell.band]]}>
+                          {cell.score}
+                        </span>
+                        <span class="sr-only"> {cell.word}</span>
+                      </>
+                    ) : null}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <details
+        data-section="raw-files"
+        class="mt-8 border-t border-slate-200 pt-4 dark:border-slate-700"
+      >
+        <summary class="inline-flex min-h-9 cursor-pointer items-center text-sm font-medium">
+          Raw files: {pages.length} Lighthouse JSON{" "}
+          {pages.length === 1 ? "report" : "reports"}
+        </summary>
+        <p class="mt-1 max-w-prose text-sm text-slate-600 dark:text-slate-400">
+          Lighthouse's JSON result for each page. The{" "}
+          <a
+            href="https://googlechrome.github.io/lighthouse/viewer/"
+            class="underline underline-offset-2"
+          >
+            Lighthouse viewer
+          </a>{" "}
+          and CI tools can load it.
+        </p>
+        <ul class="mt-2 grid gap-x-6 sm:grid-cols-2">
+          {table.rows.map((row) => (
+            <li>
+              <a
+                href={row.json}
+                download
+                class="inline-flex min-h-9 items-center font-mono text-sm break-all underline underline-offset-2"
+              >
+                {row.json.split("/").pop()}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </>
+  ) : (
+    <div class="mt-8">
+      <ReportSection section={section} group="Lighthouse" live />
+    </div>
+  )}
 </Layout>
 
-<script>
+{!table && <script>
   import "../../../scripts/repoReports";
-</script>
+</script>}
