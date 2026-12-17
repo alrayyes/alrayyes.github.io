@@ -12,6 +12,7 @@ import Layout from "../../../layouts/Layout.astro";
 import { lighthouseTable } from "../../../lib/lighthouseTable";
 import { directory, filesOf } from "../../../lib/repoReportPage";
 import { cellColour, pageLink, scoreBadge } from "../../../lib/reportClasses";
+import { bandLabel, scoreBand } from "../../../lib/reportDirectory";
 import type { RepoSection } from "../../../lib/reportsIndex";
 import { reportSections } from "../../../lib/reportsIndex";
 // One page per repo that publishes Lighthouse, at /reports/<repo>/lighthouse/. The server
@@ -88,15 +89,11 @@ const table = pages.length > 0 ? lighthouseTable(pages, dir) : undefined;
                 return (
                   <td class="px-3 py-2 text-right">
                     <span
-                      class:list={[
-                        scoreBadge,
-                        cellColour[
-                          mean >= 90 ? "green" : mean >= 50 ? "amber" : "red"
-                        ],
-                      ]}
+                      class:list={[scoreBadge, cellColour[scoreBand(mean)]]}
                     >
                       {mean}
                     </span>
+                    <span class="sr-only"> {bandLabel(mean)}</span>
                   </td>
                 );
               })}

@@ -22,6 +22,16 @@ count towards that category's average.
 - **WHEN** one page has no SEO score
 - **THEN** its SEO cell is empty and the SEO average is over the other pages
 
+### Requirement: Colour is not the only signal
+
+Each score cell, the average included, SHALL state its band (Good, Needs
+improvement or Poor) in words for screen readers.
+
+#### Scenario: Band in words
+
+- **WHEN** a cell shows 96
+- **THEN** a screen reader hears "96 Good"
+
 ### Requirement: Raw files
 
 The JSON report of each page SHALL be in a collapsed "Raw files" list that links
