@@ -1,7 +1,7 @@
 ---
 title: "Queue an update for the rate limit"
 sidebar:
-  order: 21
+  order: 20
 ---
 
 When a forge has used up its request budget, **Update branch** can't run. The

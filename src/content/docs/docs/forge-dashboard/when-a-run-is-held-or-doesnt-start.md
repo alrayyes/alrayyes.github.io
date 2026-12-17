@@ -1,7 +1,7 @@
 ---
 title: "When a run is held or doesn't start"
 sidebar:
-  order: 35
+  order: 34
 ---
 
 Two things stop a pull request's checks without anything having failed. A

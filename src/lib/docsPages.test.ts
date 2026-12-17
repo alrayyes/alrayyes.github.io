@@ -1,5 +1,14 @@
 import { expect, test } from "bun:test";
-import { absoluteImages, overviewOf, pageFile, pageOf, rewriteLinks, slugOf } from "./docsPages";
+import {
+  absoluteImages,
+  overviewOf,
+  pageFile,
+  pageOf,
+  rewriteLinks,
+  slugOf,
+  slugsFor,
+  splitFrontmatter,
+} from "./docsPages";
 
 test("the overview drops the H1 and the badge lines", () => {
   const readme = [
@@ -34,27 +43,78 @@ test("slugs are the lower-cased file name without the extension", () => {
   expect(slugOf("docs/Backup-Notes.md")).toBe("backup-notes");
 });
 
+const docs = { "docs/other.md": "other", "docs/Two.md": "two", "docs/x.md": "x" };
+
 test("links between docs files go to the generated routes", () => {
-  const out = rewriteLinks("See [other](other.md#a) and [two](./Two.md).", "repo", [
-    "other",
-    "two",
-  ]);
-  expect(out).toBe("See [other](/docs/repo/other/#a) and [two](/docs/repo/two/).");
+  const out = rewriteLinks(
+    'See [other](other.md#a), [two](./Two.md) and [t](x.md "tip").',
+    "repo",
+    docs,
+    "docs",
+  );
+  expect(out).toBe(
+    'See [other](/docs/repo/other/#a), [two](/docs/repo/two/) and [t](/docs/repo/x/ "tip").',
+  );
 });
 
 test("a link to docs/ from the README goes to the route too", () => {
-  expect(rewriteLinks("[x](docs/x.md)", "repo", ["x"])).toBe("[x](/docs/repo/x/)");
+  expect(rewriteLinks("[x](docs/x.md)", "repo", docs)).toBe("[x](/docs/repo/x/)");
 });
 
 test("a link to the README goes to the overview", () => {
-  expect(rewriteLinks("[home](../README.md) [r](README.md#a)", "repo", [])).toBe(
-    "[home](/docs/repo/) [r](/docs/repo/#a)",
-  );
+  expect(rewriteLinks("[home](../README.md)", "repo", {}, "docs")).toBe("[home](/docs/repo/)");
+  expect(rewriteLinks("[r](README.md#a)", "repo", {})).toBe("[r](/docs/repo/#a)");
 });
 
 test("external links, anchors and unknown files are left alone", () => {
   const body = "[a](https://x.dev/y.md) [b](#top) [c](missing.md)";
-  expect(rewriteLinks(body, "repo", ["other"])).toBe(body);
+  expect(rewriteLinks(body, "repo", docs)).toBe(body);
+});
+
+test("a link to a same-named file outside docs/ is left alone", () => {
+  const body = "[a](src/other.md) [b](../other/other.md) [c](sub/README.md)";
+  expect(rewriteLinks(body, "repo", docs)).toBe(body);
+});
+
+test("links in a code fence are left alone, even inside a longer fence", () => {
+  const body = "````md\n```\n[x](docs/x.md)\n```\n[x](docs/x.md)\n````\n[x](docs/x.md)";
+  expect(rewriteLinks(body, "repo", docs)).toBe(
+    "````md\n```\n[x](docs/x.md)\n```\n[x](docs/x.md)\n````\n[x](/docs/repo/x/)",
+  );
+});
+
+test("a docs file named index or readme is not the Overview, and collisions get a suffix", () => {
+  expect(slugsFor(["docs/index.md", "docs/README.md", "docs/Foo.md", "docs/foo.md"])).toEqual({
+    "docs/index.md": "docs-index",
+    "docs/README.md": "docs-readme",
+    "docs/Foo.md": "foo",
+    "docs/foo.md": "foo-2",
+  });
+});
+
+test("a page's own frontmatter is read, not left in the body", () => {
+  const out = pageOf("docs/hosting.md", "---\ntitle: Hosting it\ntags: [a]\n---\n\nText.\n");
+  expect(out.title).toBe("Hosting it");
+  expect(out.body).toBe("Text.\n");
+  expect(splitFrontmatter("no block\n")).toEqual({ body: "no block\n" });
+  expect(overviewOf("---\ntitle: x\n---\n# Name\n\nText.\n")).toBe("Text.\n");
+});
+
+test("an H1 inside a fence is not the title", () => {
+  const out = pageOf("docs/a.md", "```sh\n# comment\n```\n\n# Real\n");
+  expect(out.title).toBe("Real");
+  expect(out.body).toContain("# comment");
+});
+
+test("images with a title or single quotes are made absolute, fences are not", () => {
+  const out = absoluteImages(
+    "![a](pic.png \"t\") <img src='p.png'>\n```\n![a](pic.png)\n```",
+    "o/r",
+    "docs",
+  );
+  expect(out).toBe(
+    "![a](https://raw.githubusercontent.com/o/r/HEAD/docs/pic.png \"t\") <img src='https://raw.githubusercontent.com/o/r/HEAD/docs/p.png'>\n```\n![a](pic.png)\n```",
+  );
 });
 
 test("a page file carries its title and sidebar order", () => {

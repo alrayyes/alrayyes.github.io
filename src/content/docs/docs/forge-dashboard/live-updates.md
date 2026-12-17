@@ -1,7 +1,7 @@
 ---
 title: "Live updates and filters"
 sidebar:
-  order: 16
+  order: 15
 ---
 
 ## Polling and pushes

@@ -21,7 +21,7 @@ storage backend, and more), is in [`ARCHITECTURE.md`](ARCHITECTURE.md) and
   published image instead - see [Docker](#docker) below.
 - **bun 1.4.x**, only to build from source - the embedded web UI's own
   frontend toolchain, documented in
-  [`cmd/hush-hush/web`'s own README](/docs/hush-hush/).
+  [`cmd/hush-hush/web`'s own README](cmd/hush-hush/web/README.md).
   Docker builds it for you; a published image needs nothing extra.
 - No external services. Storage is a local SQLite database.
 
@@ -257,7 +257,7 @@ PUBLIC_URL=http://localhost:8080 ./hush-hush
 Then open `http://localhost:8080` in a browser and register a passkey.
 `cmd/hush-hush/web` holds the frontend source, a SvelteKit project
 built into the binary at compile time - see
-[its own README](/docs/hush-hush/) for how to work on it.
+[its own README](cmd/hush-hush/web/README.md) for how to work on it.
 
 The server sends the UI a strict Content-Security-Policy: only this origin's
 scripts run, plus the build's own inline ones, so a script injected into the

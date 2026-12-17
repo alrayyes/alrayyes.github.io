@@ -1,7 +1,7 @@
 ---
 title: "Webhooks"
 sidebar:
-  order: 30
+  order: 29
 ---
 
 The dashboard registers and repairs its own webhook on every repo your token can

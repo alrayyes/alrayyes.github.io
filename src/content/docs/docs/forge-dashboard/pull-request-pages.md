@@ -1,7 +1,7 @@
 ---
 title: "Pull request pages"
 sidebar:
-  order: 20
+  order: 19
 ---
 
 ## Pull request details

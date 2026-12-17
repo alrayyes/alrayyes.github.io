@@ -1,7 +1,7 @@
 ---
 title: "Component catalogue"
 sidebar:
-  order: 28
+  order: 27
 ---
 
 Every Svelte component that has more than one state has a Storybook story per

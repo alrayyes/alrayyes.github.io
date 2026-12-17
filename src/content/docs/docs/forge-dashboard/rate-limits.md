@@ -1,7 +1,7 @@
 ---
 title: "Rate limits"
 sidebar:
-  order: 23
+  order: 22
 ---
 
 A forge limits how many requests an account or an installation can make in a

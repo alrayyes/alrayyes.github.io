@@ -1,7 +1,7 @@
 ---
 title: "When an action is refused"
 sidebar:
-  order: 36
+  order: 35
 ---
 
 Every action on a pull request can be refused: Merge, Close, Update branch,

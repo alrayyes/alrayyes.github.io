@@ -1,7 +1,7 @@
 ---
 title: "Rerun failed checks"
 sidebar:
-  order: 26
+  order: 25
 ---
 
 When CI fails, you can start the failed jobs again without leaving the board.

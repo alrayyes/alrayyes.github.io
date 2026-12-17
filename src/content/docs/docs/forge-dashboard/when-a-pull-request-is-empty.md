@@ -1,7 +1,7 @@
 ---
 title: "When a pull request is empty"
 sidebar:
-  order: 34
+  order: 33
 ---
 
 A pull request goes empty when its branch has already landed on the base

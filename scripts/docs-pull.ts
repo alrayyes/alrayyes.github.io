@@ -9,14 +9,22 @@
 // A repo whose lookup fails keeps its previous pages, and when every lookup
 // fails nothing is written, so a GitHub outage never empties the docs. A
 // private repo is skipped, and so is one with no README.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import {
   absoluteImages,
   overviewOf,
   pageFile,
   pageOf,
   rewriteLinks,
-  slugOf,
+  slugsFor,
 } from "../src/lib/docsPages";
 
 export interface DocsIndexEntry {
@@ -42,6 +50,7 @@ export interface Source {
 }
 
 const DIR = "src/content/docs/docs";
+const CONCURRENCY = 5;
 const README = /^readme\.md$/i;
 const DOC = /^docs\/[^/]+\.md$/i;
 
@@ -52,8 +61,8 @@ async function pullOne(entry: Entry, source: Source) {
   if (!readme) return undefined;
   const docs = paths
     .filter((path) => DOC.test(path))
-    .sort((a, b) => slugOf(a).localeCompare(slugOf(b)));
-  const slugs = docs.map(slugOf);
+    .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+  const slugs = slugsFor(docs);
   const ownerRepo = entry.repo.replace("https://github.com/", "").replace(/\/+$/, "");
   const files: Record<string, string> = {};
   const pages: DocsIndexEntry["pages"] = [{ slug: "", title: "Overview" }];
@@ -63,16 +72,16 @@ async function pullOne(entry: Entry, source: Source) {
     {
       slug: "",
       title: "Overview",
-      body: absoluteImages(rewriteLinks(overview, entry.name, slugs), ownerRepo, ""),
+      body: absoluteImages(rewriteLinks(overview, entry.name, slugs, ""), ownerRepo, ""),
     },
     0,
   );
   for (const [i, path] of docs.entries()) {
-    const page = pageOf(path, await source.read(entry.repo, path));
+    const page = { ...pageOf(path, await source.read(entry.repo, path)), slug: slugs[path] ?? "" };
     files[`${DIR}/${entry.name}/${page.slug}.md`] = pageFile(
       {
         ...page,
-        body: absoluteImages(rewriteLinks(page.body, entry.name, slugs), ownerRepo, "docs"),
+        body: absoluteImages(rewriteLinks(page.body, entry.name, slugs, "docs"), ownerRepo, "docs"),
       },
       i + 1,
     );
@@ -85,28 +94,33 @@ export async function pullDocs({
   entries,
   source,
   previous = {},
+  log = () => {},
 }: {
   entries: Entry[];
   source: Source;
   previous?: DocsIndex;
+  log?: (message: string) => void;
 }): Promise<{ files: Record<string, string>; index: DocsIndex } | null> {
   const files: Record<string, string> = {};
   const index: DocsIndex = {};
   let failed = 0;
-  await Promise.all(
-    entries.map(async (entry) => {
-      try {
-        const pulled = await pullOne(entry, source);
-        if (!pulled) return;
-        Object.assign(files, pulled.files);
-        index[entry.name] = pulled.entry;
-      } catch {
-        failed++;
-        const old = previous[entry.name];
-        if (old) index[entry.name] = old;
-      }
-    }),
-  );
+  const one = async (entry: Entry) => {
+    try {
+      const pulled = await pullOne(entry, source);
+      if (!pulled) return;
+      Object.assign(files, pulled.files);
+      index[entry.name] = pulled.entry;
+    } catch (error) {
+      failed++;
+      log(`${entry.name}: ${error instanceof Error ? error.message : error}`);
+      const old = previous[entry.name];
+      if (old) index[entry.name] = old;
+    }
+  };
+  // A few at a time: all of them at once trips GitHub's secondary rate limit.
+  for (let i = 0; i < entries.length; i += CONCURRENCY) {
+    await Promise.all(entries.slice(i, i + CONCURRENCY).map(one));
+  }
   if (entries.length > 0 && failed === entries.length) return null;
   const sorted = Object.fromEntries(Object.entries(index).sort(([a], [b]) => a.localeCompare(b)));
   return { files, index: sorted };
@@ -153,6 +167,10 @@ function githubSource(token: string | undefined): Source {
   };
 }
 
+// Not this site's docs to publish: `wiki` is a Quartz fork, so its pages are
+// Quartz's own documentation.
+const EXCLUDED = new Set(["wiki"]);
+
 const readJson = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 
 function readEntries(): Entry[] {
@@ -162,7 +180,7 @@ function readEntries(): Entry[] {
   const seen = new Map<string, Entry>();
   for (const entry of flat as Entry[]) {
     const name = entry.repo.replace(/\/+$/, "").split("/").pop() ?? entry.repo;
-    if (!seen.has(name))
+    if (!seen.has(name) && !EXCLUDED.has(name))
       seen.set(name, { name, repo: entry.repo, description: entry.description, docs: entry.docs });
   }
   return [...seen.values()];
@@ -175,15 +193,23 @@ if (import.meta.main) {
     previous = readJson(out).repos;
   } catch {}
   const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
-  const pulled = await pullDocs({ entries: readEntries(), source: githubSource(token), previous });
+  const pulled = await pullDocs({
+    entries: readEntries(),
+    source: githubSource(token),
+    previous,
+    log: (message) => console.warn(`::warning::docs-pull ${message}`),
+  });
   if (!pulled) {
     console.warn(`every lookup failed, so ${DIR} and ${out} are unchanged`);
   } else {
-    for (const name of Object.keys(previous)) {
-      if (
-        !(name in pulled.index) ||
-        Object.keys(pulled.files).some((f) => f.startsWith(`${DIR}/${name}/`))
-      ) {
+    // Every repo directory goes, then the pulled ones are written back, so a
+    // page a repo dropped, and a repo no longer listed, leave with it. A repo
+    // whose lookup failed has no files in this pull, so its directory stays.
+    const refreshed = (name: string) =>
+      Object.keys(pulled.files).some((f) => f.startsWith(`${DIR}/${name}/`));
+    const kept = (name: string) => name in pulled.index && !refreshed(name);
+    for (const name of existsSync(DIR) ? readdirSync(DIR) : []) {
+      if (statSync(`${DIR}/${name}`).isDirectory() && !kept(name)) {
         rmSync(`${DIR}/${name}`, { recursive: true, force: true });
       }
     }

@@ -1,7 +1,7 @@
 ---
 title: "Running it"
 sidebar:
-  order: 27
+  order: 26
 ---
 
 ```sh

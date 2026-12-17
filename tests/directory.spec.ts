@@ -138,12 +138,19 @@ test("a repo with no code API, and a repo with a guide of its own, both open gen
   page,
 }) => {
   await page.goto("/");
-  for (const name of ["scaffold-go-api", "washy-washy-core", "wiki"]) {
+  for (const name of ["scaffold-go-api", "washy-washy-core"]) {
     await expect(row(page, name).getByRole("link", { name: /^Docs/ })).toHaveAttribute(
       "href",
       `/docs/${name}/`,
     );
   }
+});
+
+test("wiki, a Quartz fork with no pages of its own to publish, has no Docs button", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(row(page, "wiki").getByRole("link", { name: /^Docs/ })).toHaveCount(0);
 });
 
 test("this site's and forge-dashboard's rows link their component catalogue, no other row does", async ({
@@ -889,6 +896,7 @@ test.describe("the fixed columns", () => {
     await expect(api.locator("[data-lighthouse-badges]")).toContainText("%");
     await expect(api.locator("[data-tests-pill]")).toContainText(/✓ \d+|\d+ failed/);
     const wiki = row(page, "wiki");
+    await expect(wiki.getByRole("link", { name: /^Docs/ })).toHaveCount(0);
     await expect(wiki.locator("[data-tests-pill]")).toHaveCount(0);
   });
 

@@ -1,7 +1,7 @@
 ---
 title: "Main branches"
 sidebar:
-  order: 17
+  order: 16
 ---
 
 The CI status of every tracked repository's default branch is the first thing

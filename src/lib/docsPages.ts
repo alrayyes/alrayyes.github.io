@@ -14,13 +14,40 @@ const H1 = /^#\s+(.+?)\s*#*\s*$/;
 export const slugOf = (path: string): string =>
   (path.split("/").pop() ?? path).replace(/\.md$/i, "").toLowerCase();
 
-// Applies `keep` to each line outside a code fence.
-function outsideFences(markdown: string, drop: (line: string) => boolean): string[] {
-  let fenced = false;
-  return markdown.split("\n").filter((line) => {
-    if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
-    return fenced || !drop(line);
-  });
+// Visits each line, telling it whether it sits in a code fence; `visit` returns
+// the line to keep, or undefined to drop it. A fence closes on the same
+// character, at least as long as the one that opened it, so a four-tick fence
+// can hold a three-tick one.
+function walk(markdown: string, visit: (line: string, fenced: boolean) => string | undefined) {
+  let open: { char: string; length: number } | undefined;
+  const out: string[] = [];
+  for (const line of markdown.split("\n")) {
+    const fence = /^\s*(`{3,}|~{3,})(.*)$/.exec(line);
+    let fenced = !!open;
+    if (fence?.[1]) {
+      const [char, length] = [fence[1].charAt(0), fence[1].length];
+      if (!open) open = { char, length };
+      else if (open.char === char && length >= open.length && !fence[2]?.trim()) open = undefined;
+      fenced = true;
+    }
+    const kept = visit(line, fenced);
+    if (kept !== undefined) out.push(kept);
+  }
+  return out;
+}
+
+// Drops each line `drop` picks, outside code fences.
+const outsideFences = (markdown: string, drop: (line: string) => boolean): string[] =>
+  walk(markdown, (line, fenced) => (fenced || !drop(line) ? line : undefined));
+
+// A leading YAML block: the page's own frontmatter, not content.
+const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
+
+export function splitFrontmatter(markdown: string): { title?: string; body: string } {
+  const match = FRONTMATTER.exec(markdown);
+  if (!match) return { body: markdown };
+  const title = /^title:\s*(.+?)\s*$/m.exec(match[1] ?? "")?.[1]?.replace(/^(["'])(.*)\1$/, "$2");
+  return { title, body: markdown.slice(match[0].length) };
 }
 
 function tidy(lines: string[]): string {
@@ -33,7 +60,7 @@ function tidy(lines: string[]): string {
 export function overviewOf(readme: string): string {
   let sawH1 = false;
   return tidy(
-    outsideFences(readme, (line) => {
+    outsideFences(splitFrontmatter(readme).body, (line) => {
       if (!sawH1 && H1.test(line)) {
         sawH1 = true;
         return true;
@@ -51,8 +78,9 @@ const humanise = (slug: string): string => {
 // One docs file as a page: its first H1 is the title and leaves the body.
 export function pageOf(path: string, markdown: string): DocsPage {
   const slug = slugOf(path);
+  const { title: declared, body: content } = splitFrontmatter(markdown);
   let title: string | undefined;
-  const lines = outsideFences(markdown, (line) => {
+  const lines = outsideFences(content, (line) => {
     if (title === undefined) {
       const match = H1.exec(line);
       if (match?.[1]) {
@@ -62,19 +90,60 @@ export function pageOf(path: string, markdown: string): DocsPage {
     }
     return false;
   });
-  return { slug, title: title ?? humanise(slug), body: tidy(lines) };
+  return { slug, title: declared ?? title ?? humanise(slug), body: tidy(lines) };
 }
 
-// Rewrites relative links to a .md file into the generated route. A link to a
-// file that wasn't pulled, an external link and an anchor stay as written.
-export function rewriteLinks(body: string, repo: string, slugs: string[]): string {
-  return body.replace(/\]\(([^)\s]+?\.md)(#[^)\s]*)?\)/gi, (whole, target: string, hash = "") => {
-    if (/^[a-z][a-z0-9+.-]*:/i.test(target)) return whole;
-    const name = (target.split("/").pop() ?? target).replace(/\.md$/i, "");
-    if (name.toUpperCase() === "README") return `](/docs/${repo}/${hash})`;
-    const slug = name.toLowerCase();
-    return slugs.includes(slug) ? `](/docs/${repo}/${slug}/${hash})` : whole;
-  });
+// The slug each docs file is served at. `index` and `readme` are the Overview's,
+// so a docs file with either name is served as `docs-<name>`, and a name that
+// collides with another file's after lowercasing gets a numeric suffix.
+export function slugsFor(paths: string[]): Record<string, string> {
+  const taken = new Set<string>(["index", "readme"]);
+  const out: Record<string, string> = {};
+  for (const path of paths) {
+    let slug = slugOf(path);
+    if (slug === "index" || slug === "readme") slug = `docs-${slug}`;
+    const base = slug;
+    for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+    taken.add(slug);
+    out[path] = slug;
+  }
+  return out;
+}
+
+const resolvePath = (dir: string, target: string): string => {
+  const parts = dir ? dir.split("/") : [];
+  for (const part of target.split("/")) {
+    if (part === "..") parts.pop();
+    else if (part !== "." && part !== "") parts.push(part);
+  }
+  return parts.join("/");
+};
+
+// Rewrites relative links to a .md file into the generated route. `docs` maps
+// each pulled docs file's path to its slug and `dir` is the folder the page
+// came from, so only a link that resolves to the root README or to a pulled
+// docs file changes. Anything else, such as an external link, a file that
+// wasn't pulled or a README in a subfolder, stays as written. Code fences are
+// left alone.
+export function rewriteLinks(
+  body: string,
+  repo: string,
+  docs: Record<string, string>,
+  dir = "",
+): string {
+  const byLower = new Map(Object.entries(docs).map(([path, slug]) => [path.toLowerCase(), slug]));
+  const link = /\]\(<?([^)\s>]+?\.md)(#[^)\s>]*)?>?((?:\s+"[^"]*")?)\)/gi;
+  return walk(body, (line, fenced) =>
+    fenced
+      ? line
+      : line.replace(link, (whole, target: string, hash = "", title = "") => {
+          if (/^[a-z][a-z0-9+.-]*:|^\//i.test(target)) return whole;
+          const path = resolvePath(dir, target);
+          if (path.toLowerCase() === "readme.md") return `](/docs/${repo}/${hash}${title})`;
+          const slug = byLower.get(path.toLowerCase());
+          return slug ? `](/docs/${repo}/${slug}/${hash}${title})` : whole;
+        }),
+  ).join("\n");
 }
 
 // The file written for a page. `order` keeps the sidebar in the docs/ order.
@@ -95,13 +164,19 @@ export function absoluteImages(body: string, ownerRepo: string, dir: string): st
     }
     return `https://raw.githubusercontent.com/${ownerRepo}/HEAD/${parts.join("/")}`;
   };
-  return body
-    .replace(/(!\[[^\]]*\]\()([^)\s]+)(\))/g, (whole, a, target, c) => {
-      const url = resolve(target);
-      return url ? `${a}${url}${c}` : whole;
-    })
-    .replace(/(<img\b[^>]*?\ssrc=")([^"]+)(")/gi, (whole, a, target, c) => {
-      const url = resolve(target);
-      return url ? `${a}${url}${c}` : whole;
-    });
+  const image = /(!\[[^\]]*\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g;
+  const tag = /(<img\b[^>]*?\ssrc=(["']))([^"']+)(\2)/gi;
+  return walk(body, (line, fenced) =>
+    fenced
+      ? line
+      : line
+          .replace(image, (whole, a, target, c) => {
+            const url = resolve(target);
+            return url ? `${a}${url}${c}` : whole;
+          })
+          .replace(tag, (whole, a, _quote, target, c) => {
+            const url = resolve(target);
+            return url ? `${a}${url}${c}` : whole;
+          }),
+  ).join("\n");
 }

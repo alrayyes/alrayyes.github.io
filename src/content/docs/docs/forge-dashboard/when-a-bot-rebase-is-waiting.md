@@ -1,7 +1,7 @@
 ---
 title: "When a bot rebase is waiting"
 sidebar:
-  order: 32
+  order: 31
 ---
 
 `Dependabot: Rebase` and `Renovate: Rebase` don't rebase anything

@@ -1,7 +1,7 @@
 ---
 title: "Issues"
 sidebar:
-  order: 15
+  order: 14
 ---
 
 Open issues have their own page, `/issues.html`, reached from the **Issues**

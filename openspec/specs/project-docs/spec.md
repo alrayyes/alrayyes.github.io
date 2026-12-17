@@ -53,3 +53,16 @@ else the SDK's API reference, else it SHALL NOT be shown.
 
 - **WHEN** a repo has neither
 - **THEN** its row has no Docs button
+
+### Requirement: The pulled pages are committed as a seed
+
+The generated pages and `src/data/docs.json` SHALL be committed, so a build
+with no network, such as the unit, end-to-end and Lighthouse jobs, serves the
+same docs as the deploy build, which refreshes them first. A repo that is
+private, has no README or is not this site's to publish, such as the `wiki`
+Quartz fork, SHALL have no pages.
+
+#### Scenario: A build with no network
+
+- **WHEN** `bun run build` runs with no access to GitHub
+- **THEN** `/docs/` lists the repos in the committed index

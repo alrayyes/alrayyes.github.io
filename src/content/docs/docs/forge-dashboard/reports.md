@@ -1,7 +1,7 @@
 ---
 title: "Reports"
 sidebar:
-  order: 25
+  order: 24
 ---
 
 Every push to `main` that passes CI publishes the generated reports at

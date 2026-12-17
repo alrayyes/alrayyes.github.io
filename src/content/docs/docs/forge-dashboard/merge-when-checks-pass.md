@@ -1,7 +1,7 @@
 ---
 title: "Merge when checks pass"
 sidebar:
-  order: 19
+  order: 18
 ---
 
 Turn on **Auto-merge** and the pull request merges by itself once its checks

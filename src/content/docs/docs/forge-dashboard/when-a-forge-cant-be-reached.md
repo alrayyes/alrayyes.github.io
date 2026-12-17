@@ -1,7 +1,7 @@
 ---
 title: "When a forge can't be reached"
 sidebar:
-  order: 33
+  order: 32
 ---
 
 When a forge stops answering, the dashboard keeps the last data it read and

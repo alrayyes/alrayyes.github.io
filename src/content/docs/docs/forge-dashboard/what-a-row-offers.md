@@ -1,7 +1,7 @@
 ---
 title: "What a row offers"
 sidebar:
-  order: 31
+  order: 30
 ---
 
 A pull request row has at most two controls in its action column, in fixed

@@ -1,7 +1,7 @@
 ---
 title: "Update branches automatically"
 sidebar:
-  order: 29
+  order: 28
 ---
 
 A pull request that is behind its base branch can be brought up to date

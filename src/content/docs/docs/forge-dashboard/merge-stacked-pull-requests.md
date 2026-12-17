@@ -1,7 +1,7 @@
 ---
 title: "Merge stacked pull requests"
 sidebar:
-  order: 18
+  order: 17
 ---
 
 A stacked pull request is built on another open one. It targets that pull

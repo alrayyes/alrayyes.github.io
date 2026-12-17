@@ -1,7 +1,7 @@
 ---
 title: "Rate limit measurements"
 sidebar:
-  order: 22
+  order: 21
 ---
 
 Notes for contributors: the table that keeps every REST read in step with the

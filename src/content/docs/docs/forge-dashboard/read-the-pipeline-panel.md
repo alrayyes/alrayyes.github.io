@@ -1,7 +1,7 @@
 ---
 title: "Read the pipeline panel"
 sidebar:
-  order: 24
+  order: 23
 ---
 
 Press the CI pill on a row to open the pipeline panel. It lists every job and

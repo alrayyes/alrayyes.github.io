@@ -1,7 +1,7 @@
 ---
 title: "Why can't I merge this?"
 sidebar:
-  order: 37
+  order: 36
 ---
 
 Find the words you see on the pull request's row.

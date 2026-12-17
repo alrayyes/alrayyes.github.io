@@ -119,3 +119,33 @@ test("an API reference is linked from the Overview", async () => {
     "[API reference](https://apis.ryankes.eu/api/docs/api/)",
   );
 });
+
+test("a docs/index.md keeps the README as the Overview and is its own page", async () => {
+  const out = await pullDocs({
+    entries: [entry("a")],
+    source: source({ a: { "README.md": "# a\n\nOverview text.\n", "docs/index.md": "# Guide\n" } }),
+  });
+  expect(out.files["src/content/docs/docs/a/index.md"]).toContain("Overview text.");
+  expect(out.files["src/content/docs/docs/a/docs-index.md"]).toContain('title: "Guide"');
+  expect(out.index.a?.pages).toEqual([
+    { slug: "", title: "Overview" },
+    { slug: "docs-index", title: "Guide" },
+  ]);
+});
+
+test("a failed lookup is logged with its repo", async () => {
+  const messages: string[] = [];
+  await pull({
+    entries: [entry("a"), entry("b")],
+    source: {
+      isPrivate: async () => false,
+      list: async (repo) => {
+        if (repo.endsWith("/a")) throw new Error("403");
+        return ["README.md"];
+      },
+      read: async () => "# b\n",
+    },
+    log: (message) => messages.push(message),
+  });
+  expect(messages).toEqual(["a: 403"]);
+});
