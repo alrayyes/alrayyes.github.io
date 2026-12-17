@@ -11,7 +11,7 @@ listed. The front page lists every one with a filter, grouped into cards: each
 API with its SDK repos under it, then the groups declared in
 `src/data/repos.json`, then everything else. Every card is full width, and a
 strip of counts (repos, APIs, SDK repos and CI passing) sits above the filter,
-with a Groups nav of links to each card under it. Pressing `/` focuses the
+with links to each card, in a Groups nav, under it. Pressing `/` focuses the
 filter, and Reset clears it. Each row shows the badges from the repo's own
 README, and the filter narrows by name, kind, licence, and CI: whether the
 latest run passed or failed. A row is the repo's name and its kind label, then
