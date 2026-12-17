@@ -36,6 +36,7 @@
           "$ref": "#/$defs/url"
         },
         "tests": {
+          "description": "Either one JUnit .xml file, or a folder (a URL ending in /) holding several. scripts/tests-repos.ts sums the .xml files a folder's index links, and each is listed under Raw files.",
           "$ref": "#/$defs/url"
         },
         "coverage": {

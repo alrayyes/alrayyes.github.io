@@ -2,6 +2,7 @@
 // (see apis.schema.json). Fixed order, so every card reads the same.
 export interface Reports {
   lighthouse?: string;
+  // One JUnit .xml file, or a folder (a URL ending in /) holding several.
   tests?: string;
   coverage?: string;
   coverageXml?: string;
