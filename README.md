@@ -18,7 +18,8 @@ latest run passed or failed. A row is the repo's name and its kind label, then
 the OpenAPI spec and component catalogue as text links where it has them, then
 its badges in their own colours, without the CI and coverage ones. From a card
 width of 48rem the right side is five fixed columns: a CI pill, a coverage bar
-with its percent, the lowest Lighthouse score with its category (it opens
+with its percent, the lowest Lighthouse score as a number (the category is in
+its title and accessible name when under 100; it opens
 `/reports/<repo>/lighthouse/`), a Docs button and a Reports button to
 `/reports/<repo>/`. A repo with no value leaves its column empty. Below 48rem
 they become labelled pills. Each SDK is its own row. A repo with no code API

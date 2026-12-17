@@ -259,6 +259,14 @@ describe("lowest Lighthouse score", () => {
     expect(lowestScore(undefined)).toBeUndefined();
   });
 
+  test("ignores categories outside Lighthouse's four standard ones", () => {
+    expect(lowestScore({ performance: 100, "agentic-browsing": 40 })).toEqual({
+      category: "performance",
+      score: 100,
+    });
+    expect(lowestScore({ "agentic-browsing": 40 })).toBeUndefined();
+  });
+
   test("takes the first category on a tie, in Lighthouse's own order", () => {
     expect(lowestScore({ seo: 70, performance: 70 })).toEqual({
       category: "performance",

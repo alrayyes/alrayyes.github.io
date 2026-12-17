@@ -644,14 +644,22 @@ test("a Groups nav links each group's heading, and a hidden group's link hides",
   await expect(links.first()).toBeVisible();
 });
 
-test("a repo row shows its lowest Lighthouse score with its category, and one without reports shows none", async ({
+test("a repo row shows its lowest Lighthouse score as a number only, and one without reports shows none", async ({
   page,
 }) => {
   await page.goto("/");
   const pill = row(page, "forge-dashboard").locator("[data-lighthouse-badges]");
   await expect(pill).toBeVisible();
   await expect(pill).toContainText(/\d+%/);
-  await expect(pill).toContainText(/Perf|A11y|Practices|SEO/);
+  const shown = await pill.evaluate((a) =>
+    [...a.childNodes]
+      .filter((n) => n.nodeType === 3 || getComputedStyle(n as Element).position !== "absolute")
+      .map((n) => n.textContent)
+      .join(""),
+  );
+  expect(shown).toMatch(/\d+%/);
+  expect(shown).not.toMatch(/Perf|A11y|Practices|SEO|agentic/i);
+  await expect(pill).toHaveAttribute("title", /^Lowest: /);
   await expect(pill).toHaveAccessibleName(
     /lowest score of forge-dashboard: .*(Good|Needs improvement|Poor)/,
   );
@@ -663,6 +671,49 @@ test("a repo row shows its lowest Lighthouse score with its category, and one wi
   await expect(row(page, "hush-hush-go").locator("[data-lighthouse-badges]")).toHaveCount(0);
   await expectNoAxeViolations(page);
 });
+
+test("a pill at 100 names no category, and an extra Lighthouse category never shows", async ({
+  page,
+}) => {
+  await page.goto("/");
+  // scaffold-astro-site scores 100 in all four, plus a 0 in agentic-browsing.
+  const pill = row(page, "scaffold-astro-site").locator("[data-lighthouse-badges]");
+  await expect(pill).toContainText("100%");
+  await expect(pill).not.toHaveAttribute("title", /.+/);
+  const name = (await pill.evaluate((el) => el.textContent ?? "")).replace(/\s+/g, " ");
+  expect(name).not.toMatch(/agentic|Performance|Accessibility|Best practices|SEO|lowest/i);
+});
+
+for (const width of [1280, 768]) {
+  test(`every Lighthouse pill's text fits its column at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const pills = page.locator("[data-lighthouse-badges]");
+    expect(await pills.count()).toBeGreaterThan(3);
+    const overflowing = await pills.evaluateAll((all) =>
+      all
+        .filter((a) => {
+          const box = a.getBoundingClientRect();
+          // Only what's on screen: sr-only spans are absolutely positioned.
+          const shown = [...a.childNodes].filter(
+            (n) => n.nodeType === 3 || getComputedStyle(n as Element).position !== "absolute",
+          );
+          const rects = shown.flatMap((n) => {
+            const r = document.createRange();
+            r.selectNode(n);
+            return [r.getBoundingClientRect()];
+          });
+          const inner = {
+            left: Math.min(...rects.map((r) => r.left)),
+            right: Math.max(...rects.map((r) => r.right)),
+          };
+          return inner.right > box.right + 0.5 || inner.left < box.left - 0.5;
+        })
+        .map((a) => a.closest("[data-repo-row]")?.getAttribute("data-name")),
+    );
+    expect(overflowing).toEqual([]);
+  });
+}
 
 test("every repo row that links a Lighthouse report shows its score badges", async ({ page }) => {
   await page.goto("/");

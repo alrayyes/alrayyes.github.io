@@ -138,3 +138,11 @@ test("this site's own Playwright report keeps its Open test report button", asyn
     card(page, "Tests").getByRole("link", { name: /^Open test report/ }),
   ).toHaveAttribute("href", /\/reports\/tests\/playwright\/index\.html$/);
 });
+
+test("a Lighthouse category outside the four standard ones gets no score ring", async ({
+  page,
+}) => {
+  // The seed gives scaffold-astro-site an agentic-browsing score of 0.
+  await page.goto("/reports/scaffold-astro-site/");
+  await expect(page.locator("main")).not.toContainText(/agentic/i);
+});
