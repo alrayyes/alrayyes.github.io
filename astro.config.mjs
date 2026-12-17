@@ -19,6 +19,10 @@ export default defineConfig({
   // render-blocking insight) and GitHub Pages sets no cache headers to make
   // that round trip cheap on a repeat visit.
   build: { inlineStylesheets: "always" },
+  // Starlight switches link prefetching on, which adds an external script to
+  // every page: a second request in the critical chain, which Lighthouse's
+  // network-dependency-tree insight rejects. Pages are static and small.
+  prefetch: false,
   // The default theme's comment colour is 3:1 on its background, which axe
   // rejects; this one clears 4.5:1 for every token.
   markdown: { shikiConfig: { theme: "github-dark-high-contrast" } },

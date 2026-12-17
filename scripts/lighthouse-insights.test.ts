@@ -6,6 +6,20 @@ const report = (scores: Record<string, number | null>) => ({
 });
 
 describe("failingInsights", () => {
+  test("lets a docs page chain Starlight's search scripts, and still holds it to the rest", () => {
+    const scores = Object.fromEntries(ASSERTED.map((id) => [id, 1]));
+    scores["network-dependency-tree-insight"] = 0;
+    expect(failingInsights(report(scores), "docs-hush-hush-cli.report.json")).toEqual([]);
+    expect(failingInsights(report(scores), "docs.report.json")).toEqual([]);
+    expect(failingInsights(report(scores), "privacy.report.json")).toEqual([
+      "network-dependency-tree-insight",
+    ]);
+    scores["render-blocking-insight"] = 0;
+    expect(failingInsights(report(scores), "docs.report.json")).toEqual([
+      "render-blocking-insight",
+    ]);
+  });
+
   test("is empty when every asserted insight scores 1", () => {
     const scores = Object.fromEntries(ASSERTED.map((id) => [id, 1]));
     expect(failingInsights(report(scores))).toEqual([]);
