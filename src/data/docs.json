@@ -1,0 +1,644 @@
+{
+  "repos": {
+    "alrayyes.github.io": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        },
+        {
+          "slug": "storybook",
+          "title": "Component catalogue"
+        }
+      ]
+    },
+    "backup-git-repos": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        },
+        {
+          "slug": "configuration",
+          "title": "Configuration reference"
+        },
+        {
+          "slug": "flags",
+          "title": "Flags"
+        },
+        {
+          "slug": "metadata-export",
+          "title": "Metadata export"
+        },
+        {
+          "slug": "restoring",
+          "title": "Restoring a repository"
+        }
+      ]
+    },
+    "bot-pr-watchdog": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "bun-with-git": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "cloudflare-wrangler": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "deploy-ssh": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "forge-dashboard": {
+      "description": "A single-page dashboard of open pull requests, issues, and CI/CD status across GitHub and Forgejo repositories.",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        },
+        {
+          "slug": "accounts",
+          "title": "Accounts"
+        },
+        {
+          "slug": "act-on-many-pull-requests",
+          "title": "Act on many pull requests"
+        },
+        {
+          "slug": "api",
+          "title": "API"
+        },
+        {
+          "slug": "bring-a-branch-up-to-date",
+          "title": "Bring a branch up to date"
+        },
+        {
+          "slug": "changelog-page",
+          "title": "The changelog page"
+        },
+        {
+          "slug": "configuration",
+          "title": "Configuration"
+        },
+        {
+          "slug": "delete-the-source-branch",
+          "title": "Delete the source branch"
+        },
+        {
+          "slug": "deployment",
+          "title": "Deployment"
+        },
+        {
+          "slug": "e2e-audit",
+          "title": "E2E audit: which specs could run below the browser"
+        },
+        {
+          "slug": "error-pages",
+          "title": "Error pages"
+        },
+        {
+          "slug": "fix-a-missing-token-permission",
+          "title": "Fix a missing token permission"
+        },
+        {
+          "slug": "forge-differences",
+          "title": "What works differently on each forge"
+        },
+        {
+          "slug": "github-app",
+          "title": "Set up a GitHub App"
+        },
+        {
+          "slug": "issues",
+          "title": "Issues"
+        },
+        {
+          "slug": "live-updates",
+          "title": "Live updates and filters"
+        },
+        {
+          "slug": "main-branches",
+          "title": "Main branches"
+        },
+        {
+          "slug": "merge-stacked-pull-requests",
+          "title": "Merge stacked pull requests"
+        },
+        {
+          "slug": "merge-when-checks-pass",
+          "title": "Merge when checks pass"
+        },
+        {
+          "slug": "pull-request-pages",
+          "title": "Pull request pages"
+        },
+        {
+          "slug": "queue-an-update-for-the-rate-limit",
+          "title": "Queue an update for the rate limit"
+        },
+        {
+          "slug": "rate-limit-measurements",
+          "title": "Rate limit measurements"
+        },
+        {
+          "slug": "rate-limits",
+          "title": "Rate limits"
+        },
+        {
+          "slug": "read-the-pipeline-panel",
+          "title": "Read the pipeline panel"
+        },
+        {
+          "slug": "reports",
+          "title": "Reports"
+        },
+        {
+          "slug": "rerun-failed-checks",
+          "title": "Rerun failed checks"
+        },
+        {
+          "slug": "running",
+          "title": "Running it"
+        },
+        {
+          "slug": "storybook",
+          "title": "Component catalogue"
+        },
+        {
+          "slug": "update-branches-automatically",
+          "title": "Update branches automatically"
+        },
+        {
+          "slug": "webhooks",
+          "title": "Webhooks"
+        },
+        {
+          "slug": "what-a-row-offers",
+          "title": "What a row offers"
+        },
+        {
+          "slug": "when-a-bot-rebase-is-waiting",
+          "title": "When a bot rebase is waiting"
+        },
+        {
+          "slug": "when-a-forge-cant-be-reached",
+          "title": "When a forge can't be reached"
+        },
+        {
+          "slug": "when-a-pull-request-is-empty",
+          "title": "When a pull request is empty"
+        },
+        {
+          "slug": "when-a-run-is-held-or-doesnt-start",
+          "title": "When a run is held or doesn't start"
+        },
+        {
+          "slug": "when-an-action-is-refused",
+          "title": "When an action is refused"
+        },
+        {
+          "slug": "why-cant-i-merge-this",
+          "title": "Why can't I merge this?"
+        }
+      ]
+    },
+    "forge-dashboard-e2e-fixture": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "forge-dashboard-sdk-go": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "forge-dashboard-sdk-node": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "forge-dashboard-sdk-php": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "forge-dashboard-sdk-python": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        },
+        {
+          "slug": "docs-index",
+          "title": "forge-dashboard-sdk-python"
+        },
+        {
+          "slug": "reference",
+          "title": "API reference"
+        }
+      ]
+    },
+    "forgejo-caldav-sync": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "forgejo-mirror-sync": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "forgejo-time-sync": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "form-handler": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "gwttr": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "hush-hush": {
+      "description": "Self-hosted secrets object store: age-sealed ciphertext, no plaintext ever stored or returned.",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "hush-hush-action": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "hush-hush-cli": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        },
+        {
+          "slug": "audit-log",
+          "title": "Audit log"
+        },
+        {
+          "slug": "configuration",
+          "title": "Configuration"
+        },
+        {
+          "slug": "consumers",
+          "title": "Consumers"
+        },
+        {
+          "slug": "objects",
+          "title": "Objects"
+        },
+        {
+          "slug": "server-checks",
+          "title": "Server checks"
+        },
+        {
+          "slug": "tokens",
+          "title": "Consumer tokens"
+        }
+      ]
+    },
+    "hush-hush-go": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "hush-hush-node": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "hush-hush-php": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "hush-hush-python": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        },
+        {
+          "slug": "docs-index",
+          "title": "hush-hush-python"
+        },
+        {
+          "slug": "reference",
+          "title": "API reference"
+        }
+      ]
+    },
+    "linkwarden-obsidian-sync": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        },
+        {
+          "slug": "install",
+          "title": "Installation"
+        },
+        {
+          "slug": "usage",
+          "title": "Usage"
+        }
+      ]
+    },
+    "ltex-cli-plus": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "movie-planner": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        },
+        {
+          "slug": "architecture",
+          "title": "Architecture"
+        },
+        {
+          "slug": "calendar-schema",
+          "title": "Calendar data schema"
+        },
+        {
+          "slug": "install",
+          "title": "Installing movie-planner"
+        },
+        {
+          "slug": "pathe-mail-import",
+          "title": "pathe-mail-import"
+        },
+        {
+          "slug": "usage",
+          "title": "Usage"
+        }
+      ]
+    },
+    "movie-planner-web": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        },
+        {
+          "slug": "calendar-schema",
+          "title": "Calendar schema"
+        }
+      ]
+    },
+    "org-roam-to-obsidian": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "release-watch": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "scaffold-arch-package": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "scaffold-astro-site": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "scaffold-deb-package": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "scaffold-go-api": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "scaffold-nix-package": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "scaffold-python-cli": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        },
+        {
+          "slug": "install",
+          "title": "Installing scaffold-python-cli"
+        }
+      ]
+    },
+    "scaffold-rpm-package": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "scaffold-typescript-cli": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "service-not-ready": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "tempus-fugit": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "washy-washy-cli": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "washy-washy-core": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        },
+        {
+          "slug": "architecture",
+          "title": "Architecture"
+        }
+      ]
+    },
+    "washy-washy-pdf": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    },
+    "washy-washy-web": {
+      "description": "",
+      "pages": [
+        {
+          "slug": "",
+          "title": "Overview"
+        }
+      ]
+    }
+  }
+}

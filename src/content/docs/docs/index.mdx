@@ -1,0 +1,20 @@
+---
+title: Project docs
+description: The README and docs pages of every project in the catalogue.
+template: splash
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+import docs from "../../../data/docs.json";
+
+Search covers every project at once. Pick one to read its overview.
+
+<CardGrid>
+  {Object.entries(docs.repos).map(([name, repo]) => (
+    <LinkCard
+      title={name}
+      href={`/docs/${name}/`}
+      description={`${repo.description} ${repo.pages.length} ${repo.pages.length === 1 ? "page" : "pages"}.`}
+    />
+  ))}
+</CardGrid>

@@ -1,0 +1,139 @@
+---
+title: "Overview"
+sidebar:
+  order: 0
+---
+
+<!-- vale Vale.Terms = NO -->
+
+<!-- vale Vale.Terms = YES -->
+
+Finds `alrayyes`'s public, non-fork GitHub repos that have no pull mirror
+under the `alrayyes` user namespace on git.higherlearning.eu yet, creates
+one for each, and fixes any archived-state mismatch on mirrors that already
+exist. GitHub is always the source of truth; nothing here ever writes back
+to GitHub.
+
+A manual, on-demand tool — run it when you think of it, not on a schedule.
+It reuses whatever `gh` and `tea` are already authenticated as on the
+machine it runs on; it never handles a credential itself.
+
+## What it does, and doesn't do
+
+- Skips forks — a fork isn't something you created, so mirroring it here
+  would just duplicate someone else's repo under your own name.
+- Skips a GitHub repo that's already archived and has no mirror yet — an
+  archived repo is settled; not worth mirroring for the first time.
+- Skips a name that already exists on Forgejo as a non-mirror repo (a
+  `scaffold-*` template's GitHub-native sibling, say) — those are
+  deliberately independent repos, not something to overwrite.
+- Never touches a Forgejo repo that has no matching GitHub repo — it might
+  be hand-created, or mirror something that's since gone private or been
+  deleted.
+- Only ever mutates two things on Forgejo: creating a new pull mirror, and
+  flipping an existing mirror's `archived` flag to match GitHub.
+
+## Requirements
+
+- **Go 1.26.9 or newer.**
+- **[bun](https://bun.sh)**, for the tooling that isn't Go — commitlint,
+  Biome, markdownlint, and the [lefthook](https://lefthook.dev) that
+  runs the git hooks. There's a `package.json`, but nothing here is
+  JavaScript; it exists only so those tools resolve and stay pinned.
+- **[golangci-lint](https://golangci-lint.run)**, pinned in
+  [CONTRIBUTING.md](CONTRIBUTING.md#getting-set-up).
+- **[`gh`](https://cli.github.com)**, already authenticated as the account
+  that owns the GitHub repos.
+- **[`tea`](https://forgejo.org/docs/next/user/tea/)**, already
+  authenticated against git.higherlearning.eu with write access to your
+  own namespace there.
+
+## Reports
+
+Every push to `main` with a green pipeline publishes its reports:
+
+- [Test results][tests] (JUnit XML)
+- [Coverage][coverage] (HTML, built by `ReportGenerator`: a summary and a
+  sortable table), with the [Cobertura XML][cobertura], and the
+  [Go cover profile][profile]
+
+[tests]: https://apis.ryankes.eu/forgejo-mirror-sync/reports/tests/unit.xml
+[coverage]: https://apis.ryankes.eu/forgejo-mirror-sync/reports/coverage/
+[cobertura]: https://apis.ryankes.eu/forgejo-mirror-sync/reports/coverage/coverage.xml
+[profile]: https://apis.ryankes.eu/forgejo-mirror-sync/reports/coverage/coverage.out
+
+## Installation
+
+```sh
+go install github.com/alrayyes/forgejo-mirror-sync/cmd/forgejo-mirror-sync@latest
+```
+
+Pin a specific release instead of `@latest` for a reproducible install —
+`@v0.1.0`, say.
+
+## Usage
+
+```sh
+./forgejo-mirror-sync
+```
+
+Without a flag it prints everything it's about to do — mirrors to create,
+archived-state fixes — and asks for one confirmation before making any of
+it happen.
+
+```text
+--github-owner string    GitHub account to read public repos from (default "alrayyes")
+--forgejo-owner string   Forgejo namespace mirrors live under (default "alrayyes")
+--dry-run                Print the plan and exit; never prompts, never writes
+--yes, -y                Skip the confirmation prompt (for a later scripted run)
+--verbose                Log why each repo was skipped and the exact API calls made
+```
+
+`--dry-run` and `--yes` both bypass the prompt; `--dry-run` additionally
+guarantees nothing is written, `--yes` still writes.
+
+## Configuration
+
+Flags win over environment variables (`FORGEJO_MIRROR_SYNC_GITHUB_OWNER`,
+`FORGEJO_MIRROR_SYNC_FORGEJO_OWNER`, and so on), which win over a config
+file, which wins over the built-in defaults shown in the flags list.
+
+```sh
+forgejo-mirror-sync init
+```
+
+writes a starter config file, populated with today's defaults, to
+`$XDG_CONFIG_HOME/forgejo-mirror-sync/config.yaml` (`~/.config/` if
+`XDG_CONFIG_HOME` isn't set). The first time you run the tool with no
+config file and no relevant environment variable set, it offers to run
+`init` for you; say no (or run non-interactively with no `--yes`) and it
+just continues on the built-in defaults for that one run.
+
+## Docker
+
+```sh
+docker run --rm ghcr.io/alrayyes/forgejo-mirror-sync:latest --dry-run
+```
+
+The image bundles its own `gh` and `tea` — mount your existing credentials
+in to use it for real:
+
+```sh
+docker run --rm \
+  -v "$HOME/.config/gh:/home/mirror-sync/.config/gh:ro" \
+  -v "$HOME/.config/tea:/home/mirror-sync/.config/tea:ro" \
+  ghcr.io/alrayyes/forgejo-mirror-sync:latest
+```
+
+**`linux/amd64` only for now** — the image bakes in a pinned `gh`/`tea`
+binary pair for that one architecture; `arm64` is a real gap, not an
+oversight (see the `Dockerfile`'s own comment).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the toolchain, the hooks, and
+how a change gets reviewed and released.
+
+## Licence
+
+[GPL-3.0](LICENSE).

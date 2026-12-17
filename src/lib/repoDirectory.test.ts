@@ -234,6 +234,19 @@ describe("directoryRows", () => {
     expect(byName("scaffold-go-api")?.spec).toBeUndefined();
   });
 
+  test("generated docs win over a repo's own docs link", () => {
+    const withDocs = directoryRows({
+      pages: ["/src/pages/index.astro"],
+      apis,
+      others,
+      docsPages: { "Hush-Hush": true, "scaffold-go-api": true },
+    });
+    const find = (name: string) => flatten(withDocs).find((row) => row.name === name);
+    expect(find("Hush-Hush")?.docs).toBe("/docs/Hush-Hush/");
+    expect(find("scaffold-go-api")?.docs).toBe("/docs/scaffold-go-api/");
+    expect(find("hush-hush-go")?.docs).toBe("https://example.test/go");
+  });
+
   test("carries the docs link of a repo that isn't an API or SDK", () => {
     expect(byName("scaffold-go-api")?.docs).toBe("https://example.test/scaffold-docs");
   });

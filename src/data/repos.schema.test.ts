@@ -112,11 +112,11 @@ test("the schema accepts a docs link on a repo and rejects one that isn't https"
   expect(validate({ groups: [], repos: [repo({ docs: "http://example.test/docs" })] })).toBe(false);
 });
 
-// A row with no docs shows no Docs button, so a repo without them is a choice.
-// wiki is a Quartz site that syncs outside the usual flow; its README says nothing a visitor needs.
-test("every listed repo links its docs, its README where it has no code API", () => {
-  const without = read("repos.json")
-    .repos.filter((entry: { docs?: string }) => !entry.docs)
+// The Docs button opens the generated pages at /docs/<repo>/ (docs.json), so
+// a repo's entry only carries a docs link for an API reference elsewhere.
+test("no repo links its README as docs", () => {
+  const readmeLinks = read("repos.json")
+    .repos.filter((entry: { docs?: string }) => (entry.docs ?? "").endsWith("#readme"))
     .map((entry: { name: string }) => entry.name);
-  expect(without).toEqual(["wiki"]);
+  expect(readmeLinks).toEqual([]);
 });

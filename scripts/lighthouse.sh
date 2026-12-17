@@ -57,7 +57,10 @@ IFS=/ read -r shard shards <<<"${LIGHTHOUSE_SHARD:-1/1}"
 
 # dist/index.html is the home page; dist/privacy/index.html is "privacy". The
 # pages under dist/reports/ only display other reports, so they aren't audited.
-find dist -name index.html -not -path 'dist/reports/*' | sort | scripts/lighthouse-shard.sh "$shard" "$shards" | while read -r file; do
+# The generated docs are about 160 pages from one template, so only the docs
+# landing page and one deep page stand for them; the rest would add minutes
+# for the same markup.
+{ find dist -name index.html -not -path 'dist/reports/*' -not -path 'dist/docs/*'; printf '%s\n' dist/docs/index.html dist/docs/hush-hush-cli/index.html; } | sort | scripts/lighthouse-shard.sh "$shard" "$shards" | while read -r file; do
   dir=$(dirname "${file#dist}")
   path=${dir#/}
   page=${path:-home}
