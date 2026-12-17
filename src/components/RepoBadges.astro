@@ -9,10 +9,9 @@ interface Props {
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const { name, badges: all } = Astro.props;
 // The row states CI in words and coverage as a bar, so those README badges would repeat them.
+const hidden = new Set(["ci", "coverage"]);
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
-const badges = all.filter(
-  (badge) => badge.kind !== "ci" && badge.kind !== "coverage",
-);
+const badges = all.filter((badge) => !hidden.has(badge.kind));
 ---
 
 {/* The README's own badge images, at their native 20px height. Each link is
