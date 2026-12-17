@@ -1,0 +1,30 @@
+---
+// biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
+import { COLUMNS } from "../lib/repoColumns";
+
+interface Props {
+  // Extra classes for the outer row, such as the card's side padding.
+  class?: string;
+}
+
+// biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
+const { class: extra = "" } = Astro.props;
+---
+
+<div
+  data-column-header
+  aria-hidden="true"
+  class:list={[
+    "hidden pt-2 text-xs font-medium tracking-wide text-slate-500 uppercase @3xl:grid @3xl:grid-cols-[minmax(0,1fr)_auto] @3xl:gap-x-4 dark:text-slate-400",
+    extra,
+  ]}
+>
+  <span>Repository</span>
+  <span class:list={["grid gap-x-2", COLUMNS]}>
+    <span>CI</span>
+    <span>Coverage</span>
+    <span>Lighthouse</span>
+    <span />
+    <span />
+  </span>
+</div>

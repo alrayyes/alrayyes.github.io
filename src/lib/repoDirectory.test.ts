@@ -9,6 +9,7 @@ import {
   filterRows,
   flatten,
   licences,
+  lowestScore,
 } from "./repoDirectory";
 import type { RepoGroup } from "./repoGroups";
 
@@ -228,6 +229,40 @@ describe("Lighthouse scores", () => {
       performance: 91,
     });
     expect(rows.find((row) => row.name === "hush-hush-go")?.lighthouseScores).toBeUndefined();
+  });
+});
+
+describe("coverage percent", () => {
+  const rows = flatten(
+    directoryRows({
+      pages: [],
+      apis,
+      others,
+      coveragePercent: { "Hush-Hush": 87 },
+    }),
+  );
+
+  test("carries a repo's line coverage from the snapshot, and none without one", () => {
+    expect(rows.find((row) => row.name === "Hush-Hush")?.coveragePercent).toBe(87);
+    expect(rows.find((row) => row.name === "hush-hush-go")?.coveragePercent).toBeUndefined();
+  });
+});
+
+describe("lowest Lighthouse score", () => {
+  test("is the lowest score with its category, and none without scores", () => {
+    expect(lowestScore({ performance: 91, seo: 64, accessibility: 100 })).toEqual({
+      category: "seo",
+      score: 64,
+    });
+    expect(lowestScore({})).toBeUndefined();
+    expect(lowestScore(undefined)).toBeUndefined();
+  });
+
+  test("takes the first category on a tie, in Lighthouse's own order", () => {
+    expect(lowestScore({ seo: 70, performance: 70 })).toEqual({
+      category: "performance",
+      score: 70,
+    });
   });
 });
 

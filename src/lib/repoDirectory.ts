@@ -48,6 +48,8 @@ export interface DirectoryRow {
   ciStatus: CiStatus;
   // The repo's average Lighthouse scores from the build-time snapshot, if it has them.
   lighthouseScores?: Record<string, number>;
+  // The repo's line coverage as a whole percent, from the build-time snapshot.
+  coveragePercent?: number;
   // The id of the group repos.json puts this repo in, if any.
   group?: string;
   // An API's SDKs, listed under it. Empty for every other kind.
@@ -137,12 +139,14 @@ export function directoryRows({
   others,
   ciStatus = {},
   lighthouseScores = {},
+  coveragePercent = {},
 }: {
   pages: string[];
   apis: Api[];
   others: OtherRepo[];
   ciStatus?: Record<string, CiStatus>;
   lighthouseScores?: Record<string, Record<string, number>>;
+  coveragePercent?: Record<string, number>;
 }): DirectoryRow[] {
   const known = knownAbout(apis, others);
   const parents = sdkParents(apis);
@@ -163,6 +167,7 @@ export function directoryRows({
         license,
         ciStatus: ciStatus[section.name] ?? "unknown",
         lighthouseScores: lighthouseScores[section.name],
+        coveragePercent: coveragePercent[section.name],
         lighthouse: inGroup("Lighthouse").length > 0 ? `${detail}lighthouse/` : undefined,
         tests: inGroup("Tests").length > 0 ? `${detail}tests/` : undefined,
         coverage: inGroup("Coverage").find((file) => file.format === "HTML")?.href,
@@ -184,6 +189,24 @@ export function directoryRows({
     else top.push(row);
   }
   return top;
+}
+
+// Lighthouse's four categories, in its own order, which also breaks a tie.
+const CATEGORY_ORDER = ["performance", "accessibility", "best-practices", "seo"];
+
+// The lowest score a repo has and the category it belongs to. A repo may have
+// one to three categories, so this never assumes four.
+export function lowestScore(
+  scores: Record<string, number> | undefined,
+): { category: string; score: number } | undefined {
+  const entries = Object.entries(scores ?? {}).sort(
+    ([a], [b]) => CATEGORY_ORDER.indexOf(a) - CATEGORY_ORDER.indexOf(b),
+  );
+  let lowest: { category: string; score: number } | undefined;
+  for (const [category, score] of entries) {
+    if (lowest === undefined || score < lowest.score) lowest = { category, score };
+  }
+  return lowest;
 }
 
 // Every row, SDKs included, in display order.

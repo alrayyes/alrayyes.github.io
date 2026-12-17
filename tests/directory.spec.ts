@@ -72,46 +72,41 @@ test("each repo's name links to its repo", async ({ page }) => {
   ).toHaveAttribute("href", "https://github.com/alrayyes/forge-dashboard-sdk-go");
 });
 
-test("Lighthouse and Test results each have an icon and a text label", async ({ page }) => {
+test("the Lighthouse pill, the coverage bar and the Reports button each say what they are", async ({
+  page,
+}) => {
   await page.goto("/");
-  const apiRow = row(page, "hush-hush");
-  const lighthouse = apiRow.getByRole("link", { name: /^Lighthouse/ });
-  const tests = apiRow.getByRole("link", { name: /^Test results/ });
-  for (const link of [lighthouse, tests]) {
-    await expect(link.locator("svg[aria-hidden='true']")).toHaveCount(1);
-  }
-});
-
-test("coverage and the raw files each have an icon", async ({ page }) => {
-  await page.goto("/");
+  const api = row(page, "hush-hush");
+  const lighthouse = api.getByRole("link", { name: /^Lighthouse/ });
+  await expect(lighthouse.locator("svg[aria-hidden='true']")).toHaveCount(1);
+  await expect(lighthouse).toContainText(/\d+%/);
+  await expect(lighthouse).toHaveAttribute("data-band", /^(green|amber|red)$/);
+  const reports = api.getByRole("link", { name: /^Reports/ });
+  await expect(reports.locator("svg[aria-hidden='true']")).toHaveCount(1);
   const go = row(page, "forge-dashboard-sdk-go");
   const coverage = go.getByRole("link", { name: /^Coverage/ });
   await expect(coverage).toHaveAttribute(
     "href",
     "https://apis.ryankes.eu/forge-dashboard-sdk-go/reports/coverage/",
   );
-  await expect(coverage.locator("svg[aria-hidden='true']")).toHaveCount(1);
-  const xml = go.getByRole("link", { name: /^coverage\.xml/ });
-  await expect(xml.locator("svg[aria-hidden='true']")).toHaveCount(1);
+  await expect(coverage).toContainText(/\d+%/);
 });
 
 test("a link's name says which repo it belongs to, and still starts with its visible text", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(
-    row(page, "forge-dashboard-sdk-go").getByRole("link", {
-      name: "Coverage for forge-dashboard-sdk-go",
-    }),
-  ).toBeVisible();
+  const go = row(page, "forge-dashboard-sdk-go");
+  await expect(go.getByRole("link", { name: /^Coverage .*forge-dashboard-sdk-go$/ })).toBeVisible();
+  await expect(go.getByRole("link", { name: "Reports for forge-dashboard-sdk-go" })).toBeVisible();
 });
 
-test("this site's own row links its report files", async ({ page }) => {
+test("this site's own row links its Lighthouse page and its reports", async ({ page }) => {
   await page.goto("/");
   const site = row(page, "alrayyes.github.io");
-  await expect(site.getByRole("link", { name: /^coverage\.xml/ })).toHaveAttribute(
+  await expect(site.getByRole("link", { name: /^Reports/ })).toHaveAttribute(
     "href",
-    "/reports/coverage/coverage.xml",
+    "/reports/alrayyes.github.io/",
   );
   await expect(site.getByRole("link", { name: /^Lighthouse/ })).toHaveAttribute(
     "href",
@@ -279,7 +274,7 @@ test("a row says whether its CI passed, in words and an icon, not colour alone",
 }) => {
   await page.goto("/");
   const label = row(page, "forge-dashboard").locator("[data-ci-status-label]");
-  await expect(label).toHaveText("CI passing");
+  await expect(label).toHaveText(/^CI passing$/i);
   await expect(label.locator("svg[aria-hidden='true']")).toHaveCount(1);
   await expect(row(page, "forge-dashboard")).toHaveAttribute("data-ci-status", "passing");
   await expect(row(page, "wiki").locator("[data-ci-status-label]")).toHaveCount(0);
@@ -518,45 +513,6 @@ test("the stats strip shows counts that match the rows on the page", async ({ pa
   await expect(strip).not.toContainText(/coverage|refreshed/i);
 });
 
-test("product cards sit two to a row on a wide screen and stack on a phone", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/");
-  // The filter block appears once the script has run and moves everything below
-  // it, so wait for that before measuring.
-  await expect(page.locator("#directory-filter")).toBeVisible();
-  const tops = () =>
-    page.evaluate(() => {
-      const top = (title: string) => {
-        const heading = [...document.querySelectorAll("h2")].find(
-          (h) => h.textContent?.trim() === title,
-        );
-        return Math.round(heading?.closest("section")?.getBoundingClientRect().top ?? Number.NaN);
-      };
-      return [top("washy-washy"), top("movie-planner")];
-    });
-  const [washy, movie] = await tops();
-  expect(washy).toBe(movie);
-  await page.setViewportSize({ width: 375, height: 800 });
-  const [washyPhone, moviePhone] = await tops();
-  expect(washyPhone).toBeLessThan(moviePhone);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
-});
-
-test("the Scaffolds section is a grid of three or more columns on a wide screen", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/");
-  const tops = await section(page, "Scaffolds")
-    .locator("[data-repo-row]")
-    .evaluateAll((rows) => rows.map((el) => Math.round(el.getBoundingClientRect().top)));
-  expect(tops.filter((top) => top === tops[0]).length).toBeGreaterThanOrEqual(3);
-  const links = section(page, "Scaffolds").locator("[data-repo-row] a");
-  for (const link of await links.all()) {
-    expect((await link.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(24);
-  }
-});
-
 test("pressing / focuses the name filter, except inside a field or with a modifier", async ({
   page,
 }) => {
@@ -615,26 +571,24 @@ test("repo rows skip rendering work until they near the viewport", async ({ page
   expect(new Set(values)).toEqual(new Set(["auto"]));
 });
 
-test("a row's links are one plain line, not outlined buttons", async ({ page }) => {
+test("OpenAPI spec and component catalogue are text links, Docs and Reports are buttons", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   const api = row(page, "forge-dashboard");
-  const links = api.getByRole("list", { name: "Links for forge-dashboard", exact: true });
-  await expect(links.getByRole("link")).toHaveCount(
-    await api
-      .getByRole("link", {
-        name: /^(Lighthouse|Test results|Coverage|OpenAPI spec|Docs|Component catalogue|.*\.xml)/,
-      })
-      .count(),
-  );
-  for (const link of await links.getByRole("link").all()) {
+  for (const name of [/^OpenAPI spec/, /^Component catalogue/]) {
+    const link = api.getByRole("link", { name });
     expect(await link.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe("0px");
   }
-  const lighthouse = await links.getByRole("link", { name: /^Lighthouse/ }).boundingBox();
-  const coverage = await links.getByRole("link", { name: /^Coverage/ }).boundingBox();
-  expect(Math.abs((lighthouse?.y ?? 0) - (coverage?.y ?? 0))).toBeLessThan(12);
+  for (const name of [/^Docs/, /^Reports/]) {
+    const button = api.getByRole("link", { name });
+    expect(await button.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe("1px");
+    expect((await button.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(36);
+  }
 });
 
-test("badges show in colour without the CI and coverage ones, and the CI status sits at the right of the name", async ({
+test("badges show in colour without the CI and coverage ones, and the CI status sits to the right of the name", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -649,7 +603,11 @@ test("badges show in colour without the CI and coverage ones, and the CI status 
   await expect(strip.getByRole("img", { name: "release", exact: true })).toHaveCount(1);
   const status = await api.locator("[data-ci-status-label]").boundingBox();
   const name = await api.getByRole("heading").boundingBox();
-  expect(Math.abs((status?.y ?? 0) - (name?.y ?? 0))).toBeLessThan(24);
+  const box = await api.boundingBox();
+  expect(status?.y ?? 0).toBeGreaterThanOrEqual(box?.y ?? 0);
+  expect((status?.y ?? 0) + (status?.height ?? 0)).toBeLessThanOrEqual(
+    (box?.y ?? 0) + (box?.height ?? 0),
+  );
   expect(status?.x ?? 0).toBeGreaterThan((name?.x ?? 0) + (name?.width ?? 0));
 });
 
@@ -689,30 +647,23 @@ test("the Lighthouse tile reads cleanly at 375px: a spaced heading and the score
   expect(tops[2]).toBeGreaterThan(tops[0] ?? 0);
 });
 
-test("a repo row shows its Lighthouse scores as rings with the percentage, and one without reports shows none", async ({
+test("a repo row shows its lowest Lighthouse score with its category, and one without reports shows none", async ({
   page,
 }) => {
   await page.goto("/");
-  const row = page.locator('[data-repo-row][data-name="forge-dashboard"]');
-  const badges = row.locator("[data-lighthouse-badges]");
-  await expect(badges).toBeVisible();
-  const performance = badges.locator('[data-score="performance"]');
-  await expect(performance).toContainText(/^\s*\d+%/);
-  await expect(performance).toContainText("Perf");
-  await expect(performance).toContainText(/Good|Needs improvement|Poor/);
-  await expect(performance).toHaveAttribute("data-band", /^(green|amber|red)$/);
-  await expect(performance.locator("svg[aria-hidden='true']")).toHaveCount(1);
-  // One ring per category the repo's reports carry, no more: a category that has left the
-  // reports gets no ring.
+  const pill = row(page, "forge-dashboard").locator("[data-lighthouse-badges]");
+  await expect(pill).toBeVisible();
+  await expect(pill).toContainText(/\d+%/);
+  await expect(pill).toContainText(/Perf|A11y|Practices|SEO/);
+  await expect(pill).toHaveAccessibleName(
+    /lowest score of forge-dashboard: .*(Good|Needs improvement|Poor)/,
+  );
   const { repos } = JSON.parse(readFileSync("src/data/lighthouse-scores.json", "utf8")) as {
     repos: Record<string, { scores: Record<string, number> }>;
   };
-  await expect(badges.locator("[data-score]")).toHaveCount(
-    Object.keys(repos["forge-dashboard"]?.scores ?? {}).length,
-  );
-  await expect(
-    page.locator('[data-repo-row][data-name="hush-hush-go"]').locator("[data-lighthouse-badges]"),
-  ).toHaveCount(0);
+  const lowest = Math.min(...Object.values(repos["forge-dashboard"]?.scores ?? {}));
+  await expect(pill).toContainText(`${lowest}%`);
+  await expect(row(page, "hush-hush-go").locator("[data-lighthouse-badges]")).toHaveCount(0);
   await expectNoAxeViolations(page);
 });
 
@@ -732,3 +683,116 @@ test("every repo row that links a Lighthouse report shows its score badges", asy
     ).toHaveCount(1);
   }
 });
+
+test.describe("the fixed columns", () => {
+  test("a row's CI, coverage, Lighthouse, Docs and Reports sit in the same columns on every row", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const columns = async (name: string) => {
+      const list = row(page, name).getByRole("list", {
+        name: `Status and links for ${name}`,
+        exact: true,
+      });
+      const boxes = await list.locator(":scope > li").evaluateAll((items) => {
+        // Measured from the row's right edge: a card's padding and an SDK's
+        // indent move the whole row, never the columns within it.
+        const edge = items[0]?.closest("[data-repo-row]")?.getBoundingClientRect().right ?? 0;
+        return items.map((item) => Math.round(edge - item.getBoundingClientRect().left));
+      });
+      return boxes;
+    };
+    const full = await columns("forge-dashboard");
+    const sparse = await columns("wiki");
+    expect(full).toHaveLength(5);
+    expect(sparse).toEqual(full);
+  });
+
+  test("the pills say what they are, and a missing value leaves its slot empty", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const api = row(page, "forge-dashboard");
+    await expect(api.locator("[data-ci-status-label]")).toContainText(/passing|failing/i);
+    await expect(api.getByRole("link", { name: /of lines covered/ })).toContainText("%");
+    await expect(api.locator("[data-lighthouse-badges]")).toContainText("%");
+    await expect(api.getByRole("link", { name: /^Reports/ })).toHaveAttribute(
+      "href",
+      "/reports/forge-dashboard/",
+    );
+    const wiki = row(page, "wiki");
+    await expect(wiki.getByRole("link", { name: /^Docs/ })).toHaveCount(0);
+    await expect(wiki.getByRole("link", { name: /^Reports/ })).toHaveCount(0);
+  });
+
+  test("a repo with no docs has no Docs button or stand-in link", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const wiki = row(page, "wiki");
+    await expect(wiki.getByRole("link", { name: /^Docs/ })).toHaveCount(0);
+    await expect(wiki.getByRole("link", { name: /docs|readme/i })).toHaveCount(0);
+  });
+
+  test("the column header is hidden from screen readers and shows from 48rem only", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const headers = page.locator("[data-column-header]");
+    expect(await headers.count()).toBeGreaterThan(2);
+    for (const header of await headers.all()) {
+      await expect(header).toHaveAttribute("aria-hidden", "true");
+      await expect(header).toBeVisible();
+      await expect(header).toContainText("Lighthouse");
+    }
+    await page.setViewportSize({ width: 390, height: 900 });
+    for (const header of await headers.all()) await expect(header).toBeHidden();
+  });
+
+  test("a Lighthouse pill's name contains its visible text", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const pill = row(page, "forge-dashboard").locator("[data-lighthouse-badges]");
+    const visible = (await pill.innerText()).replace(/\s+/g, " ").trim();
+    const name = (await pill.evaluate((el) => el.textContent ?? "")).replace(/\s+/g, " ");
+    for (const part of visible.split(" ")) expect(name).toContain(part);
+  });
+
+  test("below 48rem the columns become labelled pills and nothing scrolls sideways at 320", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("/");
+    const api = row(page, "forge-dashboard");
+    await expect(api.locator("[data-ci-status-label]")).toContainText(/CI/);
+    const fits = await page.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    );
+    expect(fits).toBe(true);
+  });
+
+  test("every card is full width, the product and scaffold groups included", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const widths = await page
+      .locator("[data-group-section]")
+      .evaluateAll((cards) => cards.map((card) => Math.round(card.getBoundingClientRect().width)));
+    expect(widths.length).toBeGreaterThan(2);
+    expect(new Set(widths).size).toBe(1);
+  });
+});
+
+for (const scheme of ["light", "dark"] as const) {
+  for (const width of [320, 390, 768, 1280]) {
+    test(`the fixed-column cards have no axe violations at ${width}px in ${scheme} mode`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      await expectNoAxeViolations(page);
+    });
+  }
+}
