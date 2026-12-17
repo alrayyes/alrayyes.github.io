@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.61.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.60.0...alrayyes.github.io-v0.61.0) (2026-12-17)
+
+
+### Features
+
+* **docs:** publish every repo's docs as generated HTML at /docs/&lt;repo&gt;/ ([#411](https://github.com/alrayyes/alrayyes.github.io/issues/411)) ([65c79eb](https://github.com/alrayyes/alrayyes.github.io/commit/65c79ebe6ab49efbb6f0ba3a23006778367c7e63))
+
 ## [0.60.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.59.0...alrayyes.github.io-v0.60.0) (2026-12-17)
 
 
