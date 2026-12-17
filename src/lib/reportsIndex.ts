@@ -143,7 +143,7 @@ export function siteSection(pageFiles: string[]): RepoSection {
       group: "Tests",
       label: "Playwright report",
       format: "HTML",
-      href: `${reports}/tests/playwright/`,
+      href: `${reports}/tests/playwright/index.html`,
     },
     { group: "Coverage", label: "HTML view", format: "HTML", href: `${reports}/coverage/` },
     {

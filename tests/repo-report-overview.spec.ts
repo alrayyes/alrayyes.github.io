@@ -131,3 +131,10 @@ for (const scheme of ["light", "dark"] as const) {
     });
   }
 }
+
+test("this site's own Playwright report keeps its Open test report button", async ({ page }) => {
+  await page.goto("/reports/alrayyes.github.io/");
+  await expect(
+    card(page, "Tests").getByRole("link", { name: /^Open test report/ }),
+  ).toHaveAttribute("href", /\/reports\/tests\/playwright\/index\.html$/);
+});

@@ -23,9 +23,9 @@ export interface TestReportAction {
 }
 
 // The one button the Tests card gets. A runner's own HTML report comes first;
-// it is a link to an .html page. A link to a folder is only the index of the
-// JUnit files the pipeline wrote, so it doesn't count. Without a report, a repo with several JUnit files links the page that reads them
-// one by one. With one file or none there is nothing to open.
+// it is a link to an .html page. A link to a folder is only the index of
+// the JUnit files the pipeline wrote, so it doesn't count. Without one,
+// a repo with several JUnit files links the page that reads them one by one. With one file or none there is nothing to open.
 export function testReport(
   section: RepoSection,
   name = section.name,
