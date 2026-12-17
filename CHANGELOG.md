@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.53.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.52.0...alrayyes.github.io-v0.53.0) (2026-12-17)
+
+
+### Features
+
+* **directory:** show badges in colour and leave out the CI and coverage ones ([#387](https://github.com/alrayyes/alrayyes.github.io/issues/387)) ([17f31c3](https://github.com/alrayyes/alrayyes.github.io/commit/17f31c3112e8dc844ae3357bfcff989be9da1ccb))
+
 ## [0.52.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.51.0...alrayyes.github.io-v0.52.0) (2026-12-17)
 
 
