@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.50.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.49.3...alrayyes.github.io-v0.50.0) (2026-12-17)
+
+
+### Features
+
+* **directory:** link every repo's docs, its README where it has no code API ([#379](https://github.com/alrayyes/alrayyes.github.io/issues/379)) ([b2b6c5a](https://github.com/alrayyes/alrayyes.github.io/commit/b2b6c5a95c76d7f04c2bcf18a37a191027ee606d))
+* read each repo's line coverage from its Cobertura file at build time ([#381](https://github.com/alrayyes/alrayyes.github.io/issues/381)) ([5833018](https://github.com/alrayyes/alrayyes.github.io/commit/58330186d6edd88c3bebe65d19245b72679e227c))
+
+
+### Bug Fixes
+
+* **deps:** bump the bun-dependencies group across 1 directory with 9 updates ([#363](https://github.com/alrayyes/alrayyes.github.io/issues/363)) ([58bb32a](https://github.com/alrayyes/alrayyes.github.io/commit/58bb32aea443a2b87cabbfaea8996960dcd954c5))
+* **reports:** read the catalogue's .xml when a tests folder has no index ([#380](https://github.com/alrayyes/alrayyes.github.io/issues/380)) ([29cdc50](https://github.com/alrayyes/alrayyes.github.io/commit/29cdc5085df8bd4b5a10d57eb1c1998025822960))
+
 ## [0.49.3](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.49.2...alrayyes.github.io-v0.49.3) (2026-12-01)
 
 
