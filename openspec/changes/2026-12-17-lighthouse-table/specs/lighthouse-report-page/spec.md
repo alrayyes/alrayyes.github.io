@@ -1,6 +1,6 @@
 ## ADDED Requirements
 
-### Requirement: Table of pages, worst first
+### Requirement: Table of pages ordered by score
 
 A repo whose scores are stored SHALL show a table with one row per audited page
 and one column per category that any page has a score for. Rows SHALL be sorted

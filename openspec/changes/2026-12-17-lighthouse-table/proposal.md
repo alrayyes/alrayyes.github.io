@@ -4,8 +4,8 @@
 
 The Lighthouse page is a long stack of cards, one per audited page, so a
 visitor has to scroll through every one to find the page that needs work.
-Ryan approved a table on 2026-12-17 (issue #375): one row per page, worst
-first.
+Ryan approved a table on 2026-12-17 (issue #375): one row per page, with
+the lowest score first.
 
 ## What Changes
 
