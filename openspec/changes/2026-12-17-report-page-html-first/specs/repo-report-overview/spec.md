@@ -59,7 +59,7 @@ line on its format, a link to the format's project, View and Download.
 
 #### Scenario: LCOV
 
-- **WHEN** the repo publishes an `lcov.info`
+- **WHEN** the repo publishes the file `lcov.info`
 - **THEN** it is listed with a link to LCOV
 
 #### Scenario: Only HTML

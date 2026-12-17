@@ -8,8 +8,8 @@ visitor meets XML before any report. Ryan approved the new page on 2026-12-17
 
 ## What Changes
 
-- `/reports/<repo>/` shows the language and a CI pill, then a Tests, a
-  Coverage and a Lighthouse card, each only where the repo publishes it.
+- `/reports/<repo>/` shows the language and a CI pill, then Tests,
+  Coverage and Lighthouse cards, each only where the repo publishes it.
 - The Tests card gives the total, the outcome and the time, and "Open test
   report" only where the repo has an HTML test report.
 - The Coverage card gives the percent and bar, names the tool that wrote the

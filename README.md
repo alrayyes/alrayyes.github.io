@@ -199,8 +199,8 @@ updates it with the next deploy.
 
 Each repo has a page for its Lighthouse reports, at `/reports/<repo>/lighthouse/`,
 and one for its test results, at `/reports/<repo>/tests/`, and only for a report
-it publishes. `/reports/<repo>/` is an overview: the language and a CI pill, a
-Tests, a Coverage and a Lighthouse card with the HTML report first, and a Raw
+it publishes. `/reports/<repo>/` is an overview: the language and a CI pill,
+Tests, Coverage and Lighthouse cards with the HTML report first, and a Raw
 files list last, each file with a line on its format, a link to it, View and
 Download. A report page opens the repo's directory in the
 browser, reads the file names from the index page its pipeline wrote there
