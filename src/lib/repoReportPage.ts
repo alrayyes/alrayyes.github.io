@@ -1,9 +1,7 @@
 // What a repo's report pages share: which of its files belong to one group,
 // and which directory those files live in.
 
-import type { Totals } from "../../scripts/tests-repos";
 import { directoryOf } from "./reportDirectory";
-import type { CoverageTool } from "./reportLinks";
 import type { ReportFile, RepoSection } from "./reportsIndex";
 
 export const filesOf = (section: RepoSection, group: ReportFile["group"]) =>
@@ -38,35 +36,6 @@ export function testReport(
   }
   return undefined;
 }
-
-// The Tests card's headline: the count, then a sentence about it.
-export function testsSummary(
-  totals: Totals | undefined,
-): { count: string; text: string } | undefined {
-  if (!totals || totals.tests <= 0) return undefined;
-  const broken = totals.failed + totals.errors;
-  const outcome =
-    broken === 0
-      ? "all passing"
-      : `${totals.failed} failed, ${totals.errors} ${totals.errors === 1 ? "error" : "errors"}`;
-  const skipped = totals.skipped > 0 ? `, ${totals.skipped} skipped` : "";
-  const time = totals.time > 0 ? `, in ${totals.time} s` : "";
-  return {
-    count: totals.tests.toLocaleString("en"),
-    text: `tests, ${outcome}${skipped}${time}`,
-  };
-}
-
-const COVERAGE_GENERATORS: Record<CoverageTool, { name: string; href: string }> = {
-  go: { name: "go tool cover", href: "https://go.dev/blog/cover" },
-  "coverage.py": { name: "coverage.py", href: "https://coverage.readthedocs.io/" },
-  phpunit: { name: "PHPUnit", href: "https://docs.phpunit.de/en/12.0/code-coverage.html" },
-  genhtml: { name: "LCOV genhtml", href: "https://github.com/linux-test-project/lcov" },
-};
-
-// What wrote the HTML coverage report, as the catalogue names it.
-export const coverageGenerator = (tool: CoverageTool | undefined) =>
-  tool ? COVERAGE_GENERATORS[tool] : undefined;
 
 export interface RawFormat {
   what: string;

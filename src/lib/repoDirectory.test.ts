@@ -111,7 +111,7 @@ describe("directoryRows", () => {
       others: [],
     });
     const api = unreported.find((row) => row.name === "Hush-Hush");
-    expect(api).toMatchObject({ lighthouse: undefined, tests: undefined, raw: [] });
+    expect(api).toMatchObject({ lighthouse: undefined, testsHref: undefined, raw: [] });
     expect(api?.sdks.map((sdk) => sdk.name)).toEqual(["hush-hush-go"]);
   });
 
@@ -139,7 +139,7 @@ describe("directoryRows", () => {
       kind: "Other",
       license: "MIT",
       lighthouse: undefined,
-      tests: undefined,
+      testsHref: undefined,
       coverage: undefined,
       raw: [],
     });
@@ -160,33 +160,68 @@ describe("directoryRows", () => {
     ]);
   });
 
-  test("sends the human-readable reports to the repo's own report page", () => {
-    const row = byName("Hush-Hush");
-    expect(row?.lighthouse).toBe("/reports/Hush-Hush/lighthouse/");
-    expect(row?.tests).toBe("/reports/Hush-Hush/tests/");
+  test("sends the Lighthouse pill to the repo's audited pages", () => {
+    expect(byName("Hush-Hush")?.lighthouse).toBe("/reports/Hush-Hush/lighthouse/");
   });
 
-  test("leaves out the human-readable link for a report a repo doesn't publish", () => {
+  test("leaves out a report link for a report a repo doesn't publish", () => {
     const row = byName("hush-hush-go");
     expect(row?.lighthouse).toBeUndefined();
-    expect(row?.tests).toBeUndefined();
+    expect(row?.testsHref).toBeUndefined();
   });
 
-  test("keeps coverage and the raw files as secondary links", () => {
-    const row = byName("Hush-Hush");
-    expect(row?.coverage).toBe("https://apis.ryankes.eu/Hush-Hush/reports/coverage/");
-    expect(row?.raw).toEqual([
-      {
-        label: "junit.xml",
-        format: "JUnit XML",
-        href: "https://apis.ryankes.eu/Hush-Hush/reports/tests/junit.xml",
+  test("links the tests straight to the runner's HTML report", () => {
+    const html = directoryRows({
+      pages: [],
+      apis: [
+        {
+          ...apis[0],
+          reports: { tests: "https://apis.ryankes.eu/Hush-Hush/reports/tests/index.html" },
+        },
+      ],
+      others: [],
+      tests: { "Hush-Hush": { tests: 363, failed: 0, errors: 0, skipped: 0, time: 1 } },
+    });
+    const row = html.find((r) => r.name === "Hush-Hush");
+    expect(row?.testsHref).toBe("https://apis.ryankes.eu/Hush-Hush/reports/tests/index.html");
+    expect(row?.testTotals).toEqual({ tests: 363, failed: 0, errors: 0, skipped: 0, time: 1 });
+  });
+
+  test("links the tests to the per-suite page when a repo has several JUnit files and no HTML", () => {
+    const suites = directoryRows({
+      pages: [],
+      apis: [
+        { ...apis[0], reports: { tests: "https://apis.ryankes.eu/Hush-Hush/reports/tests/" } },
+      ],
+      others: [],
+      junit: {
+        "Hush-Hush": ["https://x.test/a.xml", "https://x.test/b.xml"],
       },
+    });
+    expect(suites.find((r) => r.name === "Hush-Hush")?.testsHref).toBe("/reports/Hush-Hush/tests/");
+  });
+
+  test("has no tests link for one JUnit file, which is only a raw file", () => {
+    expect(byName("Hush-Hush")?.testsHref).toBeUndefined();
+  });
+
+  test("links the coverage bar to the HTML coverage report", () => {
+    expect(byName("Hush-Hush")?.coverage).toBe(
+      "https://apis.ryankes.eu/Hush-Hush/reports/coverage/",
+    );
+  });
+
+  test("lists the raw files with a line on each format", () => {
+    const raw = byName("Hush-Hush")?.raw ?? [];
+    expect(raw.map(({ label, href }) => ({ label, href }))).toEqual([
+      { label: "junit.xml", href: "https://apis.ryankes.eu/Hush-Hush/reports/tests/junit.xml" },
       {
         label: "coverage.xml",
-        format: "XML",
         href: "https://apis.ryankes.eu/Hush-Hush/reports/coverage/coverage.xml",
       },
     ]);
+    expect(raw.map((file) => file.format.name)).toEqual(["JUnit XML", "Cobertura"]);
+    expect(raw[0].format.what).toContain("JUnit");
   });
 
   test("carries an API's spec and docs, and an SDK's docs", () => {
@@ -208,10 +243,10 @@ describe("directoryRows", () => {
     expect(byName("scaffold-go-api")?.storybook).toBeUndefined();
   });
 
-  test("links this site's own Lighthouse and test reports to its report page too", () => {
+  test("links this site's own Lighthouse page and its Playwright report", () => {
     expect(byName("alrayyes.github.io")).toMatchObject({
       lighthouse: "/reports/alrayyes.github.io/lighthouse/",
-      tests: "/reports/alrayyes.github.io/tests/",
+      testsHref: "/reports/tests/playwright/index.html",
     });
   });
 });

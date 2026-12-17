@@ -19,11 +19,16 @@ the OpenAPI spec and component catalogue as text links where it has them, then
 its badges in their own colours, without the CI, coverage and licence ones.
 The licence is plain text after the kind ("No licence" for `Unlicensed`). From
 a card width of 48rem the right side is five fixed columns: a CI pill, a
-coverage bar with its percent, the lowest Lighthouse score as a number (the
+Tests pill (the passing count, or "N failed"; it opens the runner's HTML
+report, or the per-suite page for a repo with several JUnit files, and is plain
+text for one), a coverage bar with its percent (it opens the HTML coverage
+report), the lowest Lighthouse score as a number (the
 category is in its title and accessible name when under 100; it opens
 `/reports/<repo>/lighthouse/`, or the report itself for a repo with one
-audited page), a Docs button and a Reports button to
-`/reports/<repo>/`. A repo with no value leaves its column empty. Below 48rem
+audited page) and a Docs button. A repo with no value leaves its column
+empty. Under the badges, a closed "Raw files" list holds each XML or LCOV file
+with a download link and a line on its format. Each row has the id
+`repo-<name>`. Below 48rem
 they become labelled pills. Each SDK is its own row. A repo with no code API
 links its README as Docs (`docs` in `src/data/repos.json`), and one with nothing
 to read shows no Docs button.
@@ -46,10 +51,9 @@ An API or SDK entry can also carry `reports`: links to the Lighthouse,
 test-result and coverage reports (`lighthouse`, `tests`, `coverage`,
 `coverageXml`) that its repo publishes at
 `apis.ryankes.eu/<repo>/reports/` (this repo, being the user site, has no
-prefix: see Reports below). Add a key only once its URL returns 200. Name what
-wrote the HTML coverage report in `reports.coverageTool` (`go`, `coverage.py`,
-`phpunit` or `genhtml`), and a repo's `language` where it has code: the report
-page shows both.
+prefix: see Reports below). Add a key only once its URL returns 200. The
+optional `reports.coverageTool` (`go`, `coverage.py`, `phpunit` or `genhtml`)
+and a repo's `language` are kept in the data; no page shows them now.
 
 A repo that isn't an API, such as a scaffold, a Docker image or an action, goes
 in `src/data/repos.json`, validated by `src/data/repos.schema.json`, in the same
@@ -153,7 +157,7 @@ left alone. Run it by hand with
 `bun scripts/lighthouse-average.ts <dir with *.report.json>`.
 
 Each repo that publishes Lighthouse reports also keeps its own four category
-scores, which the row's pill and the report page use (the pill shows the lowest
+scores, which the row's pill and the Lighthouse page use (the pill shows the lowest
 one). `scripts/lighthouse-repos.ts` reads each
 repo's reports directory, averages its pages and writes
 `src/data/lighthouse-scores.json`. Where the index page links only the HTML
@@ -178,7 +182,7 @@ a folder it takes every `.xml` its index page links (forge-dashboard has
 `unit.xml` and `e2e.xml`) and sums them, using the page's rules: the root's
 totals, or the test cases counted when the root has none. The sums, the run
 time in seconds and the file URLs go to `src/data/tests.json`, and each file
-appears under Raw files on the repo's report page. The numbers are as of the
+appears under Raw files on the repo's row. The numbers are as of the
 last site build. A failed lookup keeps the repo's previous value, and the copy
 in git is a seed. Run it by hand with `bun scripts/tests-repos.ts`.
 
@@ -201,10 +205,8 @@ updates it with the next deploy.
 
 Each repo has a page for its Lighthouse reports, at `/reports/<repo>/lighthouse/`,
 and one for its test results, at `/reports/<repo>/tests/`, and only for a report
-it publishes. `/reports/<repo>/` is an overview: the language and a CI pill,
-Tests, Coverage and Lighthouse cards with the HTML report first, and a Raw
-files list last, each file with a line on its format, a link to it, View and
-Download. A Lighthouse page is a table when the build holds the repo's scores
+it publishes. `/reports/<repo>/` redirects to the repo's row on the front
+page. A Lighthouse page is a table when the build holds the repo's scores
 (`src/data/lighthouse-pages.json`): an average row first, then one row per
 page, the lowest first, each score with a band word (Good, Needs improvement or
 Poor) and a link to the page's HTML report, with the JSON files in a collapsed
