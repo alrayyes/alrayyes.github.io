@@ -203,12 +203,11 @@ test("each row shows its README badges in order, each linking out, with the badg
   await page.goto("/");
   const badges = page.getByRole("list", { name: "Badges for forge-dashboard", exact: true });
   const links = badges.getByRole("link");
-  // The CI and coverage badges are in the data but not in the strip.
-  await expect(links).toHaveCount(3);
+  // The CI, coverage and licence badges are in the data but not in the strip.
+  await expect(links).toHaveCount(2);
   await expect(links.first()).toHaveAttribute("href", /\/releases/);
   await expect(links.first().getByRole("img", { name: "release" })).toBeVisible();
-  await expect(links.nth(1).getByRole("img")).toHaveAttribute("alt", "licence");
-  await expect(links.nth(2).getByRole("img")).toHaveAttribute("alt", "Go Reference");
+  await expect(links.nth(1).getByRole("img")).toHaveAttribute("alt", "Go Reference");
 });
 
 test("the badges sit below the links, and a nested SDK row has its own", async ({ page }) => {
@@ -287,6 +286,43 @@ test("the page says when the CI status was read", async ({ page }) => {
   const stamp = page.locator("time[data-ci-checked]");
   await expect(stamp).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}T/);
   await expect(page.getByText(/^CI status read /)).toBeVisible();
+});
+
+test("every row shows its licence as text, matching the filter, and No licence where it has none", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const rows = page.locator("[data-repo-row]");
+  const pairs = await rows.evaluateAll((all) =>
+    all.map((el) => ({
+      data: (el as HTMLElement).dataset.license,
+      shown: el.querySelector("[data-licence]")?.textContent?.trim(),
+    })),
+  );
+  expect(pairs.length).toBeGreaterThan(10);
+  for (const { data, shown } of pairs) {
+    expect(shown).toBe(data === "Unlicensed" ? "No licence" : data);
+  }
+  // The README's licence badge would show it twice.
+  await expect(page.getByRole("img", { name: "licence", exact: true })).toHaveCount(0);
+});
+
+test("the licence wraps under the name on a narrow card and leaves the columns alone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("/");
+  const fits = await page.evaluate(
+    () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+  );
+  expect(fits).toBe(true);
+  const licence = row(page, "hush-hush").locator("[data-licence]");
+  await expect(licence).toBeVisible();
+  const box = await licence.boundingBox();
+  const parent = await row(page, "hush-hush").boundingBox();
+  expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(
+    (parent?.x ?? 0) + (parent?.width ?? 0) + 1,
+  );
 });
 
 test("the licence filter lists each licence in the data and narrows to the one chosen", async ({
@@ -406,9 +442,9 @@ test("a repo with no reports still shows its badges and takes part in the filter
 }) => {
   await page.goto("/");
   await expect(
-    row(page, "hush-hush-action").getByRole("list", { name: "Badges for hush-hush-action" }),
+    row(page, "bun-with-git").getByRole("list", { name: "Badges for bun-with-git" }),
   ).toBeVisible();
-  await page.getByLabel("Filter repositories by name").fill("hush-hush-action");
+  await page.getByLabel("Filter repositories by name").fill("bun-with-git");
   await expect(visible(page)).toHaveCount(1);
 });
 
@@ -436,11 +472,14 @@ test("a README's unlinked and reference-style badges show too", async ({ page })
   await expect(row(page, "bot-pr-watchdog").getByRole("list", { name: /^Badges for/ })).toHaveCount(
     0,
   );
-  const fugit = row(page, "tempus-fugit").getByRole("list", { name: "Badges for tempus-fugit" });
-  const alts = await fugit
+  // tempus-fugit's only other badge is the licence, which the row prints as text.
+  await expect(row(page, "tempus-fugit").getByRole("list", { name: /^Badges for/ })).toHaveCount(0);
+  const bun = row(page, "bun-with-git").getByRole("list", { name: "Badges for bun-with-git" });
+  const alts = await bun
     .getByRole("img")
     .evaluateAll((imgs) => imgs.map((img) => img.getAttribute("alt")));
-  expect(alts).toEqual(["licence"]);
+  expect(alts.length).toBeGreaterThan(0);
+  expect(alts).not.toContain("licence");
 });
 
 test.describe("without JavaScript", () => {

@@ -9,6 +9,7 @@ import {
   filterRows,
   flatten,
   groupId,
+  licenceLabel,
   licences,
   lowestScore,
 } from "./repoDirectory";
@@ -481,5 +482,13 @@ describe("directoryStats", () => {
 
   test("counts nothing as passing without a snapshot", () => {
     expect(directoryStats(rows).passing).toBe(0);
+  });
+});
+
+describe("licenceLabel", () => {
+  test("shows a licence as it is and an unlicensed repo as No licence", () => {
+    expect(licenceLabel("MIT")).toBe("MIT");
+    expect(licenceLabel("GPL-3.0-or-later")).toBe("GPL-3.0-or-later");
+    expect(licenceLabel("Unlicensed")).toBe("No licence");
   });
 });

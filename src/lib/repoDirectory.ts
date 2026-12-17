@@ -58,6 +58,10 @@ export interface DirectoryRow {
 
 const UNKNOWN_LICENCE = "Unlicensed";
 
+// What a row prints for its licence: the value, or words for a repo without one.
+export const licenceLabel = (license: string): string =>
+  license === UNKNOWN_LICENCE ? "No licence" : license;
+
 const kindOf = (kind: string): RepoKind =>
   kind === "API" || kind === "SDK" || kind === "Scaffold" ? kind : "Other";
 
