@@ -470,6 +470,11 @@ jobs:
         # for the pill on its row. Nothing commits it, and a lookup that fails
         # keeps the seed's value.
         run: bun scripts/coverage-repos.ts
+      - name: read each repo's test totals
+        # Each repo's published JUnit files, summed into src/data/tests.json for
+        # the report pages. Nothing commits it, and a lookup that fails keeps
+        # the seed's value.
+        run: bun scripts/tests-repos.ts
       - name: build
         run: bun run build
         # Uploads the bundle report for main, the baseline pull requests are

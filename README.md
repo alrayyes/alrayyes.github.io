@@ -166,6 +166,16 @@ Cobertura's root element and writes a whole percent per repo to
 repo's previous value, and the copy in git is a seed. Run it by hand with
 `bun scripts/coverage-repos.ts`.
 
+Test totals work the same way. `scripts/tests-repos.ts` reads each repo's
+`reports.tests`, which is either one JUnit file or the repo's tests folder. For
+a folder it takes every `.xml` its index page links (forge-dashboard has
+`unit.xml` and `e2e.xml`) and sums them, using the page's rules: the root's
+totals, or the test cases counted when the root has none. The sums and the file
+URLs go to `src/data/tests.json`, and each file appears under Raw files on the
+repo's report page. The numbers are as of the last site build. A failed lookup
+keeps the repo's previous value, and the copy in git is a seed. Run it by hand
+with `bun scripts/tests-repos.ts`.
+
 ## Reports
 
 [apis.ryankes.eu/reports](https://apis.ryankes.eu/reports/) lists every repo's
