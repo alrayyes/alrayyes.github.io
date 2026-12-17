@@ -36,8 +36,17 @@
           "$ref": "#/$defs/url"
         },
         "tests": {
-          "description": "Either one JUnit .xml file, or a folder (a URL ending in /) holding several. scripts/tests-repos.ts sums the .xml files a folder's index links, and each is listed under Raw files.",
+          "description": "The folder (a URL ending in /) the repo's test reports are published to, or, for a repo that has not published an index page yet, one JUnit .xml file. Without `testsXml`, scripts/tests-repos.ts sums the .xml files a folder's index links, and each is listed under Raw files.",
           "$ref": "#/$defs/url"
+        },
+        "testsXml": {
+          "description": "The JUnit files under `tests`, one full URL per runner. Set it with `tests` as the folder; scripts/tests-repos.ts then reads these instead of the folder's index page.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/url"
+          }
         },
         "coverage": {
           "$ref": "#/$defs/url"

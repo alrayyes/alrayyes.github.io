@@ -83,6 +83,23 @@ describe("buildTests", () => {
     });
   });
 
+  test("reads the JUnit files an entry lists and never fetches the folder's index", async () => {
+    const files = [`${dir}unit.xml`, `${dir}e2e.xml`];
+    const snapshot = await buildTests({
+      entries: [{ name: "a", tests: dir, testsXml: files }],
+      fetchText: served({ [files[0] as string]: one(3), [files[1] as string]: one(4) }),
+    });
+    expect(snapshot?.repos.a).toMatchObject({ tests: 7, files });
+  });
+
+  test("an entry with an empty testsXml falls back to the folder", async () => {
+    const snapshot = await buildTests({
+      entries: [{ name: "a", tests: dir, testsXml: [] }],
+      fetchText: served({ [dir]: `<a href="unit.xml">u</a>`, [`${dir}unit.xml`]: one(2) }),
+    });
+    expect(snapshot?.repos.a).toMatchObject({ tests: 2, files: [`${dir}unit.xml`] });
+  });
+
   test("keeps a repo's previous value when its lookup fails", async () => {
     const previous = {
       repos: {

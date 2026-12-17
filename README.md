@@ -204,14 +204,16 @@ repo's previous value, and the copy in git is a seed. Run it by hand with
 `bun scripts/coverage-repos.ts`.
 
 Test totals work the same way. `scripts/tests-repos.ts` reads each repo's
-`reports.tests`, which is either one JUnit file or the repo's tests folder. For
-a folder it takes every `.xml` its index page links (forge-dashboard has
-`unit.xml` and `e2e.xml`) and sums them, using the page's rules: the root's
-totals, or the test cases counted when the root has none. The sums, the run
-time in seconds and the file URLs go to `src/data/tests.json`, and each file
-appears under Raw files on the repo's row. The numbers are as of the
-last site build. A failed lookup keeps the repo's previous value, and the copy
-in git is a seed. Run it by hand with `bun scripts/tests-repos.ts`.
+`reports.testsXml`, the list of its JUnit files (hush-hush has `junit.xml`,
+`web-unit.xml`, `web-component.xml` and `e2e.xml`), and sums them using the
+page's rules: the root's totals, or the test cases counted when the root has
+none. A repo that hasn't moved to `testsXml` yet keeps the old shape, where
+`reports.tests` is one JUnit file or a folder whose index page links the
+`.xml` files. The sums, the run time in seconds and the file URLs go to
+`src/data/tests.json`, and each file appears under Raw files on the repo's
+row. The numbers are as of the last site build. A failed lookup keeps the
+repo's previous value, and the copy in git is a seed. Run it by hand with
+`bun scripts/tests-repos.ts`.
 
 Per-page Lighthouse scores come from the manifest. `scripts/lighthouse-pages.ts`
 reads each repo's `manifest.json`, keeps one entry per page from its
