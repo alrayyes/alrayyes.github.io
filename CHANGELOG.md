@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.55.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.54.0...alrayyes.github.io-v0.55.0) (2026-12-17)
+
+
+### Features
+
+* **reports:** open the HTML reports first on a repo's report page ([#391](https://github.com/alrayyes/alrayyes.github.io/issues/391)) ([8aae0f2](https://github.com/alrayyes/alrayyes.github.io/commit/8aae0f26c6986d28b176220e8bc9ddff3116e12d))
+
 ## [0.54.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.53.0...alrayyes.github.io-v0.54.0) (2026-12-17)
 
 
