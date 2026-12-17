@@ -106,3 +106,17 @@ test("the schema accepts an api group", () => {
   const group = { id: "hush-hush", title: "hush-hush", type: "api" };
   expect(validate({ groups: [group], repos: [repo({ group: "hush-hush" })] })).toBe(true);
 });
+
+test("the schema accepts a docs link on a repo and rejects one that isn't https", () => {
+  expect(validate({ groups: [], repos: [repo({ docs: "https://example.test/docs" })] })).toBe(true);
+  expect(validate({ groups: [], repos: [repo({ docs: "http://example.test/docs" })] })).toBe(false);
+});
+
+// A row with no docs shows no Docs button, so a repo without them is a choice.
+// wiki is a Quartz site that syncs outside the usual flow; its README says nothing a visitor needs.
+test("every listed repo links its docs, its README where it has no code API", () => {
+  const without = read("repos.json")
+    .repos.filter((entry: { docs?: string }) => !entry.docs)
+    .map((entry: { name: string }) => entry.name);
+  expect(without).toEqual(["wiki"]);
+});

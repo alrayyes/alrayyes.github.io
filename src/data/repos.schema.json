@@ -45,6 +45,12 @@
           "format": "uri",
           "pattern": "^https://"
         },
+        "docs": {
+          "description": "Where a visitor reads how to use the repo: its published API reference, or its README where it has no code API. Leave it out for a repo with nothing to read.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
         "storybook": {
           "description": "The repo's component catalogue, a path under /storybook/ on this site.",
           "$ref": "apis.schema.json#/$defs/storybook"

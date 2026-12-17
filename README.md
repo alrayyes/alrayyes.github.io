@@ -21,6 +21,8 @@ the repo publishes, where it publishes them. Lighthouse opens
 `/reports/<repo>/lighthouse/` and Test results opens `/reports/<repo>/tests/`,
 followed by coverage and the raw XML and `lcov.info` files. For an API it also
 links the OpenAPI spec and the generated docs, and each SDK is its own row.
+A repo with no code API links its README as Docs (`docs` in `src/data/repos.json`),
+and one with nothing to read shows no Docs link.
 
 The APIs and the SDK repos are in `src/data/apis.json`, validated by
 `src/data/apis.schema.json`. Adding a new API or SDK is a plain data-file edit,

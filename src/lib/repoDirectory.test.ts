@@ -55,6 +55,7 @@ const others: OtherRepo[] = [
     name: "scaffold-go-api",
     kind: "Scaffold",
     repo: "https://github.com/alrayyes/scaffold-go-api",
+    docs: "https://example.test/scaffold-docs",
     reports: reports("scaffold-go-api"),
     license: "Unlicensed",
     badges: [],
@@ -192,6 +193,10 @@ describe("directoryRows", () => {
     });
     expect(byName("hush-hush-go")?.docs).toBe("https://example.test/go");
     expect(byName("scaffold-go-api")?.spec).toBeUndefined();
+  });
+
+  test("carries the docs link of a repo that isn't an API or SDK", () => {
+    expect(byName("scaffold-go-api")?.docs).toBe("https://example.test/scaffold-docs");
   });
 
   test("carries a repo's component catalogue only when its entry names one", () => {
