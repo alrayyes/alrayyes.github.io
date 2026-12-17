@@ -254,6 +254,10 @@ export interface DirectorySection {
 
 export const OTHER_TITLE = "Everything else";
 
+// The id of a group's heading, which the card and the jump nav both use.
+export const groupId = (section: Pick<DirectorySection, "type" | "title">): string =>
+  `group-${section.type}-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
 // What the page shows, in order: a card per API, then each product or scaffolds
 // group repos.json declares, in the order it declares them, then every repo in
 // none. Which group a repo is in comes from the data alone. An API that names

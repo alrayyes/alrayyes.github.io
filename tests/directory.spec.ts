@@ -114,9 +114,10 @@ test("this site's own row links its Lighthouse page and its reports", async ({ p
   );
 });
 
-test("the intro says which repos link a component catalogue", async ({ page }) => {
+test("the intro is one sentence", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("header p").first()).toContainText(/component catalogue/i);
+  const text = (await page.locator("header p").first().innerText()).trim();
+  expect(text.split(/[.!?](?:\s|$)/).filter(Boolean)).toHaveLength(1);
 });
 
 test("an API row keeps its OpenAPI spec and docs links", async ({ page }) => {
@@ -611,40 +612,36 @@ test("badges show in colour without the CI and coverage ones, and the CI status 
   expect(status?.x ?? 0).toBeGreaterThan((name?.x ?? 0) + (name?.width ?? 0));
 });
 
-test("the front page shows this site's average Lighthouse scores, with a band word each", async ({
+test("the front page has no Lighthouse average tile, and this site's row has its scores", async ({
   page,
 }) => {
   await page.goto("/");
-  const tile = page.locator('[data-stat="Lighthouse"]');
-  await expect(tile).toBeVisible();
-  const pages = Number(await tile.getAttribute("data-pages"));
-  expect(pages).toBeGreaterThan(1);
-  await expect(tile.getByRole("link", { name: /Lighthouse/ })).toHaveAttribute(
-    "href",
-    "/reports/alrayyes.github.io/lighthouse/",
-  );
-  for (const name of ["Performance", "Accessibility", "Best practices", "SEO"]) {
-    await expect(tile).toContainText(name);
-  }
-  await expect(tile).toContainText(/\d+%/);
-  await expect(tile).toContainText(/Good|Needs improvement|Poor/);
-  await expect(tile).toContainText(`${pages} pages`);
-  await expectNoAxeViolations(page);
+  await expect(page.locator('[data-stat="Lighthouse"]')).toHaveCount(0);
+  await expect(
+    row(page, "alrayyes.github.io").getByRole("link", { name: /^Lighthouse/ }),
+  ).toBeVisible();
 });
 
-test("the Lighthouse tile reads cleanly at 375px: a spaced heading and the scores in two even rows", async ({
+test("a Groups nav links each group's heading, and a hidden group's link hides", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/");
-  const tile = page.locator('[data-stat="Lighthouse"]');
-  await expect(tile.locator("dt")).toContainText(/Lighthouse site average/);
-  const tops = await tile
-    .locator("li")
-    .evaluateAll((items) => items.map((li) => Math.round(li.getBoundingClientRect().top)));
-  expect(tops[0]).toBe(tops[1]);
-  expect(tops[2]).toBe(tops[3]);
-  expect(tops[2]).toBeGreaterThan(tops[0] ?? 0);
+  const nav = page.getByRole("navigation", { name: "Groups" });
+  const headings = page.locator("[data-group-section] h2");
+  const links = nav.locator("a");
+  await expect(links).toHaveCount(await headings.count());
+  for (const href of await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")))) {
+    await expect(page.locator(`h2[id="${href?.slice(1)}"]`)).toHaveCount(1);
+  }
+  const first = links.first();
+  const id = (await first.getAttribute("href"))?.slice(1) ?? "";
+  await first.click();
+  await expect(page).toHaveURL(new RegExp(`#${id}$`));
+  await page.getByLabel("Filter repositories by name").fill("scaffold-go-api");
+  await expect(nav.getByRole("link", { name: "Scaffolds" })).toBeVisible();
+  await expect(links.first()).toBeHidden();
+  await page.getByLabel("Filter repositories by name").fill("");
+  await expect(links.first()).toBeVisible();
 });
 
 test("a repo row shows its lowest Lighthouse score with its category, and one without reports shows none", async ({

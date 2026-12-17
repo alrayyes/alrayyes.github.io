@@ -1,6 +1,6 @@
 ---
 import type { DirectorySection } from "../lib/repoDirectory";
-import { flatten } from "../lib/repoDirectory";
+import { flatten, groupId } from "../lib/repoDirectory";
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 import RepoColumnHeader from "./RepoColumnHeader.astro";
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
@@ -13,7 +13,8 @@ interface Props {
 const { section } = Astro.props;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const total = section.rows.flatMap((row) => flatten([row])).length;
-const id = `group-${section.type}-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+// biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
+const id = groupId(section);
 
 // The type is always said in words; the tint and border are a second cue.
 const types = {
@@ -55,7 +56,7 @@ const style = section.type === "other" ? undefined : types[section.type];
     >
       <h2
         id={id}
-        class="font-mono text-base font-semibold text-slate-900 dark:text-slate-100"
+        class="scroll-mt-4 font-mono text-base font-semibold text-slate-900 dark:text-slate-100"
       >
         {section.title}
       </h2>
@@ -94,7 +95,7 @@ const style = section.type === "other" ? undefined : types[section.type];
   >
     <h2
       id={id}
-      class="border-b border-slate-300 pb-1 font-mono text-sm font-semibold text-slate-600 dark:border-slate-600 dark:text-slate-400"
+      class="scroll-mt-4 border-b border-slate-300 pb-1 font-mono text-sm font-semibold text-slate-600 dark:border-slate-600 dark:text-slate-400"
     >
       {section.title}
     </h2>

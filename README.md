@@ -11,7 +11,7 @@ listed. The front page lists every one with a filter, grouped into cards: each
 API with its SDK repos under it, then the groups declared in
 `src/data/repos.json`, then everything else. Every card is full width, and a
 strip of counts (repos, APIs, SDK repos and CI passing) sits above the filter,
-with this site's average Lighthouse scores under it. Pressing `/` focuses the
+with links to each card, in a Groups nav, under it. Pressing `/` focuses the
 filter, and Reset clears it. Each row shows the badges from the repo's own
 README, and the filter narrows by name, kind, licence, and CI: whether the
 latest run passed or failed. A row is the repo's name and its kind label, then
@@ -139,15 +139,15 @@ which one run uses up.
 
 ## Lighthouse average
 
-The tile under the counts averages this site's own Lighthouse reports: each
-category's mean over the audited pages, with its band word. It's plain HTML, not
-a fetch in the browser, because a request chain on the home page costs it a
-Lighthouse insight. `scripts/lighthouse-average.ts` reads the reports the
-pipeline just made and writes `src/data/lighthouse-average.json`. The `build`
-job runs it before the build, so the tile is one deploy behind: the numbers come
-from the reports of the run that built them. The copy in git is a seed for local
-builds and the tests. With no readable report the file is left alone. Run it by
-hand with `bun scripts/lighthouse-average.ts <dir with *.report.json>`.
+`scripts/lighthouse-average.ts` reads the reports the pipeline just made and
+writes `src/data/lighthouse-average.json`: each category's mean over this
+site's audited pages. This site's own row on the front page shows those scores
+as its Lighthouse pill, so the front page has no separate tile for them. The
+`build` job runs the script before the build, so the numbers are one deploy
+behind: they come from the reports of the run that built them. The copy in git
+is a seed for local builds and the tests. With no readable report the file is
+left alone. Run it by hand with
+`bun scripts/lighthouse-average.ts <dir with *.report.json>`.
 
 Each repo that publishes Lighthouse reports also shows its own four scores as
 rings after its Lighthouse link, one per category, in the report page's look:
