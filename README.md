@@ -155,6 +155,15 @@ it after the average above, and the copy in git is a seed. A repo whose reports
 can't be read keeps its previous scores. Run it by hand with `bun
 scripts/lighthouse-repos.ts`.
 
+Line coverage comes the same way. `scripts/coverage-repos.ts` reads the
+`coverage.xml` each repo's catalogue entry names, takes the `line-rate` from
+Cobertura's root element and writes a whole percent per repo to
+`src/data/coverage.json`, with this site's own at the root. A file with no
+`line-rate` or no valid lines gives its repo no value, so nothing shows a made-up
+0%. The `build` job runs it before the build, a lookup that fails keeps the
+repo's previous value, and the copy in git is a seed. Run it by hand with
+`bun scripts/coverage-repos.ts`.
+
 ## Reports
 
 [apis.ryankes.eu/reports](https://apis.ryankes.eu/reports/) lists every repo's

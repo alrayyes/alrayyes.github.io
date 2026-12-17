@@ -465,6 +465,11 @@ jobs:
         # src/data/lighthouse-scores.json for the badges on its row. Nothing
         # commits it, and a lookup that fails keeps the seed's value.
         run: bun scripts/lighthouse-repos.ts
+      - name: read each repo's line coverage
+        # Each repo's published Cobertura file, read into src/data/coverage.json
+        # for the pill on its row. Nothing commits it, and a lookup that fails
+        # keeps the seed's value.
+        run: bun scripts/coverage-repos.ts
       - name: build
         run: bun run build
         # Uploads the bundle report for main, the baseline pull requests are
