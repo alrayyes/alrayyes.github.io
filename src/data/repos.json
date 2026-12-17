@@ -87,6 +87,10 @@
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/scaffold-astro-site/reports/lighthouse/",
         "tests": "https://apis.ryankes.eu/scaffold-astro-site/reports/tests/",
+        "testsXml": [
+          "https://apis.ryankes.eu/scaffold-astro-site/reports/tests/unit.xml",
+          "https://apis.ryankes.eu/scaffold-astro-site/reports/tests/e2e.xml"
+        ],
         "coverage": "https://apis.ryankes.eu/scaffold-astro-site/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/scaffold-astro-site/reports/coverage/coverage.xml",
         "coverageTool": "genhtml"
@@ -127,6 +131,7 @@
       "language": "TypeScript",
       "reports": {
         "tests": "https://apis.ryankes.eu/scaffold-typescript-cli/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/scaffold-typescript-cli/reports/tests/unit.xml"],
         "coverage": "https://apis.ryankes.eu/scaffold-typescript-cli/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/scaffold-typescript-cli/reports/coverage/coverage.xml",
         "coverageTool": "genhtml"
@@ -167,6 +172,7 @@
       "language": "Python",
       "reports": {
         "tests": "https://apis.ryankes.eu/scaffold-python-cli/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/scaffold-python-cli/reports/tests/junit.xml"],
         "coverage": "https://apis.ryankes.eu/scaffold-python-cli/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/scaffold-python-cli/reports/coverage/coverage.xml",
         "coverageTool": "coverage.py"
@@ -247,6 +253,7 @@
       "language": "TypeScript",
       "reports": {
         "tests": "https://apis.ryankes.eu/washy-washy-cli/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/washy-washy-cli/reports/tests/unit.xml"],
         "coverage": "https://apis.ryankes.eu/washy-washy-cli/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/washy-washy-cli/reports/coverage/coverage.xml",
         "coverageTool": "genhtml"
@@ -470,6 +477,10 @@
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/washy-washy-web/reports/lighthouse/",
         "tests": "https://apis.ryankes.eu/washy-washy-web/reports/tests/",
+        "testsXml": [
+          "https://apis.ryankes.eu/washy-washy-web/reports/tests/unit.xml",
+          "https://apis.ryankes.eu/washy-washy-web/reports/tests/e2e.xml"
+        ],
         "coverage": "https://apis.ryankes.eu/washy-washy-web/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/washy-washy-web/reports/coverage/coverage.xml",
         "coverageTool": "genhtml"

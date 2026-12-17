@@ -1,23 +1,28 @@
 {
   "repos": {
     "alrayyes.github.io": {
-      "tests": 412,
+      "tests": 522,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 43.8,
+      "time": 72.3,
       "files": [
         "https://apis.ryankes.eu/reports/tests/unit.xml",
         "https://apis.ryankes.eu/reports/tests/playwright.xml"
       ]
     },
     "hush-hush": {
-      "tests": 1111,
+      "tests": 2195,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 55.8,
-      "files": ["https://apis.ryankes.eu/hush-hush/reports/tests/junit.xml"]
+      "time": 279.2,
+      "files": [
+        "https://apis.ryankes.eu/hush-hush/reports/tests/junit.xml",
+        "https://apis.ryankes.eu/hush-hush/reports/tests/web-unit.xml",
+        "https://apis.ryankes.eu/hush-hush/reports/tests/web-component.xml",
+        "https://apis.ryankes.eu/hush-hush/reports/tests/e2e.xml"
+      ]
     },
     "hush-hush-php": {
       "tests": 37,
@@ -52,11 +57,11 @@
       "files": ["https://apis.ryankes.eu/hush-hush-go/reports/tests/junit.xml"]
     },
     "forge-dashboard": {
-      "tests": 16998,
+      "tests": 17034,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 1077.3,
+      "time": 394.5,
       "files": [
         "https://apis.ryankes.eu/forge-dashboard/reports/tests/unit.xml",
         "https://apis.ryankes.eu/forge-dashboard/reports/tests/e2e.xml"
@@ -67,7 +72,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 3,
-      "time": 3.1,
+      "time": 2.7,
       "files": ["https://apis.ryankes.eu/forge-dashboard-sdk-php/reports/tests/junit.xml"]
     },
     "forge-dashboard-sdk-node": {
@@ -75,15 +80,15 @@
       "failed": 0,
       "errors": 0,
       "skipped": 3,
-      "time": 0.1,
+      "time": 0.2,
       "files": ["https://apis.ryankes.eu/forge-dashboard-sdk-node/reports/tests/junit.xml"]
     },
     "forge-dashboard-sdk-python": {
-      "tests": 128,
+      "tests": 126,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 2.6,
+      "time": 1.3,
       "files": ["https://apis.ryankes.eu/forge-dashboard-sdk-python/reports/tests/junit.xml"]
     },
     "forge-dashboard-sdk-go": {
@@ -91,7 +96,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 1.2,
+      "time": 1.6,
       "files": ["https://apis.ryankes.eu/forge-dashboard-sdk-go/reports/tests/junit.xml"]
     },
     "scaffold-astro-site": {
@@ -126,7 +131,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 2.2,
+      "time": 2.1,
       "files": ["https://apis.ryankes.eu/scaffold-go-api/reports/tests/unit.xml"]
     },
     "washy-washy-cli": {

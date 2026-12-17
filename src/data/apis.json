@@ -10,7 +10,13 @@
       "docs": "https://apis.ryankes.eu/hush-hush/docs/api/#description/introduction",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/hush-hush/reports/lighthouse/",
-        "tests": "https://apis.ryankes.eu/hush-hush/reports/tests/junit.xml",
+        "tests": "https://apis.ryankes.eu/hush-hush/reports/tests/",
+        "testsXml": [
+          "https://apis.ryankes.eu/hush-hush/reports/tests/junit.xml",
+          "https://apis.ryankes.eu/hush-hush/reports/tests/web-unit.xml",
+          "https://apis.ryankes.eu/hush-hush/reports/tests/web-component.xml",
+          "https://apis.ryankes.eu/hush-hush/reports/tests/e2e.xml"
+        ],
         "coverage": "https://apis.ryankes.eu/hush-hush/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/hush-hush/reports/coverage/coverage.xml",
         "coverageTool": "go"
@@ -242,6 +248,7 @@
           "docs": "https://alrayyes.github.io/forge-dashboard-sdk-php/",
           "reports": {
             "tests": "https://apis.ryankes.eu/forge-dashboard-sdk-php/reports/tests/",
+            "testsXml": ["https://apis.ryankes.eu/forge-dashboard-sdk-php/reports/tests/junit.xml"],
             "coverage": "https://apis.ryankes.eu/forge-dashboard-sdk-php/reports/coverage/",
             "coverageXml": "https://apis.ryankes.eu/forge-dashboard-sdk-php/reports/coverage/coverage.xml",
             "coverageTool": "phpunit"
@@ -324,6 +331,9 @@
           "docs": "https://alrayyes.github.io/forge-dashboard-sdk-python/",
           "reports": {
             "tests": "https://apis.ryankes.eu/forge-dashboard-sdk-python/reports/tests/",
+            "testsXml": [
+              "https://apis.ryankes.eu/forge-dashboard-sdk-python/reports/tests/junit.xml"
+            ],
             "coverage": "https://apis.ryankes.eu/forge-dashboard-sdk-python/reports/coverage/",
             "coverageXml": "https://apis.ryankes.eu/forge-dashboard-sdk-python/reports/coverage/coverage.xml",
             "coverageTool": "coverage.py"
@@ -368,6 +378,7 @@
           "docs": "https://pkg.go.dev/github.com/alrayyes/forge-dashboard-sdk-go",
           "reports": {
             "tests": "https://apis.ryankes.eu/forge-dashboard-sdk-go/reports/tests/",
+            "testsXml": ["https://apis.ryankes.eu/forge-dashboard-sdk-go/reports/tests/junit.xml"],
             "coverage": "https://apis.ryankes.eu/forge-dashboard-sdk-go/reports/coverage/",
             "coverageXml": "https://apis.ryankes.eu/forge-dashboard-sdk-go/reports/coverage/coverage.xml",
             "coverageTool": "go"
@@ -404,6 +415,10 @@
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/forge-dashboard/reports/lighthouse/report.html",
         "tests": "https://apis.ryankes.eu/forge-dashboard/reports/tests/",
+        "testsXml": [
+          "https://apis.ryankes.eu/forge-dashboard/reports/tests/unit.xml",
+          "https://apis.ryankes.eu/forge-dashboard/reports/tests/e2e.xml"
+        ],
         "coverage": "https://apis.ryankes.eu/forge-dashboard/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/forge-dashboard/reports/coverage/coverage.xml",
         "coverageTool": "go"

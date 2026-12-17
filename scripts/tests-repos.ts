@@ -34,6 +34,7 @@ export interface Snapshot {
 export interface Entry {
   name: string;
   tests: string;
+  testsXml?: string[];
 }
 
 export type FetchText = (url: string) => Promise<string>;
@@ -76,8 +77,14 @@ export function xmlLinks(html: string, folder: string): string[] {
   return [...new Set(urls)];
 }
 
-async function testsOf(url: string, fetchText: FetchText): Promise<RepoTests | undefined> {
-  const files = url.endsWith(".xml") ? [url] : xmlLinks(await fetchText(url), url);
+async function testsOf(
+  url: string,
+  fetchText: FetchText,
+  listed: string[] = [],
+): Promise<RepoTests | undefined> {
+  // The catalogue's own list wins: it needs no index page to scrape.
+  const files =
+    listed.length > 0 ? listed : url.endsWith(".xml") ? [url] : xmlLinks(await fetchText(url), url);
   const sums: Totals = { tests: 0, failed: 0, errors: 0, skipped: 0, time: 0 };
   const read: string[] = [];
   // One unreadable file would make the sum wrong, so it fails the whole repo.
@@ -109,7 +116,7 @@ export async function buildTests({
   const looked = await Promise.all(
     entries.map(async (entry): Promise<[string, RepoTests | undefined]> => {
       try {
-        return [entry.name, await testsOf(entry.tests, fetchText)];
+        return [entry.name, await testsOf(entry.tests, fetchText, entry.testsXml)];
       } catch {
         failed++;
         return [entry.name, previous?.repos[entry.name]];
@@ -131,7 +138,7 @@ const SITE = { name: "alrayyes.github.io", tests: "https://apis.ryankes.eu/repor
 function readEntries(): Entry[] {
   const { apis } = readJson("src/data/apis.json");
   const { repos } = readJson("src/data/repos.json");
-  type Raw = { repo: string; reports?: { tests?: string }; sdks?: Raw[] };
+  type Raw = { repo: string; reports?: { tests?: string; testsXml?: string[] }; sdks?: Raw[] };
   const flat: Raw[] = [...apis.flatMap((api: Raw) => [api, ...(api.sdks ?? [])]), ...repos];
   return [
     SITE,
@@ -141,6 +148,7 @@ function readEntries(): Entry[] {
             {
               name: entry.repo.replace(/\/+$/, "").split("/").pop() ?? entry.repo,
               tests: entry.reports.tests,
+              testsXml: entry.reports.testsXml,
             },
           ]
         : [],

@@ -70,6 +70,16 @@ test("the schema accepts the four report links on an API and an SDK", () => {
   expect(ok).toBe(true);
 });
 
+test("testsXml is a list of https URLs, and nothing else", () => {
+  const tests = "https://apis.ryankes.eu/x/reports/tests/";
+  expect(validate(withReports({ tests, testsXml: [`${tests}unit.xml`, `${tests}e2e.xml`] }))).toBe(
+    true,
+  );
+  expect(validate(withReports({ tests, testsXml: `${tests}unit.xml` }))).toBe(false);
+  expect(validate(withReports({ tests, testsXml: ["http://apis.ryankes.eu/u.xml"] }))).toBe(false);
+  expect(validate(withReports({ tests, testsXml: [] }))).toBe(false);
+});
+
 test("the schema rejects a report link that isn't https", () => {
   expect(validate(withReports({ coverageXml: "http://apis.ryankes.eu/c.xml" }))).toBe(false);
 });
@@ -124,4 +134,22 @@ test("the schema rejects a badge with no label, and an empty licence", () => {
   const { label: _label, ...unlabelled } = badge;
   expect(validate(withBadges([unlabelled]))).toBe(false);
   expect(validate(withBadges([badge], ""))).toBe(false);
+});
+
+test("every testsXml file sits under its entry's own tests folder", () => {
+  type Entry = { reports?: { tests?: string; testsXml?: string[] }; sdks?: Entry[] };
+  const flat = (e: Entry): Entry[] => [e, ...(e.sdks ?? []).flatMap(flat)];
+  const entries = [
+    ...read("apis.json").apis.flatMap(flat),
+    ...read("repos.json").repos.flatMap(flat),
+  ] as Entry[];
+  const listed = entries.filter((e) => e.reports?.testsXml);
+  expect(listed.length).toBeGreaterThan(0);
+  for (const { reports } of listed) {
+    expect(reports?.tests?.endsWith("/")).toBe(true);
+    for (const file of reports?.testsXml ?? []) {
+      expect(file.startsWith(reports?.tests ?? "\0")).toBe(true);
+      expect(file.endsWith(".xml")).toBe(true);
+    }
+  }
 });
