@@ -20,6 +20,7 @@ import { scoresFromReport } from "../src/lib/reportDirectory";
 export interface PageScores {
   page: string;
   html: string;
+  json: string;
   scores: Record<string, number>;
 }
 
@@ -69,6 +70,7 @@ async function pagesOf(link: string, fetchText: FetchText): Promise<PageScores[]
     pagesFromManifest(manifest).map(async ({ page, html, json }) => ({
       page,
       html,
+      json,
       scores: scoresFromReport(JSON.parse(await fetchText(new URL(json, dir).href))) ?? {},
     })),
   );
