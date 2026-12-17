@@ -491,6 +491,15 @@ test("a README's unlinked and reference-style badges show too", async ({ page })
   expect(alts).toEqual(["release", "image", "reference", "scorecard"]);
 });
 
+test("a pill goes straight to the report when the repo has one audited page", async ({ page }) => {
+  await page.goto("/");
+  // service-not-ready audits one page; forge-dashboard audits several.
+  const one = row(page, "service-not-ready").locator("[data-lighthouse-badges]");
+  await expect(one).toHaveAttribute("href", /\/503\.report\.html$/);
+  const many = row(page, "forge-dashboard").locator("[data-lighthouse-badges]");
+  await expect(many).toHaveAttribute("href", "/reports/forge-dashboard/lighthouse/");
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 

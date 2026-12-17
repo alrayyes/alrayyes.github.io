@@ -144,6 +144,7 @@ export function directoryRows({
   ciStatus = {},
   lighthouseScores = {},
   coveragePercent = {},
+  lighthousePages = {},
 }: {
   pages: string[];
   apis: Api[];
@@ -151,6 +152,9 @@ export function directoryRows({
   ciStatus?: Record<string, CiStatus>;
   lighthouseScores?: Record<string, Record<string, number>>;
   coveragePercent?: Record<string, number>;
+  // Each repo's audited page reports, as links. A repo with exactly one page
+  // gets that report, since a table of one row only links onward.
+  lighthousePages?: Record<string, string[]>;
 }): DirectoryRow[] {
   const known = knownAbout(apis, others);
   const parents = sdkParents(apis);
@@ -172,7 +176,12 @@ export function directoryRows({
         ciStatus: ciStatus[section.name] ?? "unknown",
         lighthouseScores: lighthouseScores[section.name],
         coveragePercent: coveragePercent[section.name],
-        lighthouse: inGroup("Lighthouse").length > 0 ? `${detail}lighthouse/` : undefined,
+        lighthouse:
+          inGroup("Lighthouse").length === 0
+            ? undefined
+            : lighthousePages[section.name]?.length === 1
+              ? lighthousePages[section.name][0]
+              : `${detail}lighthouse/`,
         tests: inGroup("Tests").length > 0 ? `${detail}tests/` : undefined,
         coverage: inGroup("Coverage").find((file) => file.format === "HTML")?.href,
         raw: section.files

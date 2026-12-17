@@ -5,6 +5,7 @@ import { apis } from "../data/apis";
 import { ciCheckedAt, ciStatuses } from "../data/ciStatus";
 import { coverageByRepo } from "../data/coverage";
 import { lighthouseAverage } from "../data/lighthouseAverage";
+import { lighthousePagesByRepo } from "../data/lighthousePages";
 import { lighthouseRepoScores } from "../data/lighthouseScores";
 import { otherRepos, repoGroups } from "../data/repos";
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
@@ -20,11 +21,26 @@ import {
   KINDS,
   licences,
 } from "../lib/repoDirectory";
+import { directory } from "../lib/repoReportPage";
+import { reportSections } from "../lib/reportsIndex";
 
 // This site's own row shows its average, from the build's reports.
 const siteScores: Record<string, Record<string, number>> = {};
 if (lighthouseAverage) {
   siteScores["alrayyes.github.io"] = lighthouseAverage.scores;
+}
+// A repo with one audited page links its pill straight to that page's report.
+const singlePages: Record<string, string[]> = {};
+for (const section of reportSections({
+  pages: Object.keys(import.meta.glob("/src/pages/**/*.astro")),
+  apis,
+  others: otherRepos,
+})) {
+  const dir = directory(section, "Lighthouse");
+  const pages = lighthousePagesByRepo[section.name] ?? [];
+  if (dir && pages.length === 1) {
+    singlePages[section.name] = [new URL(pages[0].html, dir).href];
+  }
 }
 const scoresByRepo = { ...lighthouseRepoScores, ...siteScores };
 // This site's Lighthouse pages are its own routes, so a new page gets a link
@@ -36,6 +52,7 @@ const rows = directoryRows({
   ciStatus: ciStatuses,
   lighthouseScores: scoresByRepo,
   coveragePercent: coverageByRepo,
+  lighthousePages: singlePages,
 });
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const ciCheckedLabel = `${ciCheckedAt.slice(0, 16).replace("T", " ")} UTC`;

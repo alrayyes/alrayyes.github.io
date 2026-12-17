@@ -234,6 +234,41 @@ describe("Lighthouse scores", () => {
   });
 });
 
+describe("a repo with one Lighthouse page", () => {
+  const rows = flatten(
+    directoryRows({
+      pages: [],
+      apis,
+      others,
+      lighthousePages: {
+        "Hush-Hush": ["https://apis.ryankes.eu/Hush-Hush/reports/lighthouse/503.report.html"],
+      },
+    }),
+  );
+
+  test("links the pill straight to that page's report", () => {
+    expect(rows.find((row) => row.name === "Hush-Hush")?.lighthouse).toBe(
+      "https://apis.ryankes.eu/Hush-Hush/reports/lighthouse/503.report.html",
+    );
+  });
+
+  test("keeps the table page for a repo with two pages or none listed", () => {
+    const two = flatten(
+      directoryRows({
+        pages: [],
+        apis,
+        others,
+        lighthousePages: {
+          "Hush-Hush": ["https://x.test/a.report.html", "https://x.test/b.report.html"],
+        },
+      }),
+    );
+    expect(two.find((row) => row.name === "Hush-Hush")?.lighthouse).toBe(
+      "/reports/Hush-Hush/lighthouse/",
+    );
+  });
+});
+
 describe("coverage percent", () => {
   const rows = flatten(
     directoryRows({
