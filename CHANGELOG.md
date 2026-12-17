@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.59.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.58.0...alrayyes.github.io-v0.59.0) (2026-12-17)
+
+
+### Features
+
+* **directory:** link a one-page repo's pill straight to its report ([#407](https://github.com/alrayyes/alrayyes.github.io/issues/407)) ([e216ed4](https://github.com/alrayyes/alrayyes.github.io/commit/e216ed4fbea7fce81c39bb4a21db8d8dedb6ec68))
+
 ## [0.58.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.57.1...alrayyes.github.io-v0.58.0) (2026-12-17)
 
 
