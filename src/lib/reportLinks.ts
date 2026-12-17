@@ -6,7 +6,11 @@ export interface Reports {
   tests?: string;
   coverage?: string;
   coverageXml?: string;
+  // What wrote the HTML coverage report, so the report page can name it.
+  coverageTool?: CoverageTool;
 }
+
+export type CoverageTool = "go" | "coverage.py" | "phpunit" | "genhtml";
 
 export interface ReportLink {
   label: string;

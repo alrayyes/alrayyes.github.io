@@ -44,6 +44,10 @@
         },
         "coverageXml": {
           "$ref": "#/$defs/url"
+        },
+        "coverageTool": {
+          "description": "What wrote the line-by-line coverage report at `coverage`, so the report page can name it. Leave it out when unsure.",
+          "enum": ["go", "coverage.py", "phpunit", "genhtml"]
         }
       }
     },
@@ -81,6 +85,11 @@
       "additionalProperties": false,
       "properties": {
         "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "description": "What the repo is written in, shown on its report page.",
           "type": "string",
           "minLength": 1
         },

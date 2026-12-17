@@ -119,6 +119,28 @@ describe("catalogueRepos", () => {
     expect(sections[1]?.files.map((f) => f.group)).toEqual(["Tests"]);
   });
 
+  test("carries each repo's language and its coverage tool from the catalogue", () => {
+    const sections = catalogueRepos([
+      api({
+        language: "Go",
+        reports: { coverage: `${base}/coverage/`, coverageTool: "go" },
+        sdks: [
+          {
+            language: "PHP",
+            repo: "https://github.com/alrayyes/svc-sdk-php",
+            license: "MIT",
+            badges: [],
+            reports: { coverage: `${base}/php/coverage/`, coverageTool: "phpunit" },
+          },
+        ],
+      }),
+    ]);
+    expect(sections.map((s) => [s.language, s.coverageTool])).toEqual([
+      ["Go", "go"],
+      ["PHP", "phpunit"],
+    ]);
+  });
+
   test("leaves out an API whose reports aren't published, and keeps its SDKs that are", () => {
     const sections = catalogueRepos([
       api({

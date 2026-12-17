@@ -27,6 +27,8 @@ export interface Sdk {
 
 export interface Api {
   name: string;
+  // What the repo is written in, shown on its report page.
+  language?: string;
   description: string;
   repo: string;
   spec: string;

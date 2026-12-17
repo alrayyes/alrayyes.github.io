@@ -5,13 +5,15 @@
       "name": "hush-hush",
       "description": "Self-hosted secrets object store: age-sealed ciphertext, no plaintext ever stored or returned.",
       "repo": "https://github.com/alrayyes/hush-hush",
+      "language": "Go",
       "spec": "https://github.com/alrayyes/hush-hush/blob/main/api/openapi.yaml",
       "docs": "https://apis.ryankes.eu/hush-hush/docs/api/#description/introduction",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/hush-hush/reports/lighthouse/",
         "tests": "https://apis.ryankes.eu/hush-hush/reports/tests/junit.xml",
         "coverage": "https://apis.ryankes.eu/hush-hush/reports/coverage/",
-        "coverageXml": "https://apis.ryankes.eu/hush-hush/reports/coverage/coverage.xml"
+        "coverageXml": "https://apis.ryankes.eu/hush-hush/reports/coverage/coverage.xml",
+        "coverageTool": "go"
       },
       "sdks": [
         {
@@ -21,7 +23,8 @@
           "reports": {
             "tests": "https://apis.ryankes.eu/hush-hush-php/reports/tests/junit.xml",
             "coverage": "https://apis.ryankes.eu/hush-hush-php/reports/coverage/",
-            "coverageXml": "https://apis.ryankes.eu/hush-hush-php/reports/coverage/coverage.xml"
+            "coverageXml": "https://apis.ryankes.eu/hush-hush-php/reports/coverage/coverage.xml",
+            "coverageTool": "phpunit"
           },
           "badges": [
             {
@@ -107,7 +110,8 @@
           "reports": {
             "tests": "https://apis.ryankes.eu/hush-hush-python/reports/tests/junit.xml",
             "coverage": "https://apis.ryankes.eu/hush-hush-python/reports/coverage/",
-            "coverageXml": "https://apis.ryankes.eu/hush-hush-python/reports/coverage/coverage.xml"
+            "coverageXml": "https://apis.ryankes.eu/hush-hush-python/reports/coverage/coverage.xml",
+            "coverageTool": "coverage.py"
           },
           "badges": [
             {
@@ -150,7 +154,8 @@
           "reports": {
             "tests": "https://apis.ryankes.eu/hush-hush-go/reports/tests/junit.xml",
             "coverage": "https://apis.ryankes.eu/hush-hush-go/reports/coverage/",
-            "coverageXml": "https://apis.ryankes.eu/hush-hush-go/reports/coverage/coverage.xml"
+            "coverageXml": "https://apis.ryankes.eu/hush-hush-go/reports/coverage/coverage.xml",
+            "coverageTool": "go"
           },
           "badges": [
             {
@@ -226,6 +231,7 @@
       "name": "forge-dashboard",
       "description": "A single-page dashboard of open pull requests, issues, and CI/CD status across GitHub and Forgejo repositories.",
       "repo": "https://github.com/alrayyes/forge-dashboard",
+      "language": "TypeScript",
       "storybook": "/storybook/forge-dashboard/",
       "spec": "https://github.com/alrayyes/forge-dashboard/blob/main/api/openapi.yaml",
       "docs": "https://apis.ryankes.eu/forge-dashboard/docs/api/#description/introduction",
@@ -237,7 +243,8 @@
           "reports": {
             "tests": "https://apis.ryankes.eu/forge-dashboard-sdk-php/reports/tests/",
             "coverage": "https://apis.ryankes.eu/forge-dashboard-sdk-php/reports/coverage/",
-            "coverageXml": "https://apis.ryankes.eu/forge-dashboard-sdk-php/reports/coverage/coverage.xml"
+            "coverageXml": "https://apis.ryankes.eu/forge-dashboard-sdk-php/reports/coverage/coverage.xml",
+            "coverageTool": "phpunit"
           },
           "badges": [
             {
@@ -274,7 +281,8 @@
           "reports": {
             "tests": "https://apis.ryankes.eu/forge-dashboard-sdk-node/reports/tests/junit.xml",
             "coverage": "https://apis.ryankes.eu/forge-dashboard-sdk-node/reports/coverage/",
-            "coverageXml": "https://apis.ryankes.eu/forge-dashboard-sdk-node/reports/coverage/coverage.xml"
+            "coverageXml": "https://apis.ryankes.eu/forge-dashboard-sdk-node/reports/coverage/coverage.xml",
+            "coverageTool": "genhtml"
           },
           "badges": [
             {
@@ -317,7 +325,8 @@
           "reports": {
             "tests": "https://apis.ryankes.eu/forge-dashboard-sdk-python/reports/tests/",
             "coverage": "https://apis.ryankes.eu/forge-dashboard-sdk-python/reports/coverage/",
-            "coverageXml": "https://apis.ryankes.eu/forge-dashboard-sdk-python/reports/coverage/coverage.xml"
+            "coverageXml": "https://apis.ryankes.eu/forge-dashboard-sdk-python/reports/coverage/coverage.xml",
+            "coverageTool": "coverage.py"
           },
           "badges": [
             {
@@ -360,7 +369,8 @@
           "reports": {
             "tests": "https://apis.ryankes.eu/forge-dashboard-sdk-go/reports/tests/",
             "coverage": "https://apis.ryankes.eu/forge-dashboard-sdk-go/reports/coverage/",
-            "coverageXml": "https://apis.ryankes.eu/forge-dashboard-sdk-go/reports/coverage/coverage.xml"
+            "coverageXml": "https://apis.ryankes.eu/forge-dashboard-sdk-go/reports/coverage/coverage.xml",
+            "coverageTool": "go"
           },
           "badges": [
             {
@@ -395,7 +405,8 @@
         "lighthouse": "https://apis.ryankes.eu/forge-dashboard/reports/lighthouse/report.html",
         "tests": "https://apis.ryankes.eu/forge-dashboard/reports/tests/",
         "coverage": "https://apis.ryankes.eu/forge-dashboard/reports/coverage/",
-        "coverageXml": "https://apis.ryankes.eu/forge-dashboard/reports/coverage/coverage.xml"
+        "coverageXml": "https://apis.ryankes.eu/forge-dashboard/reports/coverage/coverage.xml",
+        "coverageTool": "go"
       },
       "badges": [
         {
