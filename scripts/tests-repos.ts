@@ -19,6 +19,8 @@ export interface Totals {
   failed: number;
   errors: number;
   skipped: number;
+  // Seconds the run took, summed over the files and rounded to a tenth.
+  time: number;
 }
 
 export interface RepoTests extends Totals {
@@ -36,6 +38,8 @@ export interface Entry {
 
 export type FetchText = (url: string) => Promise<string>;
 
+const tenth = (seconds: number) => Math.round(seconds * 10) / 10;
+
 const attributesOf = (tag: string) =>
   new Map([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
 
@@ -51,11 +55,17 @@ export function junitTotals(xml: string): Totals | undefined {
   const withChild = (child: RegExp) => cases.filter((body) => child.test(body)).length;
   const fromRoot = (attribute: string, counted: () => number) =>
     attributes.has(attribute) ? Number(attributes.get(attribute)) : counted();
+  const seconds = (body: string) => Number(/\btime="([^"]*)"/.exec(body)?.[1] ?? 0) || 0;
+  const caseTime = [...xml.matchAll(/<testcase\b([^>]*)>/g)].reduce(
+    (sum, m) => sum + seconds(m[1] ?? ""),
+    0,
+  );
   return {
     tests: fromRoot("tests", () => cases.length),
     failed: fromRoot("failures", () => withChild(/<failure\b/)),
     errors: fromRoot("errors", () => withChild(/<error\b/)),
     skipped: fromRoot("skipped", () => withChild(/<skipped\b/)),
+    time: tenth(attributes.has("time") ? Number(attributes.get("time")) || 0 : caseTime),
   };
 }
 
@@ -68,7 +78,7 @@ export function xmlLinks(html: string, folder: string): string[] {
 
 async function testsOf(url: string, fetchText: FetchText): Promise<RepoTests | undefined> {
   const files = url.endsWith(".xml") ? [url] : xmlLinks(await fetchText(url), url);
-  const sums: Totals = { tests: 0, failed: 0, errors: 0, skipped: 0 };
+  const sums: Totals = { tests: 0, failed: 0, errors: 0, skipped: 0, time: 0 };
   const read: string[] = [];
   // One unreadable file would make the sum wrong, so it fails the whole repo.
   for (const file of await Promise.all(
@@ -80,6 +90,7 @@ async function testsOf(url: string, fetchText: FetchText): Promise<RepoTests | u
     sums.failed += totals.failed;
     sums.errors += totals.errors;
     sums.skipped += totals.skipped;
+    sums.time = tenth(sums.time + totals.time);
     read.push(name);
   }
   return read.length > 0 ? { ...sums, files: read } : undefined;

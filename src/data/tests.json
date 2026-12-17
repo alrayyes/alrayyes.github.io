@@ -1,20 +1,22 @@
 {
   "repos": {
     "alrayyes.github.io": {
-      "tests": 377,
+      "tests": 412,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 43.8,
       "files": [
         "https://apis.ryankes.eu/reports/tests/unit.xml",
         "https://apis.ryankes.eu/reports/tests/playwright.xml"
       ]
     },
     "hush-hush": {
-      "tests": 1099,
+      "tests": 1111,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 55.8,
       "files": ["https://apis.ryankes.eu/hush-hush/reports/tests/junit.xml"]
     },
     "hush-hush-php": {
@@ -22,6 +24,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 0,
       "files": ["https://apis.ryankes.eu/hush-hush-php/reports/tests/junit.xml"]
     },
     "hush-hush-node": {
@@ -29,6 +32,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 0.1,
       "files": ["https://apis.ryankes.eu/hush-hush-node/reports/tests/unit.xml"]
     },
     "hush-hush-python": {
@@ -36,6 +40,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 17.9,
       "files": ["https://apis.ryankes.eu/hush-hush-python/reports/tests/junit.xml"]
     },
     "hush-hush-go": {
@@ -43,13 +48,15 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 4,
       "files": ["https://apis.ryankes.eu/hush-hush-go/reports/tests/junit.xml"]
     },
     "forge-dashboard": {
-      "tests": 16992,
+      "tests": 16998,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 1077.3,
       "files": [
         "https://apis.ryankes.eu/forge-dashboard/reports/tests/unit.xml",
         "https://apis.ryankes.eu/forge-dashboard/reports/tests/e2e.xml"
@@ -60,6 +67,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 3,
+      "time": 3.1,
       "files": ["https://apis.ryankes.eu/forge-dashboard-sdk-php/reports/tests/junit.xml"]
     },
     "forge-dashboard-sdk-node": {
@@ -67,6 +75,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 3,
+      "time": 0.1,
       "files": ["https://apis.ryankes.eu/forge-dashboard-sdk-node/reports/tests/junit.xml"]
     },
     "forge-dashboard-sdk-python": {
@@ -74,6 +83,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 2.6,
       "files": ["https://apis.ryankes.eu/forge-dashboard-sdk-python/reports/tests/junit.xml"]
     },
     "forge-dashboard-sdk-go": {
@@ -81,6 +91,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 1.2,
       "files": ["https://apis.ryankes.eu/forge-dashboard-sdk-go/reports/tests/junit.xml"]
     },
     "scaffold-astro-site": {
@@ -88,6 +99,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 5.6,
       "files": [
         "https://apis.ryankes.eu/scaffold-astro-site/reports/tests/unit.xml",
         "https://apis.ryankes.eu/scaffold-astro-site/reports/tests/e2e.xml"
@@ -98,6 +110,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 0.6,
       "files": ["https://apis.ryankes.eu/scaffold-typescript-cli/reports/tests/unit.xml"]
     },
     "scaffold-python-cli": {
@@ -105,6 +118,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 0.2,
       "files": ["https://apis.ryankes.eu/scaffold-python-cli/reports/tests/junit.xml"]
     },
     "scaffold-go-api": {
@@ -112,6 +126,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 2.2,
       "files": ["https://apis.ryankes.eu/scaffold-go-api/reports/tests/unit.xml"]
     },
     "washy-washy-cli": {
@@ -119,6 +134,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 15.2,
       "files": ["https://apis.ryankes.eu/washy-washy-cli/reports/tests/unit.xml"]
     },
     "service-not-ready": {
@@ -126,6 +142,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 0.6,
       "files": ["https://apis.ryankes.eu/service-not-ready/reports/tests/unit.xml"]
     },
     "org-roam-to-obsidian": {
@@ -133,6 +150,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 2.2,
       "files": ["https://apis.ryankes.eu/org-roam-to-obsidian/reports/tests/unit.xml"]
     },
     "tempus-fugit": {
@@ -140,6 +158,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 0.1,
       "files": ["https://apis.ryankes.eu/tempus-fugit/reports/tests/unit.xml"]
     },
     "forgejo-time-sync": {
@@ -147,6 +166,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 4.9,
       "files": ["https://apis.ryankes.eu/forgejo-time-sync/reports/tests/junit.xml"]
     },
     "washy-washy-web": {
@@ -154,6 +174,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 95.3,
       "files": [
         "https://apis.ryankes.eu/washy-washy-web/reports/tests/unit.xml",
         "https://apis.ryankes.eu/washy-washy-web/reports/tests/e2e.xml"
@@ -164,6 +185,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 0.9,
       "files": ["https://apis.ryankes.eu/bot-pr-watchdog/reports/tests/junit.xml"]
     },
     "forgejo-mirror-sync": {
@@ -171,6 +193,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 2.4,
       "files": ["https://apis.ryankes.eu/forgejo-mirror-sync/reports/tests/unit.xml"]
     },
     "movie-planner": {
@@ -178,6 +201,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 33,
       "files": ["https://apis.ryankes.eu/movie-planner/reports/tests/unit.xml"]
     },
     "washy-washy-pdf": {
@@ -185,6 +209,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 50.3,
       "files": ["https://apis.ryankes.eu/washy-washy-pdf/reports/tests/unit.xml"]
     },
     "hush-hush-cli": {
@@ -192,6 +217,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 6.3,
       "files": ["https://apis.ryankes.eu/hush-hush-cli/reports/tests/junit.xml"]
     },
     "backup-git-repos": {
@@ -199,6 +225,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 3.5,
       "files": ["https://apis.ryankes.eu/backup-git-repos/reports/tests/junit.xml"]
     },
     "gwttr": {
@@ -206,6 +233,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 2.3,
       "files": ["https://apis.ryankes.eu/gwttr/reports/tests/junit.xml"]
     },
     "forgejo-caldav-sync": {
@@ -213,6 +241,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 2.1,
       "files": ["https://apis.ryankes.eu/forgejo-caldav-sync/reports/tests/unit.xml"]
     },
     "linkwarden-obsidian-sync": {
@@ -220,6 +249,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 3.5,
       "files": ["https://apis.ryankes.eu/linkwarden-obsidian-sync/reports/tests/unit.xml"]
     },
     "form-handler": {
@@ -227,6 +257,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 3,
+      "time": 7.3,
       "files": ["https://apis.ryankes.eu/form-handler/reports/tests/unit.xml"]
     },
     "washy-washy-core": {
@@ -234,6 +265,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 1.3,
       "files": ["https://apis.ryankes.eu/washy-washy-core/reports/tests/unit.xml"]
     },
     "movie-planner-web": {
@@ -241,6 +273,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 2,
+      "time": 5.8,
       "files": ["https://apis.ryankes.eu/movie-planner-web/reports/tests/unit.xml"]
     },
     "hush-hush-action": {
@@ -248,6 +281,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
+      "time": 1.7,
       "files": ["https://apis.ryankes.eu/hush-hush-action/reports/tests/unit.xml"]
     }
   }
