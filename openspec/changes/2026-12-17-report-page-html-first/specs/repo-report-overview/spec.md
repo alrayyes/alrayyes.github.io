@@ -21,7 +21,7 @@ one file SHALL have no button.
 
 #### Scenario: HTML test report
 
-- **WHEN** the repo's `reports.tests` is a link to an `.html` page
+- **WHEN** the repo's `reports.tests` ends in `.html`
 - **THEN** the card has an "Open test report" link to it
 
 #### Scenario: Folder of JUnit files
