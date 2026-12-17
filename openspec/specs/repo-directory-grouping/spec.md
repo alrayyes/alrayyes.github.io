@@ -98,25 +98,11 @@ An API with SDKs that names no group SHALL render as its own card, as before.
 - **WHEN** an API names no group
 - **THEN** it is one "API and SDKs" card with its SDKs nested and nothing else in it
 
-### Requirement: Product cards sit two to a row
+### Requirement: Cards are full width
 
-The page SHALL lay product cards out two to a row from 1024px wide and in one column below that, with no sideways scroll.
-
-#### Scenario: Wide viewport
-
-- **WHEN** the viewport is at least 1024px wide
-- **THEN** two product cards share one row
-
-#### Scenario: Phone
-
-- **WHEN** the viewport is 375px wide
-- **THEN** product cards stack in one column and the page does not scroll sideways
-
-### Requirement: Scaffolds grid
-
-The page SHALL lay the Scaffolds section's repos out in at least three columns from 1024px wide, each cell showing the repo's name and report links at least 36px tall.
+The front page SHALL show every card at the same full width, product and scaffold cards included.
 
 #### Scenario: Wide viewport
 
-- **WHEN** the viewport is at least 1024px wide
-- **THEN** at least three scaffolds share one row
+- **WHEN** the viewport is 1280px wide
+- **THEN** every card is the same width and no two cards share a row
