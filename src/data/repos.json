@@ -49,7 +49,6 @@
       "kind": "This site",
       "repo": "https://github.com/alrayyes/alrayyes.github.io",
       "language": "TypeScript",
-      "docs": "https://github.com/alrayyes/alrayyes.github.io#readme",
       "storybook": "/storybook/alrayyes-github-io/",
       "reports": {},
       "badges": [
@@ -85,7 +84,6 @@
       "kind": "Scaffold",
       "repo": "https://github.com/alrayyes/scaffold-astro-site",
       "language": "TypeScript",
-      "docs": "https://github.com/alrayyes/scaffold-astro-site#readme",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/scaffold-astro-site/reports/lighthouse/",
         "tests": "https://apis.ryankes.eu/scaffold-astro-site/reports/tests/",
@@ -127,7 +125,6 @@
       "kind": "Scaffold",
       "repo": "https://github.com/alrayyes/scaffold-typescript-cli",
       "language": "TypeScript",
-      "docs": "https://github.com/alrayyes/scaffold-typescript-cli#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/scaffold-typescript-cli/reports/tests/",
         "coverage": "https://apis.ryankes.eu/scaffold-typescript-cli/reports/coverage/",
@@ -168,7 +165,6 @@
       "kind": "Scaffold",
       "repo": "https://github.com/alrayyes/scaffold-python-cli",
       "language": "Python",
-      "docs": "https://github.com/alrayyes/scaffold-python-cli#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/scaffold-python-cli/reports/tests/",
         "coverage": "https://apis.ryankes.eu/scaffold-python-cli/reports/coverage/",
@@ -209,7 +205,6 @@
       "kind": "Scaffold",
       "repo": "https://github.com/alrayyes/scaffold-go-api",
       "language": "Go",
-      "docs": "https://github.com/alrayyes/scaffold-go-api#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/scaffold-go-api/reports/tests/unit.xml",
         "coverage": "https://apis.ryankes.eu/scaffold-go-api/reports/coverage/",
@@ -250,7 +245,6 @@
       "kind": "CLI",
       "repo": "https://github.com/alrayyes/washy-washy-cli",
       "language": "TypeScript",
-      "docs": "https://github.com/alrayyes/washy-washy-cli#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/washy-washy-cli/reports/tests/",
         "coverage": "https://apis.ryankes.eu/washy-washy-cli/reports/coverage/",
@@ -303,7 +297,6 @@
       "kind": "Service",
       "repo": "https://github.com/alrayyes/service-not-ready",
       "language": "HTML",
-      "docs": "https://github.com/alrayyes/service-not-ready#readme",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/service-not-ready/reports/lighthouse/",
         "tests": "https://apis.ryankes.eu/service-not-ready/reports/tests/unit.xml",
@@ -343,7 +336,6 @@
       "kind": "CLI",
       "repo": "https://github.com/alrayyes/org-roam-to-obsidian",
       "language": "Python",
-      "docs": "https://github.com/alrayyes/org-roam-to-obsidian#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/org-roam-to-obsidian/reports/tests/unit.xml",
         "coverage": "https://apis.ryankes.eu/org-roam-to-obsidian/reports/coverage/",
@@ -402,7 +394,6 @@
       "kind": "Site",
       "repo": "https://github.com/alrayyes/tempus-fugit",
       "language": "Shell",
-      "docs": "https://github.com/alrayyes/tempus-fugit#readme",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/tempus-fugit/reports/lighthouse/index/report.html",
         "tests": "https://apis.ryankes.eu/tempus-fugit/reports/tests/unit.xml",
@@ -436,7 +427,6 @@
       "kind": "CLI",
       "repo": "https://github.com/alrayyes/forgejo-time-sync",
       "language": "Go",
-      "docs": "https://github.com/alrayyes/forgejo-time-sync#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/forgejo-time-sync/reports/tests/junit.xml",
         "coverage": "https://apis.ryankes.eu/forgejo-time-sync/reports/coverage/",
@@ -477,7 +467,6 @@
       "kind": "Site",
       "repo": "https://github.com/alrayyes/washy-washy-web",
       "language": "TypeScript",
-      "docs": "https://github.com/alrayyes/washy-washy-web#readme",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/washy-washy-web/reports/lighthouse/",
         "tests": "https://apis.ryankes.eu/washy-washy-web/reports/tests/",
@@ -525,7 +514,6 @@
       "kind": "Other",
       "repo": "https://github.com/alrayyes/bot-pr-watchdog",
       "language": "Shell",
-      "docs": "https://github.com/alrayyes/bot-pr-watchdog#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/bot-pr-watchdog/reports/tests/junit.xml",
         "coverage": "https://apis.ryankes.eu/bot-pr-watchdog/reports/coverage/",
@@ -546,7 +534,6 @@
       "kind": "CLI",
       "repo": "https://github.com/alrayyes/forgejo-mirror-sync",
       "language": "Go",
-      "docs": "https://github.com/alrayyes/forgejo-mirror-sync#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/forgejo-mirror-sync/reports/tests/unit.xml",
         "coverage": "https://apis.ryankes.eu/forgejo-mirror-sync/reports/coverage/",
@@ -593,7 +580,6 @@
       "kind": "CLI",
       "repo": "https://github.com/alrayyes/movie-planner",
       "language": "Python",
-      "docs": "https://github.com/alrayyes/movie-planner#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/movie-planner/reports/tests/unit.xml",
         "coverage": "https://apis.ryankes.eu/movie-planner/reports/coverage/",
@@ -686,7 +672,6 @@
       "kind": "CLI",
       "repo": "https://github.com/alrayyes/hush-hush-cli",
       "language": "Go",
-      "docs": "https://github.com/alrayyes/hush-hush-cli#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/hush-hush-cli/reports/tests/junit.xml",
         "coverage": "https://apis.ryankes.eu/hush-hush-cli/reports/coverage/",
@@ -721,7 +706,6 @@
       "kind": "CLI",
       "repo": "https://github.com/alrayyes/backup-git-repos",
       "language": "Go",
-      "docs": "https://github.com/alrayyes/backup-git-repos#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/backup-git-repos/reports/tests/junit.xml",
         "coverage": "https://apis.ryankes.eu/backup-git-repos/reports/coverage/",
@@ -779,7 +763,6 @@
       "kind": "CLI",
       "repo": "https://github.com/alrayyes/gwttr",
       "language": "Go",
-      "docs": "https://github.com/alrayyes/gwttr#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/gwttr/reports/tests/junit.xml",
         "coverage": "https://apis.ryankes.eu/gwttr/reports/coverage/",
@@ -843,7 +826,6 @@
       "kind": "Service",
       "repo": "https://github.com/alrayyes/forgejo-caldav-sync",
       "language": "Go",
-      "docs": "https://github.com/alrayyes/forgejo-caldav-sync#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/forgejo-caldav-sync/reports/tests/unit.xml",
         "coverage": "https://apis.ryankes.eu/forgejo-caldav-sync/reports/coverage/",
@@ -884,7 +866,6 @@
       "kind": "CLI",
       "repo": "https://github.com/alrayyes/linkwarden-obsidian-sync",
       "language": "Go",
-      "docs": "https://github.com/alrayyes/linkwarden-obsidian-sync#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/linkwarden-obsidian-sync/reports/tests/unit.xml",
         "coverage": "https://apis.ryankes.eu/linkwarden-obsidian-sync/reports/coverage/",
@@ -931,7 +912,6 @@
       "kind": "Service",
       "repo": "https://github.com/alrayyes/form-handler",
       "language": "Go",
-      "docs": "https://github.com/alrayyes/form-handler#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/form-handler/reports/tests/unit.xml",
         "coverage": "https://apis.ryankes.eu/form-handler/reports/coverage/",
@@ -1042,7 +1022,6 @@
       "kind": "Site",
       "repo": "https://github.com/alrayyes/movie-planner-web",
       "language": "TypeScript",
-      "docs": "https://github.com/alrayyes/movie-planner-web#readme",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/movie-planner-web/reports/lighthouse/",
         "tests": "https://apis.ryankes.eu/movie-planner-web/reports/tests/unit.xml",
@@ -1090,7 +1069,6 @@
       "kind": "Docker image",
       "repo": "https://github.com/alrayyes/bun-with-git",
       "language": "Shell",
-      "docs": "https://github.com/alrayyes/bun-with-git#readme",
       "reports": {},
       "badges": [
         {
@@ -1126,7 +1104,6 @@
       "kind": "Docker image",
       "repo": "https://github.com/alrayyes/cloudflare-wrangler",
       "language": "Shell",
-      "docs": "https://github.com/alrayyes/cloudflare-wrangler#readme",
       "reports": {},
       "badges": [
         {
@@ -1156,7 +1133,6 @@
       "kind": "Docker image",
       "repo": "https://github.com/alrayyes/deploy-ssh",
       "language": "Shell",
-      "docs": "https://github.com/alrayyes/deploy-ssh#readme",
       "reports": {},
       "badges": [
         {
@@ -1192,7 +1168,6 @@
       "kind": "Docker image",
       "repo": "https://github.com/alrayyes/ltex-cli-plus",
       "language": "Shell",
-      "docs": "https://github.com/alrayyes/ltex-cli-plus#readme",
       "reports": {},
       "badges": [
         {
@@ -1228,7 +1203,6 @@
       "kind": "Docker image",
       "repo": "https://github.com/alrayyes/release-watch",
       "language": "Shell",
-      "docs": "https://github.com/alrayyes/release-watch#readme",
       "reports": {},
       "badges": [
         {
@@ -1264,7 +1238,6 @@
       "kind": "Action",
       "repo": "https://github.com/alrayyes/hush-hush-action",
       "language": "Shell",
-      "docs": "https://github.com/alrayyes/hush-hush-action#readme",
       "reports": {
         "tests": "https://apis.ryankes.eu/hush-hush-action/reports/tests/unit.xml",
         "coverage": "https://apis.ryankes.eu/hush-hush-action/reports/coverage/",
@@ -1297,7 +1270,6 @@
       "name": "forge-dashboard-e2e-fixture",
       "kind": "Fixture",
       "repo": "https://github.com/alrayyes/forge-dashboard-e2e-fixture",
-      "docs": "https://github.com/alrayyes/forge-dashboard-e2e-fixture#readme",
       "reports": {},
       "badges": [],
       "license": "Unlicensed"
@@ -1316,7 +1288,6 @@
       "kind": "Scaffold",
       "repo": "https://github.com/alrayyes/scaffold-arch-package",
       "language": "Shell",
-      "docs": "https://github.com/alrayyes/scaffold-arch-package#readme",
       "reports": {},
       "badges": [],
       "license": "Unlicensed",
@@ -1327,7 +1298,6 @@
       "kind": "Scaffold",
       "repo": "https://github.com/alrayyes/scaffold-deb-package",
       "language": "Shell",
-      "docs": "https://github.com/alrayyes/scaffold-deb-package#readme",
       "reports": {},
       "badges": [
         {
@@ -1357,7 +1327,6 @@
       "kind": "Scaffold",
       "repo": "https://github.com/alrayyes/scaffold-nix-package",
       "language": "Shell",
-      "docs": "https://github.com/alrayyes/scaffold-nix-package#readme",
       "reports": {},
       "badges": [],
       "license": "Unlicensed",
@@ -1368,7 +1337,6 @@
       "kind": "Scaffold",
       "repo": "https://github.com/alrayyes/scaffold-rpm-package",
       "language": "Shell",
-      "docs": "https://github.com/alrayyes/scaffold-rpm-package#readme",
       "reports": {},
       "badges": [
         {

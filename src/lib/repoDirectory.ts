@@ -148,6 +148,7 @@ export function directoryRows({
   lighthousePages = {},
   tests = {},
   junit = {},
+  docsPages = {},
 }: {
   pages: string[];
   apis: Api[];
@@ -161,6 +162,8 @@ export function directoryRows({
   tests?: Record<string, Totals>;
   // Each repo's JUnit files, so a repo with several gets the per-suite page.
   junit?: Record<string, string[]>;
+  // Repos with generated docs under /docs/. Their Docs button opens those.
+  docsPages?: Record<string, unknown>;
 }): DirectoryRow[] {
   const known = knownAbout(apis, others);
   const parents = sdkParents(apis);
@@ -177,6 +180,7 @@ export function directoryRows({
         kind: kindOf(section.kind),
         repo: section.repo,
         ...links,
+        ...(section.name in docsPages ? { docs: `/docs/${section.name}/` } : {}),
         badges,
         license,
         ciStatus: ciStatus[section.name] ?? "unknown",
