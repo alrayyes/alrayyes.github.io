@@ -1,13 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import {
-  coverageGenerator,
-  coverageReport,
-  directory,
-  filesOf,
-  rawFiles,
-  testReport,
-  testsSummary,
-} from "./repoReportPage";
+import { coverageReport, directory, filesOf, rawFiles, testReport } from "./repoReportPage";
 import type { RepoSection } from "./reportsIndex";
 
 const section: RepoSection = {
@@ -119,52 +111,6 @@ describe("rawFiles", () => {
     expect(
       rawFiles(withFiles([file("Lighthouse", "Lighthouse", "HTML", "https://x.test/")])),
     ).toEqual([]);
-  });
-});
-
-describe("coverageGenerator", () => {
-  test("names the tool and links its docs", () => {
-    expect(coverageGenerator("go")).toEqual({
-      name: "go tool cover",
-      href: "https://go.dev/blog/cover",
-    });
-    expect(coverageGenerator("phpunit")?.name).toBe("PHPUnit");
-  });
-
-  test("is undefined when the catalogue names no tool", () => {
-    expect(coverageGenerator(undefined)).toBeUndefined();
-  });
-});
-
-describe("testsSummary", () => {
-  test("says all passing, with a thousands separator and the time", () => {
-    expect(testsSummary({ tests: 1091, failed: 0, errors: 0, skipped: 0, time: 70.3 })).toEqual({
-      count: "1,091",
-      text: "tests, all passing, in 70.3 s",
-    });
-  });
-
-  test("counts failures and errors, and skips", () => {
-    expect(testsSummary({ tests: 10, failed: 2, errors: 1, skipped: 3, time: 1 })?.text).toBe(
-      "tests, 2 failed, 1 error, 3 skipped, in 1 s",
-    );
-  });
-
-  test("says one error in the singular", () => {
-    expect(testsSummary({ tests: 5, failed: 0, errors: 1, skipped: 0, time: 0 })?.text).toBe(
-      "tests, 0 failed, 1 error",
-    );
-  });
-
-  test("leaves the time out when the data has none", () => {
-    expect(testsSummary({ tests: 2, failed: 0, errors: 0, skipped: 0, time: 0 })?.text).toBe(
-      "tests, all passing",
-    );
-  });
-
-  test("is undefined when no test ran", () => {
-    expect(testsSummary({ tests: 0, failed: 0, errors: 0, skipped: 0, time: 0 })).toBeUndefined();
-    expect(testsSummary(undefined)).toBeUndefined();
   });
 });
 

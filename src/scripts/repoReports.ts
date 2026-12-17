@@ -1,5 +1,5 @@
 // Reads a repo's own Lighthouse and test directories from the same origin and
-// replaces the catalogue's links on a report page with rows that say what each
+// replaces the catalogue's links on a Lighthouse or tests page with rows that say what each
 // report found. Loaded by the Lighthouse and Tests pages; a section is any
 // element with data-kind, data-dir, a data-fallback list and a data-rows list.
 import { ICONS, type IconName } from "../lib/icons";

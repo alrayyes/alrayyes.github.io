@@ -2,7 +2,7 @@
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 import { CATEGORY_LABELS, COLUMNS, coveragePill } from "../lib/repoColumns";
 import type { DirectoryRow } from "../lib/repoDirectory";
-import { licenceLabel, lowestScore } from "../lib/repoDirectory";
+import { licenceLabel, lowestScore, testsPill } from "../lib/repoDirectory";
 import { bandLabel, scoreBand } from "../lib/reportDirectory";
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 import BrandIcon from "./icons/BrandIcon.astro";
@@ -17,9 +17,14 @@ interface Props {
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const { row, nested = false } = Astro.props;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
-const hasReports = Boolean(row.lighthouse || row.tests || row.coverage);
+const hasTests = (row.testTotals?.tests ?? 0) > 0;
+const totals = hasTests ? row.testTotals : undefined;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
-const reports = hasReports ? `/reports/${row.name}/` : undefined;
+const TestsTag = row.testsHref ? "a" : "span";
+// biome-ignore lint/correctness/noUnusedVariables: used in the template
+const CoverageTag = row.coverage ? "a" : "div";
+// biome-ignore lint/correctness/noUnusedVariables: used in the template
+const testsPillView = totals ? testsPill(totals, row.name) : undefined;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
 const coverage = row.coveragePercent;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
@@ -42,8 +47,6 @@ const quiet =
 const button =
   "inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-md border px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark";
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
-const outline = `${button} border-slate-300 bg-white text-slate-800 hover:border-accent hover:text-accent dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-accent-dark dark:hover:text-accent-dark`;
-// biome-ignore lint/correctness/noUnusedVariables: used in the template
 const pillBand = {
   green:
     "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200",
@@ -56,6 +59,7 @@ const slot = "hidden @3xl:block";
 ---
 
 <li
+  id={`repo-${row.name}`}
   class:list={[
     "border-b border-slate-200 [contain-intrinsic-block-size:auto_24rem] @3xl:[contain-intrinsic-block-size:auto_4rem] [content-visibility:auto] last:border-b-0 dark:border-slate-700",
     nested && "ml-4 border-l pl-4 sm:ml-6",
@@ -103,6 +107,28 @@ const slot = "hidden @3xl:block";
       <div class="mt-1">
         <RepoBadges name={row.name} badges={row.badges} />
       </div>
+      {row.raw.length > 0 && (
+        <details data-raw-files class="mt-1 text-sm">
+          <summary class={`${quiet} cursor-pointer`}>
+            Raw files ({row.raw.length})
+            <span class="sr-only"> for {row.name}</span>
+          </summary>
+          <ul class="mt-1 grid gap-1">
+            {row.raw.map((file) => (
+              <li class="text-slate-600 dark:text-slate-300">
+                <a href={file.href} download class={quiet}>
+                  {file.label}
+                </a>
+                : {file.format.what.replace(/\.$/, "")}, in the{" "}
+                <a href={file.format.href} class={quiet}>
+                  {file.format.name}
+                </a>{" "}
+                format.
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
     <ul
       aria-label={`Status and links for ${row.name}`}
@@ -140,11 +166,34 @@ const slot = "hidden @3xl:block";
           </span>
         </li>
       )}
+      {totals ? (
+        <li>
+          <TestsTag
+            href={row.testsHref}
+            data-tests-pill
+            data-band={testsPillView?.band}
+            class:list={[
+              "inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-full border px-2.5 text-xs font-semibold whitespace-nowrap tabular-nums",
+              row.testsHref && "hover:underline",
+              testsPillView && pillBand[testsPillView.band],
+            ]}
+          >
+            <span class="@3xl:sr-only">Tests </span>
+            {testsPillView?.label}
+            <span class="sr-only"> {testsPillView?.description}</span>
+          </TestsTag>
+        </li>
+      ) : (
+        <li class={slot} aria-hidden="true" />
+      )}
       {coverage !== undefined && coverageBand ? (
         <li class="min-w-32 @3xl:min-w-0">
-          <a
-            href={row.coverage ?? `/reports/${row.name}/`}
-            class="flex min-h-9 items-center gap-2 rounded-md px-1 text-xs font-semibold text-slate-800 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:text-slate-100"
+          <CoverageTag
+            href={row.coverage}
+            class:list={[
+              "flex min-h-9 items-center gap-2 rounded-md px-1 text-xs font-semibold text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:text-slate-100",
+              row.coverage && "hover:underline",
+            ]}
           >
             <span class="@3xl:sr-only">Coverage</span>
             <span
@@ -165,7 +214,7 @@ const slot = "hidden @3xl:block";
             </span>
             <span class="tabular-nums">{coverage}%</span>
             <span class="sr-only"> of lines covered in {row.name}</span>
-          </a>
+          </CoverageTag>
         </li>
       ) : (
         <li class={slot} aria-hidden="true" />
@@ -204,16 +253,6 @@ const slot = "hidden @3xl:block";
           >
             <BrandIcon name="docs" class="size-3.5" />
             Docs<span class="sr-only"> for {row.name}</span>
-          </a>
-        </li>
-      ) : (
-        <li class={slot} aria-hidden="true" />
-      )}
-      {reports ? (
-        <li class="w-28 @3xl:w-auto">
-          <a href={reports} class={outline}>
-            <BrandIcon name="tests" class="size-3.5" />
-            Reports<span class="sr-only"> for {row.name}</span>
           </a>
         </li>
       ) : (

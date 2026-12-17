@@ -1,13 +1,14 @@
 // What the front page lists: one row per repo that publishes reports, sorted
 // A to Z, each API followed by its SDKs. Pure functions over the catalogue, so the page only renders. The
-// human-readable reports (Lighthouse, test results) are the primary links and
-// go to the repo's own /reports/<repo>/ page, which reads whatever the repo
-// publishes and shows it the same way for every repo; coverage and the raw
-// XML and LCOV files are secondary.
+// reports link straight to the report itself: the Tests pill to the runner's
+// HTML report (or the per-suite page), the coverage bar to the HTML coverage
+// report. The raw XML and LCOV files list under the row.
 import type { CiStatus } from "../../scripts/ci-status";
+import type { Totals } from "../../scripts/tests-repos";
 import type { Api, Badge } from "../data/apis";
 import type { OtherRepo } from "../data/repos";
 import type { GroupType, RepoGroup } from "./repoGroups";
+import { coverageReport, type RawFile, rawFiles, testReport } from "./repoReportPage";
 import { repoName, reportSections } from "./reportsIndex";
 
 export const KINDS = ["All", "API", "SDK", "Scaffold", "Other"] as const;
@@ -23,11 +24,7 @@ export type CiFilter = (typeof CI_FILTERS)[number];
 // the data.
 export const ANY_LICENCE = "Any";
 
-export interface RawFile {
-  label: string;
-  format: string;
-  href: string;
-}
+export type { RawFile };
 
 export interface DirectoryRow {
   name: string;
@@ -38,7 +35,11 @@ export interface DirectoryRow {
   // The repo's component catalogue, a path under /storybook/.
   storybook?: string;
   lighthouse?: string;
-  tests?: string;
+  // Where the Tests pill goes: the runner's HTML report, or the per-suite page.
+  testsHref?: string;
+  // The summed test totals from the build-time snapshot, if the repo has any.
+  testTotals?: Totals;
+  // The repo's HTML coverage report.
   coverage?: string;
   raw: RawFile[];
   // The badges from the repo's README, in README order.
@@ -145,6 +146,8 @@ export function directoryRows({
   lighthouseScores = {},
   coveragePercent = {},
   lighthousePages = {},
+  tests = {},
+  junit = {},
 }: {
   pages: string[];
   apis: Api[];
@@ -155,11 +158,14 @@ export function directoryRows({
   // Each repo's audited page reports, as links. A repo with exactly one page
   // gets that report, since a table of one row only links onward.
   lighthousePages?: Record<string, string[]>;
+  tests?: Record<string, Totals>;
+  // Each repo's JUnit files, so a repo with several gets the per-suite page.
+  junit?: Record<string, string[]>;
 }): DirectoryRow[] {
   const known = knownAbout(apis, others);
   const parents = sdkParents(apis);
   const all = [
-    ...reportSections({ pages, apis, others }),
+    ...reportSections({ pages, apis, others, junit }),
     ...unreportedCatalogue(apis, others, pages),
   ]
     .map((section): DirectoryRow => {
@@ -182,11 +188,10 @@ export function directoryRows({
             : lighthousePages[section.name]?.length === 1
               ? lighthousePages[section.name][0]
               : `${detail}lighthouse/`,
-        tests: inGroup("Tests").length > 0 ? `${detail}tests/` : undefined,
-        coverage: inGroup("Coverage").find((file) => file.format === "HTML")?.href,
-        raw: section.files
-          .filter((file) => file.format !== "HTML")
-          .map(({ label, format, href }) => ({ label, format, href })),
+        testsHref: testReport(section)?.href,
+        testTotals: tests[section.name],
+        coverage: coverageReport(section),
+        raw: rawFiles(section),
         sdks: [],
       };
     })
@@ -320,4 +325,24 @@ export function directoryStats(rows: DirectoryRow[]): DirectoryStats {
     sdks: rows.reduce((sum, row) => sum + row.sdks.length, 0),
     passing: all.filter((row) => row.ciStatus === "passing").length,
   };
+}
+
+// The Tests pill: green with the count when nothing failed, red with the
+// number broken (failures and errors) otherwise.
+export function testsPill(
+  totals: { tests: number; failed: number; errors: number },
+  name: string,
+): { band: "green" | "red"; label: string; description: string } {
+  const broken = totals.failed + totals.errors;
+  return broken === 0
+    ? {
+        band: "green",
+        label: `✓ ${totals.tests}`,
+        description: `${totals.tests} tests in ${name}, all passing`,
+      }
+    : {
+        band: "red",
+        label: `${broken} failed`,
+        description: `${broken} failed of ${totals.tests} tests in ${name}`,
+      };
 }

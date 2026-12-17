@@ -72,17 +72,13 @@ test("each repo's name links to its repo", async ({ page }) => {
   ).toHaveAttribute("href", "https://github.com/alrayyes/forge-dashboard-sdk-go");
 });
 
-test("the Lighthouse pill, the coverage bar and the Reports button each say what they are", async ({
-  page,
-}) => {
+test("the Lighthouse pill and the coverage bar each say what they are", async ({ page }) => {
   await page.goto("/");
   const api = row(page, "hush-hush");
   const lighthouse = api.getByRole("link", { name: /^Lighthouse/ });
   await expect(lighthouse.locator("svg[aria-hidden='true']")).toHaveCount(1);
   await expect(lighthouse).toContainText(/\d+%/);
   await expect(lighthouse).toHaveAttribute("data-band", /^(green|amber|red)$/);
-  const reports = api.getByRole("link", { name: /^Reports/ });
-  await expect(reports.locator("svg[aria-hidden='true']")).toHaveCount(1);
   const go = row(page, "forge-dashboard-sdk-go");
   const coverage = go.getByRole("link", { name: /^Coverage/ });
   await expect(coverage).toHaveAttribute(
@@ -98,15 +94,16 @@ test("a link's name says which repo it belongs to, and still starts with its vis
   await page.goto("/");
   const go = row(page, "forge-dashboard-sdk-go");
   await expect(go.getByRole("link", { name: /^Coverage .*forge-dashboard-sdk-go$/ })).toBeVisible();
-  await expect(go.getByRole("link", { name: "Reports for forge-dashboard-sdk-go" })).toBeVisible();
 });
 
-test("this site's own row links its Lighthouse page and its reports", async ({ page }) => {
+test("this site's own row links its Lighthouse page and its Playwright report", async ({
+  page,
+}) => {
   await page.goto("/");
   const site = row(page, "alrayyes.github.io");
-  await expect(site.getByRole("link", { name: /^Reports/ })).toHaveAttribute(
+  await expect(site.locator("[data-tests-pill]")).toHaveAttribute(
     "href",
-    "/reports/alrayyes.github.io/",
+    "/reports/tests/playwright/index.html",
   );
   await expect(site.getByRole("link", { name: /^Lighthouse/ })).toHaveAttribute(
     "href",
@@ -500,6 +497,71 @@ test("a pill goes straight to the report when the repo has one audited page", as
   await expect(many).toHaveAttribute("href", "/reports/forge-dashboard/lighthouse/");
 });
 
+test("no row has a Reports button, and the coverage bar never goes to a report page", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /^Reports/ })).toHaveCount(0);
+  const hrefs = await page
+    .locator("a[href^='/reports/']")
+    .evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
+  for (const href of hrefs) expect(href, href).not.toMatch(/^\/reports\/(?!coverage\/)[^/]+\/$/);
+});
+
+test("the Tests pill links straight to the runner's report or the per-suite page", async ({
+  page,
+}) => {
+  await page.goto("/");
+  // forge-dashboard has two JUnit files and no HTML report: the per-suite page.
+  const suites = row(page, "forge-dashboard").locator("[data-tests-pill]");
+  await expect(suites).toHaveAttribute("href", "/reports/forge-dashboard/tests/");
+  // hush-hush has one JUnit file, only a raw file: a pill, but nothing to open.
+  const one = row(page, "hush-hush").locator("[data-tests-pill]");
+  await expect(one).toBeVisible();
+  expect(await one.evaluate((el) => el.tagName)).toBe("SPAN");
+});
+
+test("the Tests pill is green with the count, and says so in its name", async ({ page }) => {
+  await page.goto("/");
+  const pill = row(page, "hush-hush").locator("[data-tests-pill]");
+  await expect(pill).toHaveAttribute("data-band", "green");
+  await expect(pill).toContainText(/✓ [\d,]+/);
+  await expect(pill).toContainText(/\d[\d,]* tests in hush-hush, all passing/);
+});
+
+test("raw files sit in a closed details with a download link and a format note", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const details = row(page, "hush-hush").locator("[data-raw-files]");
+  await expect(details).not.toHaveAttribute("open", "");
+  await details.locator("summary").click();
+  await expect(details).toHaveAttribute("open", "");
+  const file = details.getByRole("link").first();
+  await expect(file).toHaveAttribute("download", "");
+  await expect(details.getByRole("link", { name: "JUnit XML" })).toHaveAttribute(
+    "href",
+    "https://github.com/testmoapp/junitxml",
+  );
+});
+
+test("each row can be linked to by its id", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#repo-tempus-fugit")).toHaveCount(1);
+});
+
+test("an old /reports/<repo>/ URL lands on that repo's row", async ({ page }) => {
+  await page.goto("/reports/hush-hush/");
+  await page.waitForURL("**/#repo-hush-hush");
+  await expect(page.locator("#repo-hush-hush")).toBeVisible();
+});
+
+test("the old report page asks to stay out of the index", async ({ request }) => {
+  const html = await (await request.get("/reports/hush-hush/")).text();
+  expect(html).toMatch(/<meta name="robots" content="noindex"/);
+  expect(html).toMatch(/<link rel="canonical" href="[^"]*#repo-hush-hush"/);
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
@@ -629,9 +691,7 @@ test("repo rows skip rendering work until they near the viewport", async ({ page
   expect(new Set(values)).toEqual(new Set(["auto"]));
 });
 
-test("OpenAPI spec and component catalogue are text links, Docs and Reports are buttons", async ({
-  page,
-}) => {
+test("OpenAPI spec and component catalogue are text links, Docs is a button", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   const api = row(page, "forge-dashboard");
@@ -639,7 +699,7 @@ test("OpenAPI spec and component catalogue are text links, Docs and Reports are 
     const link = api.getByRole("link", { name });
     expect(await link.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe("0px");
   }
-  for (const name of [/^Docs/, /^Reports/]) {
+  for (const name of [/^Docs/]) {
     const button = api.getByRole("link", { name });
     expect(await button.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe("1px");
     expect((await button.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(36);
@@ -790,7 +850,7 @@ test("every repo row that links a Lighthouse report shows its score badges", asy
 });
 
 test.describe("the fixed columns", () => {
-  test("a row's CI, coverage, Lighthouse, Docs and Reports sit in the same columns on every row", async ({
+  test("a row's CI, tests, coverage, Lighthouse and Docs sit in the same columns on every row", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
@@ -823,13 +883,10 @@ test.describe("the fixed columns", () => {
     await expect(api.locator("[data-ci-status-label]")).toContainText(/passing|failing/i);
     await expect(api.getByRole("link", { name: /of lines covered/ })).toContainText("%");
     await expect(api.locator("[data-lighthouse-badges]")).toContainText("%");
-    await expect(api.getByRole("link", { name: /^Reports/ })).toHaveAttribute(
-      "href",
-      "/reports/forge-dashboard/",
-    );
+    await expect(api.locator("[data-tests-pill]")).toContainText(/✓ \d+|\d+ failed/);
     const wiki = row(page, "wiki");
     await expect(wiki.getByRole("link", { name: /^Docs/ })).toHaveCount(0);
-    await expect(wiki.getByRole("link", { name: /^Reports/ })).toHaveCount(0);
+    await expect(wiki.locator("[data-tests-pill]")).toHaveCount(0);
   });
 
   test("a repo with no docs has no Docs button or stand-in link", async ({ page }) => {
