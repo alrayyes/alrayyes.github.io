@@ -8,8 +8,8 @@ interface Props {
 
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const { name, badges: all } = Astro.props;
-// The row states CI in words and coverage as a bar, so those README badges would repeat them.
-const hidden = new Set(["ci", "coverage"]);
+// The row states CI in words, coverage as a bar and the licence as text, so those README badges would repeat them.
+const hidden = new Set(["ci", "coverage", "license"]);
 // biome-ignore lint/correctness/noUnusedVariables: used in the template
 const badges = all.filter((badge) => !hidden.has(badge.kind));
 ---

@@ -2,7 +2,7 @@
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 import { CATEGORY_LABELS, COLUMNS, coveragePill } from "../lib/repoColumns";
 import type { DirectoryRow } from "../lib/repoDirectory";
-import { lowestScore } from "../lib/repoDirectory";
+import { licenceLabel, lowestScore } from "../lib/repoDirectory";
 import { bandLabel, scoreBand } from "../lib/reportDirectory";
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 import BrandIcon from "./icons/BrandIcon.astro";
@@ -79,6 +79,9 @@ const slot = "hidden @3xl:block";
         </a>
         <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs font-medium text-slate-700 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-300">
           {row.kind}
+        </span>
+        <span data-licence class="text-xs text-slate-600 dark:text-slate-400">
+          {licenceLabel(row.license)}
         </span>
       </h3>
       {(row.spec || row.storybook) && (
