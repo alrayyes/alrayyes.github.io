@@ -38,8 +38,9 @@ for (const section of reportSections({
 })) {
   const dir = directory(section, "Lighthouse");
   const pages = lighthousePagesByRepo[section.name] ?? [];
-  if (dir && pages.length === 1)
+  if (dir && pages.length === 1) {
     singlePages[section.name] = [new URL(pages[0].html, dir).href];
+  }
 }
 const scoresByRepo = { ...lighthouseRepoScores, ...siteScores };
 // This site's Lighthouse pages are its own routes, so a new page gets a link
