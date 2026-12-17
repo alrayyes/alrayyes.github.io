@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.51.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.50.0...alrayyes.github.io-v0.51.0) (2026-12-17)
+
+
+### Features
+
+* read test totals from each repo's JUnit files at build time ([#383](https://github.com/alrayyes/alrayyes.github.io/issues/383)) ([839cd39](https://github.com/alrayyes/alrayyes.github.io/commit/839cd3926af769cf4d5593809aa4cbc07a43bef1))
+
 ## [0.50.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.49.3...alrayyes.github.io-v0.50.0) (2026-12-17)
 
 
