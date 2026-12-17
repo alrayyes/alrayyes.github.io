@@ -29,9 +29,10 @@ audited page) and a Docs button. A repo with no value leaves its column
 empty. Under the badges, a closed "Raw files" list holds each XML or LCOV file
 with a download link and a line on its format. Each row has the id
 `repo-<name>`. Below 48rem
-they become labelled pills. Each SDK is its own row. A repo with no code API
-links its README as Docs (`docs` in `src/data/repos.json`), and one with nothing
-to read shows no Docs button.
+they become labelled pills. Each SDK is its own row. The Docs button opens the
+repo's generated pages at `/docs/<repo>/` (see Project docs), and a repo with
+none has no Docs button. A repo whose `docs` field in `src/data/repos.json`
+names its own guide keeps that link when it has no generated pages.
 
 The APIs and the SDK repos are in `src/data/apis.json`, validated by
 `src/data/apis.schema.json`. Adding a new API or SDK is a plain data-file edit,
@@ -123,6 +124,32 @@ Pages over Cloudflare is in
 [the deployment decision record](docs/adr/0001-deploy-to-github-pages.md).
 A path that doesn't exist gets this site's own `src/pages/404.astro`, which
 GitHub Pages serves as `404.html`.
+
+## Project docs
+
+Every public repo with a README gets generated documentation at
+`/docs/<repo>/`, built by [Starlight](https://starlight.astro.build) and
+searchable through `Pagefind`. `/docs/` lists the repos as cards with a page
+count. A repo's README is its Overview, with the title and the badge row
+removed, since the page already has a title and the front page shows the
+badges. Each `docs/*.md` file in the repo becomes its own page, titled by its
+first heading, and relative links between them are rewritten to the
+generated pages. Images are pointed at the repo on GitHub. A repo that also has
+an API reference gets a link to it at the end of its Overview.
+
+`scripts/docs-pull.ts` reads the files from GitHub for every repo in
+`src/data/apis.json` and `src/data/repos.json`, and writes them to
+`src/content/docs/docs/<repo>/` and an index to `src/data/docs.json`. The
+conversion is in `src/lib/docsPages.ts`. A private repo is skipped. A repo whose
+lookup fails keeps its previous pages, and if every lookup fails nothing is
+written. The `build` job runs it before building, with the workflow's token.
+Both outputs are committed as a seed, so a local build or the `test` job needs
+no network. Refresh the seed with `GITHUB_TOKEN=$(gh auth token) bun
+scripts/docs-pull.ts`.
+
+The Docs button on the front page is `/docs/<repo>/` for any repo in that
+index. Lighthouse audits `/docs/` and `/docs/hush-hush-cli/`, not every
+generated page, since they share one template.
 
 ## CI status
 
