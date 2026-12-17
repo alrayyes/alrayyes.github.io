@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.56.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.55.0...alrayyes.github.io-v0.56.0) (2026-12-17)
+
+
+### Features
+
+* **lighthouse:** show a repo's pages as a table, worst first ([#393](https://github.com/alrayyes/alrayyes.github.io/issues/393)) ([245d289](https://github.com/alrayyes/alrayyes.github.io/commit/245d289f208cb3df41c16e5431dbf5c38ba60cc3))
+
 ## [0.55.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.54.0...alrayyes.github.io-v0.55.0) (2026-12-17)
 
 
