@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.60.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.59.0...alrayyes.github.io-v0.60.0) (2026-12-17)
+
+
+### Features
+
+* **directory:** drop the report page for links on the row ([#409](https://github.com/alrayyes/alrayyes.github.io/issues/409)) ([518fd98](https://github.com/alrayyes/alrayyes.github.io/commit/518fd9834edb7eb4eab43d41ee9fad3e1d80d049))
+
 ## [0.59.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.58.0...alrayyes.github.io-v0.59.0) (2026-12-17)
 
 
