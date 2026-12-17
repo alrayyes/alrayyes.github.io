@@ -31,7 +31,7 @@ The Lighthouse pill SHALL show only the lowest score a repo has, as a number wit
 #### Scenario: Everything at 100
 
 - **WHEN** every standard score is 100
-- **THEN** the pill's title and accessible name name no category
+- **THEN** neither the pill's title nor its accessible name mentions a category
 
 #### Scenario: The text fits its column
 
