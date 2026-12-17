@@ -7,7 +7,7 @@ Agreed with audit-agent from its mockup of 2026-12-17.
 ## What changes
 
 - A Starlight site at `/docs/`, built in this repo, with one sidebar group per
-  repo and built-in Pagefind search.
+  repo and built-in search.
 - A pull script reads each public catalogue repo's `README.md` and `docs/*.md`
   into `src/content/docs/docs/<repo>/`. The result is committed as a seed.
 - The front page's Docs button opens `/docs/<repo>/` when pages exist, else the

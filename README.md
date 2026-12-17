@@ -129,7 +129,7 @@ GitHub Pages serves as `404.html`.
 
 Every public repo with a README gets generated documentation at
 `/docs/<repo>/`, built by [Starlight](https://starlight.astro.build) and
-searchable through `Pagefind`. `/docs/` lists the repos as cards with a page
+searchable by keyword. `/docs/` lists the repos as cards with a page
 count. A repo's README is its Overview, with the title and the badge row
 removed, since the page already has a title and the front page shows the
 badges. Each `docs/*.md` file in the repo becomes its own page, titled by its

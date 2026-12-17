@@ -116,7 +116,7 @@ test("the schema accepts a docs link on a repo and rejects one that isn't https"
 // a repo's entry only carries a docs link for an API reference elsewhere.
 test("no repo links its README as docs", () => {
   const readmeLinks = read("repos.json")
-    .repos.filter((entry: { docs?: string }) => /#readme$/.test(entry.docs ?? ""))
+    .repos.filter((entry: { docs?: string }) => (entry.docs ?? "").endsWith("#readme"))
     .map((entry: { name: string }) => entry.name);
   expect(readmeLinks).toEqual([]);
 });

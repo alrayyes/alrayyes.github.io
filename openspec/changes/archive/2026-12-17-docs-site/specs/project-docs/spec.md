@@ -10,8 +10,8 @@ Generated HTML documentation for every public catalogue repo, at `/docs/`.
 
 The pull script SHALL read `README.md` and `docs/*.md` from every public
 catalogue repo and write them under `src/content/docs/docs/<repo>/`. The
-README becomes the Overview, without its H1 and badge lines. Each docs file
-takes its H1 as the title, and links between `.md` files point at the
+README becomes the Overview, without its H1 and badge lines. Every file
+under `docs/` takes its H1 as the title, and links between `.md` files point at the
 generated routes. A repo whose lookup fails keeps its previous pages, and a
 private repo is skipped.
 

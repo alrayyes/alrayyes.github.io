@@ -19,6 +19,9 @@ export default defineConfig({
   // render-blocking insight) and GitHub Pages sets no cache headers to make
   // that round trip cheap on a repeat visit.
   build: { inlineStylesheets: "always" },
+  // The default theme's comment colour is 3:1 on its background, which axe
+  // rejects; this one clears 4.5:1 for every token.
+  markdown: { shikiConfig: { theme: "github-dark-high-contrast" } },
   integrations: [
     // The generated docs at /docs/: one sidebar group per repo, pages pulled by
     // scripts/docs-pull.ts. Starlight is beta, hence the pinned version.
