@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.62.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.61.0...alrayyes.github.io-v0.62.0) (2026-12-17)
+
+
+### Features
+
+* **data:** read testsXml, the JUnit file list the reports rule defines ([#414](https://github.com/alrayyes/alrayyes.github.io/issues/414)) ([baa3bd3](https://github.com/alrayyes/alrayyes.github.io/commit/baa3bd3d3b1434339f29588127bc5d3795f02f79))
+
 ## [0.61.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.60.0...alrayyes.github.io-v0.61.0) (2026-12-17)
 
 
