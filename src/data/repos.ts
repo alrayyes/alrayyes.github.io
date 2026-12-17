@@ -12,6 +12,8 @@ export interface OtherRepo {
   name: string;
   kind: string;
   repo: string;
+  // Its API reference, or its README where it has no code API.
+  docs?: string;
   // The repo's component catalogue under /storybook/, if it publishes one.
   storybook?: string;
   reports: Reports;

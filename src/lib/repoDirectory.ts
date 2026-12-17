@@ -73,6 +73,7 @@ function knownAbout(apis: Api[], others: OtherRepo[]): Map<string, Known> {
   const known = new Map<string, Known>();
   for (const other of others) {
     known.set(repoName(other.repo), {
+      docs: other.docs,
       storybook: other.storybook,
       badges: other.badges,
       license: other.license,

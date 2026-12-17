@@ -134,6 +134,21 @@ test("an API row keeps its OpenAPI spec and docs links", async ({ page }) => {
   );
 });
 
+test("a repo with no code API links its README as Docs, and wiki shows no Docs link", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(row(page, "scaffold-go-api").getByRole("link", { name: /^Docs/ })).toHaveAttribute(
+    "href",
+    "https://github.com/alrayyes/scaffold-go-api#readme",
+  );
+  await expect(row(page, "washy-washy-core").getByRole("link", { name: /^Docs/ })).toHaveAttribute(
+    "href",
+    "https://alrayyes.github.io/washy-washy-core/",
+  );
+  await expect(row(page, "wiki").getByRole("link", { name: /^Docs/ })).toHaveCount(0);
+});
+
 test("this site's and forge-dashboard's rows link their component catalogue, no other row does", async ({
   page,
 }) => {
