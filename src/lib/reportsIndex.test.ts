@@ -43,6 +43,23 @@ describe("reportFiles", () => {
     expect(tests).toMatchObject({ label: "Test results", format: "HTML" });
   });
 
+  test("lists each JUnit file of a tests folder after its HTML view", () => {
+    const files = reportFiles({ tests: `${base}/tests/` }, [
+      `${base}/tests/unit.xml`,
+      `${base}/tests/e2e.xml`,
+    ]);
+    expect(files.filter((f) => f.group === "Tests").map((f) => [f.label, f.format])).toEqual([
+      ["Test results", "HTML"],
+      ["unit.xml", "JUnit XML"],
+      ["e2e.xml", "JUnit XML"],
+    ]);
+  });
+
+  test("doesn't list a tests link that is already a JUnit file twice", () => {
+    const file = `${base}/tests/unit.xml`;
+    expect(reportFiles({ tests: file }, [file]).filter((f) => f.group === "Tests")).toHaveLength(1);
+  });
+
   test("leaves out a report that isn't there, and returns nothing for none", () => {
     expect(reportFiles({ coverage: `${base}/coverage/` }).map((f) => f.group)).toEqual([
       "Coverage",
@@ -188,6 +205,18 @@ describe("reportSections", () => {
     license: "Unlicensed",
     badges: [],
   };
+
+  test("gives a repo's tests folder its JUnit files, found by repo name", () => {
+    const folder = { tests: `${base}/tests/` };
+    const sections = reportSections({
+      pages,
+      apis: [api({ reports: folder, repo: "https://github.com/alrayyes/svc" })],
+      others: [],
+      junit: { svc: [`${base}/tests/unit.xml`] },
+    });
+    const svc = sections.find((s) => s.name === "svc");
+    expect(svc?.files.map((f) => f.label)).toEqual(["Test results", "unit.xml"]);
+  });
 
   test("puts this site first, then the catalogue's repos, then the others", () => {
     const sections = reportSections({ pages, apis: catalogue, others: [other] });

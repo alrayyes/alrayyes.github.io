@@ -5,6 +5,9 @@ import type { Api } from "../data/apis";
 import type { OtherRepo } from "../data/repos";
 import type { Reports } from "./reportLinks";
 
+// A repo's JUnit file URLs by repo name, as scripts/tests-repos.ts found them.
+export type JunitFiles = Record<string, string[]>;
+
 export type ReportGroup = "Tests" | "Coverage" | "Lighthouse";
 
 export interface ReportFile {
@@ -24,8 +27,10 @@ export interface RepoSection {
 const fileName = (url: string) => url.split("/").pop() ?? url;
 
 // A tests link to a directory is the runner's HTML view; one to a file is
-// JUnit XML. The catalogue holds whichever the repo publishes.
-export function reportFiles(reports: Reports | undefined): ReportFile[] {
+// JUnit XML. The catalogue holds whichever the repo publishes. For a directory,
+// `junit` lists the .xml files in it, which scripts/tests-repos.ts reads from
+// the folder's index page, so each shows under Raw files beside the HTML view.
+export function reportFiles(reports: Reports | undefined, junit: string[] = []): ReportFile[] {
   if (!reports) return [];
   const files: ReportFile[] = [];
   if (reports.tests) {
@@ -36,6 +41,11 @@ export function reportFiles(reports: Reports | undefined): ReportFile[] {
       format: isFile ? "JUnit XML" : "HTML",
       href: reports.tests,
     });
+    if (!isFile) {
+      for (const href of junit) {
+        files.push({ group: "Tests", label: fileName(href), format: "JUnit XML", href });
+      }
+    }
   }
   if (reports.coverage) {
     files.push({ group: "Coverage", label: "HTML view", format: "HTML", href: reports.coverage });
@@ -64,7 +74,7 @@ export function repoName(url: string): string {
 }
 
 // Every API and SDK that publishes reports, the API ahead of its SDKs.
-export function catalogueRepos(apis: Api[]): RepoSection[] {
+export function catalogueRepos(apis: Api[], junit: JunitFiles = {}): RepoSection[] {
   const sections: RepoSection[] = [];
   for (const api of apis) {
     const entries = [
@@ -77,7 +87,7 @@ export function catalogueRepos(apis: Api[]): RepoSection[] {
       })),
     ];
     for (const { reports, ...entry } of entries) {
-      const files = reportFiles(reports);
+      const files = reportFiles(reports, junit[entry.name]);
       if (files.length > 0) sections.push({ ...entry, files });
     }
   }
@@ -151,19 +161,21 @@ export function reportSections({
   pages,
   apis,
   others,
+  junit = {},
 }: {
   pages: string[];
   apis: Api[];
   others: OtherRepo[];
+  junit?: JunitFiles;
 }): RepoSection[] {
   const sections = [
     siteSection(pages),
-    ...catalogueRepos(apis),
+    ...catalogueRepos(apis, junit),
     ...others.map((other) => ({
       name: other.name,
       kind: other.kind,
       repo: other.repo,
-      files: reportFiles(other.reports),
+      files: reportFiles(other.reports, junit[other.name]),
     })),
   ];
   const seen = new Set<string>();
