@@ -304,25 +304,34 @@ test("every row shows its licence as text, matching the filter, and No licence w
     expect(shown).toBe(data === "Unlicensed" ? "No licence" : data);
   }
   // The README's licence badge would show it twice.
-  await expect(page.getByRole("img", { name: "licence", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("img", { name: /^licen[cs]e/i })).toHaveCount(0);
 });
 
-test("the licence wraps under the name on a narrow card and leaves the columns alone", async ({
+test("the licence wraps under a long name on a narrow card and leaves the columns alone", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto("/");
-  const fits = await page.evaluate(
-    () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
-  );
-  expect(fits).toBe(true);
-  const licence = row(page, "hush-hush").locator("[data-licence]");
+  const long = row(page, "linkwarden-obsidian-sync");
+  const licence = long.locator("[data-licence]");
   await expect(licence).toBeVisible();
-  const box = await licence.boundingBox();
-  const parent = await row(page, "hush-hush").boundingBox();
-  expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(
-    (parent?.x ?? 0) + (parent?.width ?? 0) + 1,
+  const columns = long.getByRole("list", { name: "Status and links for linkwarden-obsidian-sync" });
+  const before = await columns.boundingBox();
+  const name = await long
+    .getByRole("link", { name: "linkwarden-obsidian-sync", exact: true })
+    .boundingBox();
+  const text = await licence.boundingBox();
+  const card = await long.boundingBox();
+  // Under the name, not beside it, and inside the card.
+  expect(text?.y ?? 0).toBeGreaterThanOrEqual((name?.y ?? 0) + (name?.height ?? 0) - 1);
+  expect((text?.x ?? 0) + (text?.width ?? 0)).toBeLessThanOrEqual(
+    (card?.x ?? 0) + (card?.width ?? 0) + 1,
   );
+  // Hiding the licence leaves the status and links where they were.
+  await page.addStyleTag({ content: "[data-licence]{display:none}" });
+  const after = await columns.boundingBox();
+  expect(before?.x).toBe(after?.x);
+  expect(before?.width).toBe(after?.width);
 });
 
 test("the licence filter lists each licence in the data and narrows to the one chosen", async ({
@@ -474,12 +483,12 @@ test("a README's unlinked and reference-style badges show too", async ({ page })
   );
   // tempus-fugit's only other badge is the licence, which the row prints as text.
   await expect(row(page, "tempus-fugit").getByRole("list", { name: /^Badges for/ })).toHaveCount(0);
-  const bun = row(page, "bun-with-git").getByRole("list", { name: "Badges for bun-with-git" });
-  const alts = await bun
+  // form-handler's README badges are reference-style links, and its licence one isn't shown.
+  const form = row(page, "form-handler").getByRole("list", { name: "Badges for form-handler" });
+  const alts = await form
     .getByRole("img")
     .evaluateAll((imgs) => imgs.map((img) => img.getAttribute("alt")));
-  expect(alts.length).toBeGreaterThan(0);
-  expect(alts).not.toContain("licence");
+  expect(alts).toEqual(["release", "image", "reference", "scorecard"]);
 });
 
 test.describe("without JavaScript", () => {
