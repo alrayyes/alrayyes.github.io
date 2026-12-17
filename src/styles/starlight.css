@@ -1,0 +1,18 @@
+/* The site's accent on Starlight. Light-mode link text is darker than the
+   accent because #0969da on Starlight's code background measures 4.48:1. */
+:root {
+  --sl-color-accent: #0969da;
+  --sl-color-text-accent: #0550ae;
+}
+
+:root[data-theme="dark"] {
+  --sl-color-accent: #4493f8;
+  /* Inline code sits on #353841; #4493f8 measured 3.77:1 there. */
+  --sl-color-text-accent: #79b8ff;
+}
+
+/* The phone menu button is 44 px square, the target size the site uses. */
+starlight-menu-button button {
+  min-width: 44px;
+  min-height: 44px;
+}

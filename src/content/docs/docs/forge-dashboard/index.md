@@ -1,0 +1,308 @@
+---
+title: "Overview"
+sidebar:
+  order: 0
+---
+
+A dashboard of open pull requests, issues, and CI status across
+every repository you have write access to on **GitHub** and a **Forgejo**
+instance — one page instead of two forge UIs. It has passwordless login
+and settings-managed tokens.
+
+## Quick start
+
+Generate the encryption key once and keep it somewhere safe, such as a password
+manager. It needs `openssl`; any base64-encoded 32 random bytes work too.
+
+```sh
+export ENCRYPTION_KEY="$(openssl rand -base64 32)"
+docker run --rm -p 8080:8080 -v forge-dashboard-data:/data \
+  -e RP_ID=localhost -e RP_ORIGIN=http://localhost:8080 \
+  -e ENCRYPTION_KEY \
+  ghcr.io/alrayyes/forge-dashboard:latest
+```
+
+Open <http://localhost:8080>, register a passkey, then link GitHub or Forgejo
+on the setup page the board sends you to
+([first-login setup](/docs/forge-dashboard/accounts/#first-login-setup)). Settings keeps the
+other credential options. On the next run, export the same key again:
+a new one can't decrypt the credentials saved in the volume. The full command
+with hardening flags, building from source and the health check are in
+[Running it](/docs/forge-dashboard/running/).
+
+`RP_ID` and `RP_ORIGIN` default to `localhost` and `http://localhost:8080`. For
+any other deployment, set them to your real domain and its `https://` origin;
+see [Configuration](/docs/forge-dashboard/configuration/).
+
+The pages:
+
+- **Branches**. The CI status of every default branch, latest commit first.
+- **Pull requests**. Open pull requests across both forges, with CI status,
+  filters, sorting, and an update-all action.
+- **Pull request details**. A pull request's description, comments, and thumbs
+  reactions.
+- **Phone sheet**. The same details on a 360px screen.
+- **Pipeline checks**. A pull request's checks grouped by status, those
+  needing attention first, skipped ones hidden until asked for and passed ones
+  folded while the run isn't done. Each has its time, failure excerpt, a Copy
+  log button for the whole log of a failed or timed-out check and each run's
+  output with a Copy button. Rerun failed checks, or Cancel run behind a confirm
+  step. It opens from a row's CI pill.
+- **Issues**. Open issues across both forges. Close one from its dialog,
+  commenting if you like. Group by milestone for each one's progress and due
+  date, overdue first.
+- **Milestone details**. A milestone's progress and issues: those with an open
+  pull request first, then the other open ones, then the closed. Opened from the
+  milestone chip on an issue or pull request row. On an issue the chip fills
+  green to the share of closed issues, with the count beside it.
+- **Releases**. Release pull requests waiting to ship.
+- **Release details**. The release notes a release pull request publishes.
+- **Bots**. Dependabot and Renovate pull requests, with a rebase-all action.
+- **Bot details**. A bot pull request, its generated text collapsed.
+- **Insights**. Charts of CI state, the busiest repos, how long issues take to
+  close, how many close each day and API rate limits.
+- **Audit log**. What the server did, newest first: the merges, closes, re-runs
+  and other actions it took on your forges, and the API requests it served, with
+  who asked for each. Filter by action, outcome, target, who asked and time; each
+  choice shows how many events it would keep with the other filters on (new rows
+  arriving on their own don't change the counts until you change a filter or
+  refresh). Open an event to see every field it holds and jump to its pull
+  request; copy one event, or all the results with the query that asked, as JSON.
+- **Settings**. Five groups, one at a time: display, connections, behaviour,
+  integrations and security, and repositories (per-repo auto-update, rebase bots
+  and ignore).
+- **Repositories**. The per-repo controls in Settings: auto-update, rebase bots
+  and ignore as icon toggles, filters for each, and a notice for repos that
+  refresh on a schedule.
+- **Repositories on a phone**. The same list as cards at 390px, with the label
+  on the left and the toggle on the right.
+- **Branches on a phone**. A "Polling only" chip marks repos without a webhook,
+  linking to Settings.
+- **Login**. Passkey sign-in.
+- **First-login setup**. Where a board with nothing linked lands. For GitHub or
+  Forgejo: authorize, install, then see the repositories. Shown waiting on the
+  GitHub install.
+- **First-login setup, ready**. The same page once GitHub shows its repositories
+  and Continue opens, at 390px.
+
+## Screenshots
+
+Every picture below is the real interface filled with made-up data. A nightly
+job rebuilds them from the latest code and publishes them to the `screenshots`
+branch, which holds one commit and is replaced each time, so they never add to
+the history of `main`.
+
+| Page                                            | Light                                                                                                                                                                     | Dark                                                                                                                                                                    |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Branches                                        | ![Screenshot of Branches in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/branches-light.png)                                        | ![Screenshot of Branches in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/branches-dark.png)                                        |
+| Branches on a phone                             | ![Screenshot of Branches on a phone in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/branches-phone-light.png)                       | ![Screenshot of Branches on a phone in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/branches-phone-dark.png)                       |
+| Pull requests                                   | ![Screenshot of Pull requests in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/pull-requests-light.png)                              | ![Screenshot of Pull requests in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/pull-requests-dark.png)                              |
+| Pull request details                            | ![Screenshot of Pull request details in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/pull-request-dialog-light.png)                 | ![Screenshot of Pull request details in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/pull-request-dialog-dark.png)                 |
+| Phone sheet                                     | ![Screenshot of Phone sheet in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/pull-request-sheet-light.png)                           | ![Screenshot of Phone sheet in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/pull-request-sheet-dark.png)                           |
+| Pipeline checks                                 | ![Screenshot of Pipeline checks in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/pipeline-checks-light.png)                          | ![Screenshot of Pipeline checks in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/pipeline-checks-dark.png)                          |
+| Issues                                          | ![Screenshot of Issues in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/issues-light.png)                                            | ![Screenshot of Issues in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/issues-dark.png)                                            |
+| Milestone details                               | ![Screenshot of Milestone details in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/milestone-dialog-light.png)                       | ![Screenshot of Milestone details in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/milestone-dialog-dark.png)                       |
+| Releases                                        | ![Screenshot of Releases in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/releases-light.png)                                        | ![Screenshot of Releases in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/releases-dark.png)                                        |
+| Release details                                 | ![Screenshot of Release details in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/release-dialog-light.png)                           | ![Screenshot of Release details in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/release-dialog-dark.png)                           |
+| Bots                                            | ![Screenshot of Bots in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/bots-light.png)                                                | ![Screenshot of Bots in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/bots-dark.png)                                                |
+| Bot details                                     | ![Screenshot of Bot details in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/bot-dialog-light.png)                                   | ![Screenshot of Bot details in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/bot-dialog-dark.png)                                   |
+| Insights, with Closed per day and Time to close | ![Screenshot of Insights, with Closed per day and Time to close in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/insights-light.png) | ![Screenshot of Insights, with Closed per day and Time to close in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/insights-dark.png) |
+| Audit log                                       | ![Screenshot of Audit log in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/audit-log-light.png)                                      | ![Screenshot of Audit log in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/audit-log-dark.png)                                      |
+| Audit log on a phone                            | ![Screenshot of Audit log on a phone in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/audit-log-phone-light.png)                     | ![Screenshot of Audit log on a phone in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/audit-log-phone-dark.png)                     |
+| Settings                                        | ![Screenshot of Settings in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/settings-light.png)                                        | ![Screenshot of Settings in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/settings-dark.png)                                        |
+| Repositories                                    | ![Screenshot of Repositories in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/repositories-light.png)                                | ![Screenshot of Repositories in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/repositories-dark.png)                                |
+| Repositories on a phone                         | ![Screenshot of Repositories on a phone in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/repositories-phone-light.png)               | ![Screenshot of Repositories on a phone in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/repositories-phone-dark.png)               |
+| Login                                           | ![Screenshot of Login in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/login-light.png)                                              | ![Screenshot of Login in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/login-dark.png)                                              |
+| First-login setup                               | ![Screenshot of First-login setup in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/setup-install-app-light.png)                      | ![Screenshot of First-login setup in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/setup-install-app-dark.png)                      |
+| First-login setup, ready, on a phone            | ![Screenshot of First-login setup, ready, on a phone in light mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/setup-ready-phone-light.png)   | ![Screenshot of First-login setup, ready, on a phone in dark mode](https://raw.githubusercontent.com/alrayyes/forge-dashboard/screenshots/setup-ready-phone-dark.png)   |
+
+Images embedded in a description, a comment, or release notes load through the
+server, from the item's own forge only. The server holds the token for a
+private repository, so the browser never gets it, and no third party sees the
+page open. A GitHub image linked by its `raw.githubusercontent.com` address in a
+private repository the app can read loads too: when GitHub refuses the link as
+written, the server reads the file through the API with the installation's
+token. It never uses the `token` in the link, which belongs to your browser
+session. A file the app can't read, or one that isn't a PNG, JPEG, GIF or WebP
+image, shows its alt text. Any other image shows as a link. Clicking an image
+opens it larger in a viewer over the dialog, with a Close button, Escape, and a
+link to open the original in a new tab; a tall image is capped in height in the
+text, with a "View larger" button under it that opens the same viewer, and holds
+its space with a placeholder while it loads.
+
+## Install it on a phone or desktop
+
+Forge Board can sit on a home screen or in an app launcher, with its own icon
+and no browser bar. In Chrome, choose the install option in the address bar or
+menu. On an iPhone, choose Share, then Add to Home Screen, in Safari. The
+installed iOS app keeps its own sign-in, so you sign in there once even if
+Safari already has a session. Settings, under Display, shows the steps for
+your browser, with an Install button where the browser offers one.
+
+There is no offline mode and no service worker: a cached page would show stale
+pull request state, so the app needs the server to be reachable.
+
+## Requirements
+
+- **Go 1.27 or newer**, to build.
+- **[bun](https://bun.sh)**, to build from source — `bun run build:web`
+  has to run before `go build` picks up its output (see
+  [Architecture](ARCHITECTURE.md#design)). Not needed to run a pre-built release
+  binary or the Docker image, both of which already have that step baked in.
+- **256 MiB of memory** for the container (`--memory=256m`). A 64 MiB limit can
+  be too little for an instance tracking many repos. See
+  [Memory](/docs/forge-dashboard/running/#memory) for why this is a recommendation and how to
+  measure your own peak.
+- **A passkey-capable browser** to sign in at all — any current Chrome,
+  Safari, Firefox or Edge; a phone counts too. Nothing else to install.
+- **Somewhere writable for the database** (`DB_PATH`, default
+  `/data/forge-dashboard.db`) that survives a restart — registered
+  passkeys, sessions, and the owner's encrypted forge credentials live
+  there. In Docker that means a mounted volume at `/data`; see
+  [Docker](/docs/forge-dashboard/running/#docker).
+- **`ENCRYPTION_KEY`**, a base64-encoded 32-byte key the process refuses
+  to start without — see [Configuration](/docs/forge-dashboard/configuration/) for how to
+  generate one.
+  It's what encrypts the forge tokens at rest; there's no
+  sensible default for a secret like this one.
+- You configure your forge credentials from the
+  Settings page after registering — see
+  [Credentials](/docs/forge-dashboard/accounts/#credentials) for exactly which permissions to
+  grant. Nothing forge-related needs setting before
+  the process starts.
+- **Optional: advisories.** Read-only access is enough. A GitHub credential
+  reads Dependabot alerts with **`Dependabot alerts: Read-only`** (or the classic
+  `security_events` scope), and so does a GitHub App with the same permission.
+  Alerts must also be switched on for the repo. Without access the page shows
+  advisories as unknown, not zero; a rate limit or a GitHub error does the same.
+  Answers are cached for fifteen minutes, so a fix can take that long to show
+  unless you click Refresh now. A GitHub App can take longer. See
+  [When advisories can't be read](/docs/forge-dashboard/main-branches/#when-advisories-cant-be-read).
+  Forgejo has no alerts of its own. Its advisories come from the repo's lock
+  files, matched against [OSV](https://osv.dev), and only if you switch that on:
+  see [Privacy](#privacy). If OSV can't be reached or a lock file can't be
+  read, the Branches page says so instead of showing nothing. When some
+  packages were left out for not being public, the count reads "at least".
+
+## Privacy
+
+The dashboard talks to your forges and to nothing else, with three exceptions.
+The first isn't optional but sends nothing about you: when GitHub can't be
+reached, it reads GitHub's public status page (`www.githubstatus.com`) to say
+whether GitHub reports an incident, at most once a minute and never while GitHub
+works. That request carries no token, account, or repo name, but
+githubstatus.com still sees the server's IP address and the `User-Agent` of the
+request, and there is no setting to turn it off.
+
+The second is avatars. When a forge gives an avatar address on Gravatar
+(`gravatar.com`, `secure.gravatar.com`) or Libravatar (`seccdn.libravatar.org`,
+`cdn.libravatar.org`), or one that redirects there, the server fetches that
+image. Those services receive the avatar hash in the address, the server's IP
+address and the `User-Agent` of the request, and no token. Your browser still
+only talks to the dashboard. This is on by default. Set `FEDERATED_AVATARS=off`
+and the server asks none of those four hosts; the author shows an initial
+instead. A Forgejo instance you saved that is itself on one of them still serves
+its own images.
+
+The third is opt-in. Forgejo has no dependency alerts, so the dashboard can
+match a repo's lock files against the public [OSV](https://osv.dev) database
+instead. That is off by default. Set `OSV_ADVISORIES=on` to turn it on.
+
+When it is on, **the package names and versions in each Forgejo repo's lock
+files, in the root or any subdirectory (`package-lock.json`, `bun.lock`,
+`composer.lock`, `poetry.lock`, `uv.lock`, `Cargo.lock` and `go.mod`) are sent
+to `api.osv.dev`**, private repos included. Only some things are kept out,
+namely Go
+modules on the Forgejo host itself, and packages that a lock file shows don't
+come from the public registry of their ecosystem (Composer's doesn't say, so its
+packages are all sent). A private Go module on another host, or a private scoped
+package on the public npm registry, is still sent by name, which is why this is
+off by default, so think before enabling it on a server that holds private
+repos. Nothing else is sent: no repo name, URL, or token. The dashboard logs a
+line at startup when it is on, and a warning when the value is neither `on` nor
+`off`, which leaves it off. While it is off, Forgejo rows say the repo was not
+checked. GitHub repos are not affected: they read Dependabot alerts from GitHub.
+See [Main branches](/docs/forge-dashboard/main-branches/#osv-advisories).
+
+## Documentation
+
+The app shows the pages for people who use it at `/help`, signed in or not: an
+index of task groups (Get connected, Merge pull requests, Fix a problem,
+Understand the board), then the full docs on GitHub. The pages are the files
+below that [`docs-list.ts`](web/src/lib/help/docs-list.ts) names, built into
+the binary, so the pages themselves fetch nothing from GitHub. A new page is
+500 words or fewer ([how to add one](CONTRIBUTING.md#add-a-help-page)); the
+longer pages below are being rewritten as short ones. A link in them to another
+site opens in a new tab, and says so with an icon and, for a screen reader,
+"(opens in a new tab)".
+The footer and menu don't link to it yet.
+
+- [How Merge is held back](/docs/forge-dashboard/how-merge-is-held-back/): what each block
+  means, what an armed pull request does, and what waiting and stopped mean.
+- [Pull request pages](/docs/forge-dashboard/pull-request-pages/): the details pop-up, the
+  Releases and Bots pages and hiding one pull request.
+- [Issues](/docs/forge-dashboard/issues/): the issues page and the settings that hide issues.
+- [Main branches](/docs/forge-dashboard/main-branches/): the default-branch CI page and
+  `GET /api/v1/main-branches`.
+- [Live updates and filters](/docs/forge-dashboard/live-updates/): how the board refreshes, when
+  rows wait before they land, the first load after a restart, the
+  navigation counts, and how filters are offered, remembered, and folded on a
+  phone.
+- [API](/docs/forge-dashboard/api/): the HTTP endpoints, the OpenAPI contract, and the MCP
+  endpoint.
+- [Rate limits](/docs/forge-dashboard/rate-limits/): why a forge is rate limited, what the
+  dashboard does meanwhile, and what to change.
+- [Accounts](/docs/forge-dashboard/accounts/): passkey login and, once you allow it in
+  Settings, sign-in with a connected GitHub or Forgejo account. API tokens and
+  the forge credentials, including linking an account over OAuth.
+- [Configuration](/docs/forge-dashboard/configuration/): every environment variable, how repositories
+  are discovered and the GitHub App option.
+- [Set up a GitHub App](/docs/forge-dashboard/github-app/): create the App, set every
+  permission and variable, connect it, rotate its secrets and fix what goes
+  wrong.
+- [Running it](/docs/forge-dashboard/running/): building and starting the app, and running the
+  Docker image with its health check.
+- [Deployment](/docs/forge-dashboard/deployment/): where the project's own instance runs.
+- [The changelog page](/docs/forge-dashboard/changelog-page/): the page the footer version
+  links to.
+- [Webhooks](/docs/forge-dashboard/webhooks/): how the dashboard registers and repairs its own
+  forge webhooks, and the checks it runs.
+- [What a forge can't do](/docs/forge-dashboard/forge-differences/): where GitHub and Forgejo
+  differ, and what the dashboard does instead.
+- [Error pages](/docs/forge-dashboard/error-pages/): the app's own 404 and 500 pages and what they
+  show.
+- [Component catalogue](/docs/forge-dashboard/storybook/): the Storybook stories, and the
+  screenshots and accessibility scan that run over them, and the component tests
+  (`bun run test:components`). `bun run storybook:screenshots` writes a desktop,
+  a phone and a dark PNG per story to `docs/storybook/`. CI keeps the same
+  pictures from every push to `main`.
+- [Reports](/docs/forge-dashboard/reports/): the test, coverage, and Lighthouse reports published
+  after every green push to `main`.
+- [Architecture](ARCHITECTURE.md#design): the design choices behind the app, from
+  passkey login to the MCP endpoint and the single binary.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the toolchain, the hooks, and
+how a change gets reviewed and released. [ARCHITECTURE.md](ARCHITECTURE.md)
+is the one-page map of how the pieces fit, and
+[the decision records](docs/adr/) record why the big choices went the way
+they did.
+
+## Licence
+
+[AGPL-3.0](LICENSE). Chosen over the plain GPL-3.0 this project started
+under because AGPL's network-use clause also covers running a modified
+copy as a hosted service, which GPL alone doesn't.
+
+### Fonts
+
+The app serves its own fonts, so a page never contacts another host to render
+text. IBM Plex Sans (400, 500, 600, 700) and IBM Plex Mono (400, 500, 600) come
+from the pinned `@fontsource/ibm-plex-sans` and `@fontsource/ibm-plex-mono`
+packages, bundled by the web build in the Latin and Latin Extended subsets, with
+`font-display: swap`. IBM Plex is released under
+[OFL-1.1](https://openfontlicense.org/), the SIL open font licence, which allows
+bundling and redistribution with this app.
+
+[API reference](https://apis.ryankes.eu/forge-dashboard/docs/api/#description/introduction)

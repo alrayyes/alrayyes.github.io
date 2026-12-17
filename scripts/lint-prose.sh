@@ -20,8 +20,10 @@ cd "$(dirname "$0")/.."
 # precise tool names like "CLI" over Google style's "command-line tool") is
 # a house style dictated by that tool's format, not a choice this
 # repository's prose made. openspec/specs/** is the archived form of the
-# same template and inherits the same exemption.
-files=$(git ls-files '*.md' | grep -v '^CHANGELOG.md$' | grep -v '^\.claude/' | grep -v '^openspec/changes/' | grep -v '^openspec/specs/')
+# same template and inherits the same exemption. src/content/docs/ is other
+# repos' READMEs and docs, pulled by scripts/docs-pull.ts: their prose is not
+# this repository's to hold to its house style.
+files=$(git ls-files '*.md' | grep -v '^CHANGELOG.md$' | grep -v '^\.claude/' | grep -v '^openspec/changes/' | grep -v '^openspec/specs/' | grep -v '^src/content/docs/')
 
 echo "Checking:"
 echo "$files"

@@ -37,7 +37,7 @@ fi
 # CHANGELOG.md is written by the release job; correcting it is not this
 # script's business. .claude/ is `openspec init`'s generated skill/command
 # docs — somebody else's prose, held to somebody else's rules.
-files=$(git ls-files '*.md' | grep -v '^CHANGELOG.md$' | grep -v '^\.claude/')
+files=$(git ls-files '*.md' | grep -v '^CHANGELOG.md$' | grep -v '^\.claude/' | grep -v '^src/content/docs/')
 
 echo "Checking:"
 echo "$files"

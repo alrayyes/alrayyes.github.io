@@ -14,6 +14,8 @@ ignores:
   - ".claude/**"
   - "openspec/changes/**"
   - "openspec/specs/**"
+  # Other repos' READMEs and docs, pulled by scripts/docs-pull.ts.
+  - "src/content/docs/**"
 
 config:
   # markdownlint/style/prettier drops MD013 because Prettier reflows prose on

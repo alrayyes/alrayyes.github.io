@@ -15,6 +15,7 @@ pre-commit:
 
     - name: markdownlint
       glob: "*.md"
+      exclude: "src/content/docs/**"
       # --no-globs: the `globs` in .markdownlint-cli2.yaml are added to any
       # file list, so without it this lints the whole tree, not the commit.
       run: bunx markdownlint-cli2 --no-globs {staged_files}
@@ -31,6 +32,8 @@ pre-commit:
         - ".claude/**"
         - "openspec/changes/**"
         - "openspec/specs/**"
+        # Other repos' docs, pulled by scripts/docs-pull.ts.
+        - "src/content/docs/**"
       run: ./scripts/vale.sh {staged_files}
 
 commit-msg:
