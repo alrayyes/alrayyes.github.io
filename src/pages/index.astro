@@ -16,12 +16,12 @@ import {
   directorySections,
   directoryStats,
   flatten,
+  groupId,
   KINDS,
   licences,
 } from "../lib/repoDirectory";
-import { bandLabel } from "../lib/reportDirectory";
 
-// This site's own average is the tile's, so its row shows the same numbers.
+// This site's own row shows its average, from the build's reports.
 const siteScores: Record<string, Record<string, number>> = {};
 if (lighthouseAverage) {
   siteScores["alrayyes.github.io"] = lighthouseAverage.scores;
@@ -37,27 +37,17 @@ const rows = directoryRows({
   lighthouseScores: scoresByRepo,
   coveragePercent: coverageByRepo,
 });
-// The tile's four scores, in Lighthouse's own order.
-// biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
-const lighthouseScores = lighthouseAverage
-  ? (
-      [
-        ["performance", "Performance"],
-        ["accessibility", "Accessibility"],
-        ["best-practices", "Best practices"],
-        ["seo", "SEO"],
-      ] as const
-    ).flatMap(([key, label]) => {
-      const score = lighthouseAverage?.scores[key];
-      return score === undefined ? [] : [{ label, score }];
-    })
-  : [];
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const ciCheckedLabel = `${ciCheckedAt.slice(0, 16).replace("T", " ")} UTC`;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const sections = directorySections(rows, repoGroups);
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const stats = directoryStats(rows);
+// biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
+const groupLinks = sections.map((section) => ({
+  id: groupId(section),
+  title: section.title,
+}));
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const licenceOptions = licences(flatten(rows));
 // min-h-9 is 36px, over WCAG 2.5.8's 24px minimum.
@@ -73,18 +63,14 @@ const textButton =
   <header>
     <h1 class="text-3xl font-bold">Repositories</h1>
     <p class="mt-2 max-w-prose text-slate-600 dark:text-slate-300">
-      Every active public repo of mine, grouped where they belong together, with
-      the badges from its README. Where a repo publishes test, coverage or
-      Lighthouse reports, they're linked on its row. The APIs and their SDKs
-      link their OpenAPI spec and docs too, and a repo with a component
-      catalogue links that —{" "}
+      My active public repos on{" "}
       <a
         class="underline underline-offset-2"
         href="https://github.com/alrayyes"
       >
         github.com/alrayyes
       </a>
-      .
+      , each with its docs and the reports it publishes.
     </p>
   </header>
 
@@ -110,40 +96,22 @@ const textButton =
         </dd>
       </div>
     ))}
-    {lighthouseAverage && (
-      <div
-        data-stat="Lighthouse"
-        data-pages={lighthouseAverage.pages}
-        class="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 sm:col-span-3 dark:border-slate-700 dark:bg-slate-800"
-      >
-        <dt class="text-sm text-slate-600 dark:text-slate-400">
-          <a
-            href="/reports/alrayyes.github.io/lighthouse/"
-            class="inline-flex min-h-6 items-center underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark"
-          >
-            Lighthouse
-          </a>{" "}
-          site average, {lighthouseAverage.pages}{" "}
-          {lighthouseAverage.pages === 1 ? "page" : "pages"}
-        </dt>
-        <dd>
-          <ul class="mt-2 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
-            {lighthouseScores.map(({ label, score }) => (
-              <li class="text-sm text-slate-700 dark:text-slate-300">
-                {label}
-                <p class="font-mono text-2xl font-semibold text-slate-900 dark:text-slate-100">
-                  {score}%{" "}
-                  <span class="font-sans text-sm font-normal text-slate-700 dark:text-slate-300">
-                    {bandLabel(score)}
-                  </span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </dd>
-      </div>
-    )}
   </dl>
+
+  <nav aria-label="Groups" class="mt-4">
+    <ul class="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      {groupLinks.map((group) => (
+        <li data-group-link={group.id}>
+          <a
+            href={`#${group.id}`}
+            class="inline-flex min-h-6 items-center text-slate-700 underline underline-offset-2 hover:text-accent dark:text-slate-300 dark:hover:text-accent-dark"
+          >
+            {group.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 
   {/* Only shown once the script below has run, so there is no search box that
   does nothing without JavaScript. */}
@@ -364,6 +332,10 @@ const textButton =
         "[data-repo-row]:not([hidden])",
       ).length;
       group.hidden = visible === 0;
+      const link = document.querySelector<HTMLElement>(
+        `[data-group-link="${group.getAttribute("aria-labelledby")}"]`,
+      );
+      if (link) link.hidden = visible === 0;
       // A card says how many of its repos the filters leave showing.
       const label = group.querySelector<HTMLElement>("[data-group-count]");
       if (!label) continue;

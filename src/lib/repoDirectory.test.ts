@@ -8,6 +8,7 @@ import {
   directoryStats,
   filterRows,
   flatten,
+  groupId,
   licences,
   lowestScore,
 } from "./repoDirectory";
@@ -368,6 +369,15 @@ const EXTRA: OtherRepo[] = [
     badges: [],
   },
 ];
+
+describe("groupId", () => {
+  test("is the type and the lower-cased title, with runs of other characters as one dash", () => {
+    expect(groupId({ type: "api", title: "Hush-Hush", rows: [] })).toBe("group-api-hush-hush");
+    expect(groupId({ type: "other", title: "Everything else", rows: [] })).toBe(
+      "group-other-everything-else",
+    );
+  });
+});
 
 describe("directorySections", () => {
   const grouped = directoryRows({
