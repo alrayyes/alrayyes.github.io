@@ -7,13 +7,16 @@ interface Props {
 }
 
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
-const { name, badges } = Astro.props;
+const { name, badges: all } = Astro.props;
+// The row states CI in words and coverage as a bar, so those README badges would repeat them.
+const hidden = new Set(["ci", "coverage"]);
+// biome-ignore lint/correctness/noUnusedVariables: used in the template
+const badges = all.filter((badge) => !hidden.has(badge.kind));
 ---
 
 {/* The README's own badge images, at their native 20px height. Each link is
-min-h-6 (24px), WCAG 2.5.8's minimum, with the image centred in it. The images
-are grey until hovered or focused, so a row of them doesn't compete with its
-name and status. */}
+min-h-6 (24px), WCAG 2.5.8's minimum, with the image centred in it. They keep
+their own colours, so a red or amber badge reads at a glance. */}
 {badges.length > 0 && (
   <ul
     aria-label={`Badges for ${name}`}
@@ -23,7 +26,7 @@ name and status. */}
       <li>
         <a
           href={badge.href}
-          class="group inline-flex min-h-6 items-center rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+          class="inline-flex min-h-6 items-center rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
         >
           <img
             src={badge.image}
@@ -31,7 +34,7 @@ name and status. */}
             height="20"
             loading="lazy"
             decoding="async"
-            class="h-5 w-auto opacity-70 grayscale group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0"
+            class="h-5 w-auto"
           />
         </a>
       </li>

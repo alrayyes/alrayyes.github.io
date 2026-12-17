@@ -207,16 +207,12 @@ test("each row shows its README badges in order, each linking out, with the badg
   await page.goto("/");
   const badges = page.getByRole("list", { name: "Badges for forge-dashboard", exact: true });
   const links = badges.getByRole("link");
-  await expect(links).toHaveCount(5);
-  await expect(links.first()).toHaveAttribute(
-    "href",
-    "https://github.com/alrayyes/forge-dashboard/actions/workflows/ci.yml",
-  );
-  await expect(links.first().getByRole("img", { name: "CI" })).toHaveAttribute(
-    "src",
-    "https://github.com/alrayyes/forge-dashboard/actions/workflows/ci.yml/badge.svg?branch=main",
-  );
-  await expect(links.nth(2).getByRole("img")).toHaveAttribute("alt", "licence");
+  // The CI and coverage badges are in the data but not in the strip.
+  await expect(links).toHaveCount(3);
+  await expect(links.first()).toHaveAttribute("href", /\/releases/);
+  await expect(links.first().getByRole("img", { name: "release" })).toBeVisible();
+  await expect(links.nth(1).getByRole("img")).toHaveAttribute("alt", "licence");
+  await expect(links.nth(2).getByRole("img")).toHaveAttribute("alt", "Go Reference");
 });
 
 test("the badges sit below the links, and a nested SDK row has its own", async ({ page }) => {
@@ -440,18 +436,15 @@ test("a repo with no reports has no report page", async ({ page }) => {
 
 test("a README's unlinked and reference-style badges show too", async ({ page }) => {
   await page.goto("/");
-  const watchdog = row(page, "bot-pr-watchdog").getByRole("list", {
-    name: "Badges for bot-pr-watchdog",
-  });
-  await expect(watchdog.getByRole("img", { name: "CI" })).toHaveAttribute(
-    "src",
-    "https://github.com/alrayyes/bot-pr-watchdog/actions/workflows/ci.yml/badge.svg",
+  // Its only badge is a CI one, which the strip leaves out.
+  await expect(row(page, "bot-pr-watchdog").getByRole("list", { name: /^Badges for/ })).toHaveCount(
+    0,
   );
   const fugit = row(page, "tempus-fugit").getByRole("list", { name: "Badges for tempus-fugit" });
   const alts = await fugit
     .getByRole("img")
     .evaluateAll((imgs) => imgs.map((img) => img.getAttribute("alt")));
-  expect(alts).toEqual(["pipeline status", "coverage", "licence"]);
+  expect(alts).toEqual(["licence"]);
 });
 
 test.describe("without JavaScript", () => {
@@ -641,17 +634,19 @@ test("a row's links are one plain line, not outlined buttons", async ({ page }) 
   expect(Math.abs((lighthouse?.y ?? 0) - (coverage?.y ?? 0))).toBeLessThan(12);
 });
 
-test("badges are muted until hovered, and the CI status sits at the right of the name", async ({
+test("badges show in colour without the CI and coverage ones, and the CI status sits at the right of the name", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
-  const api = row(page, "forge-dashboard");
-  const badge = api
-    .getByRole("list", { name: "Badges for forge-dashboard", exact: true })
-    .locator("img")
-    .first();
-  expect(await badge.evaluate((el) => getComputedStyle(el).filter)).toContain("grayscale");
+  const api = row(page, "hush-hush");
+  const strip = api.getByRole("list", { name: "Badges for hush-hush", exact: true });
+  const badge = strip.locator("img").first();
+  expect(await badge.evaluate((el) => getComputedStyle(el).filter)).not.toContain("grayscale");
+  expect(await badge.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+  await expect(strip.getByRole("img", { name: "CI", exact: true })).toHaveCount(0);
+  await expect(strip.getByRole("img", { name: "Codecov", exact: true })).toHaveCount(0);
+  await expect(strip.getByRole("img", { name: "release", exact: true })).toHaveCount(1);
   const status = await api.locator("[data-ci-status-label]").boundingBox();
   const name = await api.getByRole("heading").boundingBox();
   expect(Math.abs((status?.y ?? 0) - (name?.y ?? 0))).toBeLessThan(24);
