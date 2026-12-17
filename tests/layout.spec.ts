@@ -10,19 +10,20 @@ test("lists every API with a repo, spec and docs link", async ({ page }) => {
   }
 });
 
-test("each API's docs link points at that API's generated docs on apis.ryankes.eu, where published", async ({
-  page,
-}) => {
+test("each API's Docs open its generated pages, which link the API reference", async ({ page }) => {
   await page.goto("/");
-  for (const [name, path] of [
-    ["hush-hush", "hush-hush"],
-    ["forge-dashboard", "forge-dashboard"],
-  ]) {
+  for (const name of ["hush-hush", "forge-dashboard"]) {
     const row = page.locator(`[data-repo-row][data-name="${name}"]`);
     await expect(row.getByRole("link", { name: /^Docs/ })).toHaveAttribute(
       "href",
-      `https://apis.ryankes.eu/${path}/docs/api/#description/introduction`,
+      `/docs/${name}/`,
     );
+    await page.goto(`/docs/${name}/`);
+    await expect(page.locator("main").getByRole("link", { name: "API reference" })).toHaveAttribute(
+      "href",
+      new RegExp(`^https://apis\\.ryankes\\.eu/${name}/docs/api/`),
+    );
+    await page.goto("/");
   }
 });
 

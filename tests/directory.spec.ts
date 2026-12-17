@@ -117,29 +117,33 @@ test("the intro is one sentence", async ({ page }) => {
   expect(text.split(/[.!?](?:\s|$)/).filter(Boolean)).toHaveLength(1);
 });
 
-test("an API row keeps its OpenAPI spec and docs links", async ({ page }) => {
+test("an API row keeps its OpenAPI spec, and its Docs open the generated pages", async ({
+  page,
+}) => {
   await page.goto("/");
   const hush = row(page, "hush-hush");
   await expect(hush.getByRole("link", { name: /^OpenAPI spec/ })).toBeVisible();
   await expect(hush.getByRole("link", { name: /^Docs/ })).toHaveAttribute(
     "href",
+    "/docs/hush-hush/",
+  );
+  await page.goto("/docs/hush-hush/");
+  await expect(page.locator("main").getByRole("link", { name: "API reference" })).toHaveAttribute(
+    "href",
     "https://apis.ryankes.eu/hush-hush/docs/api/#description/introduction",
   );
 });
 
-test("a repo with no code API links its README as Docs, and wiki shows no Docs link", async ({
+test("a repo with no code API, and a repo with a guide of its own, both open generated Docs", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(row(page, "scaffold-go-api").getByRole("link", { name: /^Docs/ })).toHaveAttribute(
-    "href",
-    "https://github.com/alrayyes/scaffold-go-api#readme",
-  );
-  await expect(row(page, "washy-washy-core").getByRole("link", { name: /^Docs/ })).toHaveAttribute(
-    "href",
-    "https://alrayyes.github.io/washy-washy-core/",
-  );
-  await expect(row(page, "wiki").getByRole("link", { name: /^Docs/ })).toHaveCount(0);
+  for (const name of ["scaffold-go-api", "washy-washy-core", "wiki"]) {
+    await expect(row(page, name).getByRole("link", { name: /^Docs/ })).toHaveAttribute(
+      "href",
+      `/docs/${name}/`,
+    );
+  }
 });
 
 test("this site's and forge-dashboard's rows link their component catalogue, no other row does", async ({
@@ -885,16 +889,7 @@ test.describe("the fixed columns", () => {
     await expect(api.locator("[data-lighthouse-badges]")).toContainText("%");
     await expect(api.locator("[data-tests-pill]")).toContainText(/✓ \d+|\d+ failed/);
     const wiki = row(page, "wiki");
-    await expect(wiki.getByRole("link", { name: /^Docs/ })).toHaveCount(0);
     await expect(wiki.locator("[data-tests-pill]")).toHaveCount(0);
-  });
-
-  test("a repo with no docs has no Docs button or stand-in link", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/");
-    const wiki = row(page, "wiki");
-    await expect(wiki.getByRole("link", { name: /^Docs/ })).toHaveCount(0);
-    await expect(wiki.getByRole("link", { name: /docs|readme/i })).toHaveCount(0);
   });
 
   test("the column header is hidden from screen readers and shows from 48rem only", async ({
