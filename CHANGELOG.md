@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.58.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.57.1...alrayyes.github.io-v0.58.0) (2026-12-17)
+
+
+### Features
+
+* **directory:** show each repo's licence on its row ([#403](https://github.com/alrayyes/alrayyes.github.io/issues/403)) ([d5669ea](https://github.com/alrayyes/alrayyes.github.io/commit/d5669ea962f93fc855c003f66dc7003e8682842e))
+
 ## [0.57.1](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.57.0...alrayyes.github.io-v0.57.1) (2026-12-17)
 
 
