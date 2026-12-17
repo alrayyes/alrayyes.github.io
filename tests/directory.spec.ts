@@ -630,14 +630,18 @@ test("a Groups nav links each group's heading, and a hidden group's link hides",
   const headings = page.locator("[data-group-section] h2");
   const links = nav.locator("a");
   await expect(links).toHaveCount(await headings.count());
+  for (const href of await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")))) {
+    await expect(page.locator(`h2[id="${href?.slice(1)}"]`)).toHaveCount(1);
+  }
   const first = links.first();
   const id = (await first.getAttribute("href"))?.slice(1) ?? "";
   await first.click();
   await expect(page).toHaveURL(new RegExp(`#${id}$`));
-  await expect(page.locator(`h2[id="${id}"]`)).toBeVisible();
   await page.getByLabel("Filter repositories by name").fill("scaffold-go-api");
   await expect(nav.getByRole("link", { name: "Scaffolds" })).toBeVisible();
   await expect(links.first()).toBeHidden();
+  await page.getByLabel("Filter repositories by name").fill("");
+  await expect(links.first()).toBeVisible();
 });
 
 test("a repo row shows its lowest Lighthouse score with its category, and one without reports shows none", async ({
