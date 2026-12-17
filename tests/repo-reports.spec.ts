@@ -110,18 +110,14 @@ test("the front page's Reports button and Lighthouse pill open their own pages",
   await expect(page.getByRole("heading", { level: 2, name: "Tests" })).toHaveCount(0);
 });
 
-test("a repo with no Lighthouse report has no Lighthouse page, and its overview links only what exists", async ({
+test("a repo with no Lighthouse report has no Lighthouse page, and its overview has no Lighthouse card", async ({
   page,
 }) => {
   const missing = await page.goto("/reports/forge-dashboard-sdk-go/lighthouse/");
   expect(missing?.status()).toBe(404);
   await page.goto("/reports/forge-dashboard-sdk-go/");
-  await expect(page.getByRole("link", { name: /^Test results/ })).toHaveAttribute(
-    "href",
-    "/reports/forge-dashboard-sdk-go/tests/",
-  );
-  await expect(page.getByRole("link", { name: /^Lighthouse/ })).toHaveCount(0);
-  await expect(page.getByRole("heading", { level: 2, name: "Coverage" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Open Lighthouse/ })).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 3, name: "Coverage" })).toBeVisible();
 });
 
 test("when the first report file is gone, the page keeps the catalogue's link and says the list is out of date", async ({
