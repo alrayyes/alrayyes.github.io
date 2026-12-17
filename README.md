@@ -202,14 +202,16 @@ and one for its test results, at `/reports/<repo>/tests/`, and only for a report
 it publishes. `/reports/<repo>/` is an overview: the language and a CI pill,
 Tests, Coverage and Lighthouse cards with the HTML report first, and a Raw
 files list last, each file with a line on its format, a link to it, View and
-Download. A report page opens the repo's directory in the
-browser, reads the file names from the index page its pipeline wrote there
-(GitHub Pages can't list a directory), and shows one row per audited page with
-its four scores as percentages, each with a ring and a band word (Good, Needs
-improvement or Poor), a site average of them above the rows, and one row per
-test file with its tests, failures, errors, skipped and time. Where a
-directory has no index page, or JavaScript is off, it shows the links the
-catalogue holds; a folder of test results with no index still reads the `.xml`
+Download. A Lighthouse page is a table when the build holds the repo's scores
+(`src/data/lighthouse-pages.json`): an average row first, then one row per
+page, the lowest first, each score with a band word (Good, Needs improvement or
+Poor) and a link to the page's HTML report, with the JSON files in a collapsed
+Raw files list. A repo with no stored scores, and a test page, open the repo's
+directory in the browser and read the file names from the index page its
+pipeline wrote there (GitHub Pages can't list a directory). A test page shows
+one row per test file with its tests, failures, errors, skipped and time.
+Where a directory has no index page, or JavaScript is off, it shows the links
+the catalogue holds; a folder of test results with no index still reads the `.xml`
 files the catalogue names. It does the same when the first Lighthouse report it
 would link returns 404, with a note that the list is out of date: GitHub Pages
 lets a cache keep the index and manifest for ten minutes, and a deploy renames
