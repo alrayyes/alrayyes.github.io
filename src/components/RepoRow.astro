@@ -1,6 +1,7 @@
 ---
-import type { DirectoryRow } from "../lib/repoDirectory";
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
+import { COLUMNS } from "../lib/repoColumns";
+import type { DirectoryRow } from "../lib/repoDirectory";
 import { lowestScore } from "../lib/repoDirectory";
 import { bandLabel, scoreBand } from "../lib/reportDirectory";
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
@@ -37,9 +38,9 @@ const lowest = lowestScore(row.lighthouseScores);
 // A row skips rendering off screen (content-visibility, #235). Its placeholder
 // must be at least as tall as the row, or axe and Lighthouse see its links
 // overlap the next row's (target-size). Rows wrap most on a phone, hence 24rem
-// below md, and tests/target-size.spec.ts checks the widths that matter.
-// Every link on a row is the same quiet text link: reports, coverage, raw files
-// and the API links. min-h-8 is 32px, over WCAG 2.5.8's 24px minimum.
+// below 48rem, and tests/target-size.spec.ts checks the widths that matter.
+// The OpenAPI and catalogue links are quiet text links, min-h-8 (32px), over
+// WCAG 2.5.8's 24px minimum. The buttons and pills are min-h-9 (36px).
 // The four categories in Lighthouse's own order, with a short visible label.
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
@@ -130,7 +131,7 @@ const categoryName = Object.fromEntries(
     </div>
     <ul
       aria-label={`Status and links for ${row.name}`}
-      class="flex flex-wrap items-center gap-2 @3xl:grid @3xl:grid-cols-[6.5rem_8rem_6rem_5.5rem_6.5rem]"
+      class:list={["flex flex-wrap items-center gap-2 @3xl:grid", COLUMNS]}
     >
       {row.ciStatus === "unknown" ? (
         <li class={slot} aria-hidden="true" />
@@ -208,7 +209,7 @@ const categoryName = Object.fromEntries(
             <BrandIcon name="lighthouse" class="size-3.5" />
             <span class="@3xl:sr-only">Lighthouse </span>
             {lowest.score}%
-            <span aria-hidden="true" class="font-normal">
+            <span class="font-normal">
               {categoryShort[lowest.category] ?? lowest.category}
             </span>
             <span class="sr-only">

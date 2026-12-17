@@ -2,6 +2,8 @@
 import type { DirectorySection } from "../lib/repoDirectory";
 import { flatten } from "../lib/repoDirectory";
 // biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
+import RepoColumnHeader from "./RepoColumnHeader.astro";
+// biome-ignore lint/correctness/noUnusedImports: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 import RepoRow from "./RepoRow.astro";
 
 interface Props {
@@ -77,19 +79,7 @@ const style = section.type === "other" ? undefined : types[section.type];
         </p>
       )}
     </div>
-    <div
-      aria-hidden="true"
-      class="hidden px-4 pt-2 text-xs font-medium tracking-wide text-slate-500 uppercase @3xl:grid @3xl:grid-cols-[minmax(0,1fr)_auto] @3xl:gap-x-4 dark:text-slate-400"
-    >
-      <span>Repository</span>
-      <span class="grid grid-cols-[6.5rem_8rem_6rem_5.5rem_6.5rem] gap-x-2">
-        <span>CI</span>
-        <span>Coverage</span>
-        <span>Lighthouse</span>
-        <span />
-        <span />
-      </span>
-    </div>
+    <RepoColumnHeader class="px-4" />
     <ul class:list={["px-4"]}>
       {section.rows.map((row) => (
         <RepoRow row={row} />
@@ -108,19 +98,7 @@ const style = section.type === "other" ? undefined : types[section.type];
     >
       {section.title}
     </h2>
-    <div
-      aria-hidden="true"
-      class="hidden pt-2 text-xs font-medium tracking-wide text-slate-500 uppercase @3xl:grid @3xl:grid-cols-[minmax(0,1fr)_auto] @3xl:gap-x-4 dark:text-slate-400"
-    >
-      <span>Repository</span>
-      <span class="grid grid-cols-[6.5rem_8rem_6rem_5.5rem_6.5rem] gap-x-2">
-        <span>CI</span>
-        <span>Coverage</span>
-        <span>Lighthouse</span>
-        <span />
-        <span />
-      </span>
-    </div>
+    <RepoColumnHeader />
     <ul>
       {section.rows.map((row) => (
         <RepoRow row={row} />

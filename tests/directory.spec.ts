@@ -728,11 +728,36 @@ test.describe("the fixed columns", () => {
   });
 
   test("a repo with no docs has no Docs button or stand-in link", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
-    const noDocs = page
-      .locator("[data-repo-row]")
-      .filter({ hasNot: page.getByRole("link", { name: /^Docs/ }) });
-    expect(await noDocs.count()).toBeGreaterThan(0);
+    const wiki = row(page, "wiki");
+    await expect(wiki.getByRole("link", { name: /^Docs/ })).toHaveCount(0);
+    await expect(wiki.getByRole("link", { name: /docs|readme/i })).toHaveCount(0);
+  });
+
+  test("the column header is hidden from screen readers and shows from 48rem only", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const headers = page.locator("[data-column-header]");
+    expect(await headers.count()).toBeGreaterThan(2);
+    for (const header of await headers.all()) {
+      await expect(header).toHaveAttribute("aria-hidden", "true");
+      await expect(header).toBeVisible();
+      await expect(header).toContainText("Lighthouse");
+    }
+    await page.setViewportSize({ width: 390, height: 900 });
+    for (const header of await headers.all()) await expect(header).toBeHidden();
+  });
+
+  test("a Lighthouse pill's name contains its visible text", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const pill = row(page, "forge-dashboard").locator("[data-lighthouse-badges]");
+    const visible = (await pill.innerText()).replace(/\s+/g, " ").trim();
+    const name = (await pill.evaluate((el) => el.textContent ?? "")).replace(/\s+/g, " ");
+    for (const part of visible.split(" ")) expect(name).toContain(part);
   });
 
   test("below 48rem the columns become labelled pills and nothing scrolls sideways at 320", async ({
