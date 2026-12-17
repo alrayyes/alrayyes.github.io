@@ -48,15 +48,14 @@ export function junitTotals(xml: string): Totals | undefined {
   const cases = [...xml.matchAll(/<testcase\b[^>]*?(?:\/>|>([\s\S]*?)<\/testcase>)/g)].map(
     (m) => m[1] ?? "",
   );
-  const withChild = (tag: string) =>
-    cases.filter((body) => new RegExp(`<${tag}\\b`).test(body)).length;
+  const withChild = (child: RegExp) => cases.filter((body) => child.test(body)).length;
   const fromRoot = (attribute: string, counted: () => number) =>
     attributes.has(attribute) ? Number(attributes.get(attribute)) : counted();
   return {
     tests: fromRoot("tests", () => cases.length),
-    failed: fromRoot("failures", () => withChild("failure")),
-    errors: fromRoot("errors", () => withChild("error")),
-    skipped: fromRoot("skipped", () => withChild("skipped")),
+    failed: fromRoot("failures", () => withChild(/<failure\b/)),
+    errors: fromRoot("errors", () => withChild(/<error\b/)),
+    skipped: fromRoot("skipped", () => withChild(/<skipped\b/)),
   };
 }
 
