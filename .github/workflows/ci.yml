@@ -475,6 +475,11 @@ jobs:
         # the report pages. Nothing commits it, and a lookup that fails keeps
         # the seed's value.
         run: bun scripts/tests-repos.ts
+      - name: read each repo's Lighthouse pages
+        # Each repo's manifest.json, read into src/data/lighthouse-pages.json for
+        # its Lighthouse page. Nothing commits it, and a lookup that fails keeps
+        # the seed's rows.
+        run: bun scripts/lighthouse-pages.ts
       - name: build
         run: bun run build
         # Uploads the bundle report for main, the baseline pull requests are
