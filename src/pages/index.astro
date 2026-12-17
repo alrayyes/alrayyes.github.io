@@ -3,6 +3,7 @@
 import RepoGroupCard from "../components/RepoGroupCard.astro";
 import { apis } from "../data/apis";
 import { ciCheckedAt, ciStatuses } from "../data/ciStatus";
+import { coverageByRepo } from "../data/coverage";
 import { lighthouseAverage } from "../data/lighthouseAverage";
 import { lighthouseRepoScores } from "../data/lighthouseScores";
 import { otherRepos, repoGroups } from "../data/repos";
@@ -34,6 +35,7 @@ const rows = directoryRows({
   others: otherRepos,
   ciStatus: ciStatuses,
   lighthouseScores: scoresByRepo,
+  coveragePercent: coverageByRepo,
 });
 // The tile's four scores, in Lighthouse's own order.
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
@@ -56,15 +58,6 @@ const ciCheckedLabel = `${ciCheckedAt.slice(0, 16).replace("T", " ")} UTC`;
 const sections = directorySections(rows, repoGroups);
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const stats = directoryStats(rows);
-// Adjacent product cards share a two-column grid; everything else is full width.
-// biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
-const runs: { grid: boolean; sections: typeof sections }[] = [];
-for (const section of sections) {
-  const grid = section.type === "product";
-  const last = runs[runs.length - 1];
-  if (grid && last?.grid) last.sections.push(section);
-  else runs.push({ grid, sections: [section] });
-}
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const licenceOptions = licences(flatten(rows));
 // min-h-9 is 36px, over WCAG 2.5.8's 24px minimum.
@@ -76,7 +69,7 @@ const textButton =
   "inline-flex min-h-8 items-center text-sm text-slate-700 underline underline-offset-2 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:text-slate-300 dark:hover:text-accent-dark";
 ---
 
-<Layout title="Repositories — alrayyes">
+<Layout title="Repositories — alrayyes" wide>
   <header>
     <h1 class="text-3xl font-bold">Repositories</h1>
     <p class="mt-2 max-w-prose text-slate-600 dark:text-slate-300">
@@ -236,17 +229,9 @@ const textButton =
   </p>
 
   <div id="directory-list" class="mt-6">
-    {runs.map((run) =>
-      run.grid ? (
-        <div class="mt-6 grid gap-6 first:mt-0 lg:grid-cols-2 [&>section]:mt-0">
-          {run.sections.map((section) => (
-            <RepoGroupCard section={section} />
-          ))}
-        </div>
-      ) : (
-        run.sections.map((section) => <RepoGroupCard section={section} />)
-      ),
-    )}
+    {sections.map((section) => (
+      <RepoGroupCard section={section} />
+    ))}
   </div>
 
   <p

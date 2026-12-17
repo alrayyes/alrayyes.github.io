@@ -62,7 +62,7 @@ test("report and API links meet the 24x24 CSS px minimum target size (WCAG 2.5.8
   page,
 }) => {
   await page.goto("/");
-  for (const name of [/^Lighthouse/, /^Test results/, /^OpenAPI spec/, /^Docs/, /^Coverage/]) {
+  for (const name of [/^Lighthouse/, /^Reports/, /^OpenAPI spec/, /^Docs/, /^Coverage/]) {
     const box = await page.getByRole("link", { name }).first().boundingBox();
     expect(box?.height).toBeGreaterThanOrEqual(24);
   }

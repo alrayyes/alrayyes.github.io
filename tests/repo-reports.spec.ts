@@ -95,14 +95,14 @@ async function serveReports(
   });
 }
 
-test("the front page's Lighthouse and Test results links open their own page", async ({ page }) => {
+test("the front page's Reports button and Lighthouse pill open their own pages", async ({
+  page,
+}) => {
   await serveReports(page);
   await page.goto("/");
   const row = page.locator('[data-repo-row][data-name="forge-dashboard"]');
-  await row.getByRole("link", { name: /^Test results/ }).click();
-  await expect(page).toHaveURL(/\/reports\/forge-dashboard\/tests\/$/);
-  await expect(page.getByRole("heading", { level: 2, name: "Tests" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 2, name: "Lighthouse" })).toHaveCount(0);
+  await row.getByRole("link", { name: /^Reports/ }).click();
+  await expect(page).toHaveURL(/\/reports\/forge-dashboard\/$/);
   await page.goBack();
   await row.getByRole("link", { name: /^Lighthouse/ }).click();
   await expect(page).toHaveURL(/\/reports\/forge-dashboard\/lighthouse\/$/);
