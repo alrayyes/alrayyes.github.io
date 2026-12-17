@@ -72,7 +72,9 @@ const generator = coverageGenerator(section.coverageTool);
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const hasLighthouse = filesOf(section, "Lighthouse").length > 0;
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
-const scores = Object.entries(lighthouseRepoScores[section.name] ?? {});
+const scores = Object.entries(lighthouseRepoScores[section.name] ?? {}).filter(
+  ([key]) => key in CATEGORY_LABELS,
+);
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const raw = rawFiles(section);
 ---
