@@ -12,6 +12,7 @@ import {
   licenceLabel,
   licences,
   lowestScore,
+  testsPill,
 } from "./repoDirectory";
 import type { RepoGroup } from "./repoGroups";
 
@@ -560,5 +561,21 @@ describe("licenceLabel", () => {
     expect(licenceLabel("MIT")).toBe("MIT");
     expect(licenceLabel("GPL-3.0-or-later")).toBe("GPL-3.0-or-later");
     expect(licenceLabel("Unlicensed")).toBe("No licence");
+  });
+});
+
+test("is green with the count when nothing failed", () => {
+  expect(testsPill({ tests: 363, failed: 0, errors: 0 }, "x")).toEqual({
+    band: "green",
+    label: "✓ 363",
+    description: "363 tests in x, all passing",
+  });
+});
+
+test("is red and counts errors with failures", () => {
+  expect(testsPill({ tests: 40, failed: 2, errors: 1 }, "x")).toEqual({
+    band: "red",
+    label: "3 failed",
+    description: "3 failed of 40 tests in x",
   });
 });

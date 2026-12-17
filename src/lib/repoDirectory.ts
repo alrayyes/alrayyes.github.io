@@ -326,3 +326,23 @@ export function directoryStats(rows: DirectoryRow[]): DirectoryStats {
     passing: all.filter((row) => row.ciStatus === "passing").length,
   };
 }
+
+// The Tests pill: green with the count when nothing failed, red with the
+// number broken (failures and errors) otherwise.
+export function testsPill(
+  totals: { tests: number; failed: number; errors: number },
+  name: string,
+): { band: "green" | "red"; label: string; description: string } {
+  const broken = totals.failed + totals.errors;
+  return broken === 0
+    ? {
+        band: "green",
+        label: `✓ ${totals.tests}`,
+        description: `${totals.tests} tests in ${name}, all passing`,
+      }
+    : {
+        band: "red",
+        label: `${broken} failed`,
+        description: `${broken} failed of ${totals.tests} tests in ${name}`,
+      };
+}
