@@ -21,7 +21,8 @@ The licence is plain text after the kind ("No licence" for `Unlicensed`). From
 a card width of 48rem the right side is five fixed columns: a CI pill, a
 coverage bar with its percent, the lowest Lighthouse score as a number (the
 category is in its title and accessible name when under 100; it opens
-`/reports/<repo>/lighthouse/`), a Docs button and a Reports button to
+`/reports/<repo>/lighthouse/`, or the report itself for a repo with one
+audited page), a Docs button and a Reports button to
 `/reports/<repo>/`. A repo with no value leaves its column empty. Below 48rem
 they become labelled pills. Each SDK is its own row. A repo with no code API
 links its README as Docs (`docs` in `src/data/repos.json`), and one with nothing
