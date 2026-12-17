@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.57.1](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.57.0...alrayyes.github.io-v0.57.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **directory:** show the Lighthouse pill as a number only ([#401](https://github.com/alrayyes/alrayyes.github.io/issues/401)) ([e8944d7](https://github.com/alrayyes/alrayyes.github.io/commit/e8944d7628c74200d305e80073c3204c58441410))
+
 ## [0.57.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.56.0...alrayyes.github.io-v0.57.0) (2026-12-17)
 
 
