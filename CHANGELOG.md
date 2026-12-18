@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.64.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.63.0...alrayyes.github.io-v0.64.0) (2026-12-18)
+
+
+### Features
+
+* link the Tests pill to a repo's test results page ([#423](https://github.com/alrayyes/alrayyes.github.io/issues/423)) ([1fb0f00](https://github.com/alrayyes/alrayyes.github.io/commit/1fb0f00b0c992de28cef93e0b602116b65ed055d))
+
 ## [0.63.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.62.1...alrayyes.github.io-v0.63.0) (2026-12-18)
 
 
