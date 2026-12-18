@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.63.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.62.1...alrayyes.github.io-v0.63.0) (2026-12-18)
+
+
+### Features
+
+* **data:** link the readable test pages for 23 repos ([#420](https://github.com/alrayyes/alrayyes.github.io/issues/420)) ([6eef378](https://github.com/alrayyes/alrayyes.github.io/commit/6eef37880aa768e273641be5fa6c37bea8db0d0e))
+
 ## [0.62.1](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.62.0...alrayyes.github.io-v0.62.1) (2026-12-18)
 
 
