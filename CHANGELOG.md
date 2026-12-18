@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.62.1](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.62.0...alrayyes.github.io-v0.62.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **docs:** keep reference-style links and titles ending in # ([#417](https://github.com/alrayyes/alrayyes.github.io/issues/417)) ([362e82c](https://github.com/alrayyes/alrayyes.github.io/commit/362e82c97eb0d41966a54ab1f0fea89cc805af86))
+
 ## [0.62.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.61.0...alrayyes.github.io-v0.62.0) (2026-12-17)
 
 
