@@ -139,3 +139,26 @@ test("an html img with a relative src points at GitHub too", () => {
     '<img src="https://raw.githubusercontent.com/alrayyes/x/HEAD/logo.svg" width="40">',
   );
 });
+
+test("reference definitions for pulled docs files go to the routes", () => {
+  const body = '[a][x] [b][y]\n\n[x]: ./x.md#part "Title"\n[y]: <../README.md>';
+  expect(rewriteLinks(body, "repo", { "docs/x.md": "x" }, "docs")).toBe(
+    '[a][x] [b][y]\n\n[x]: /docs/repo/x/#part "Title"\n[y]: /docs/repo/',
+  );
+});
+
+test("reference definitions elsewhere, footnotes and fenced ones are left alone", () => {
+  const body = "[e]: https://example.com/a.md\n[u]: unknown.md\n[^n]: x.md\n```\n[x]: x.md\n```";
+  expect(rewriteLinks(body, "repo", { "x.md": "x" })).toBe(body);
+});
+
+test("a relative image defined by reference points at the raw file", () => {
+  expect(absoluteImages("![l][logo]\n\n[logo]: logo.png\n[d]: other.md", "o/r", "docs")).toBe(
+    "![l][logo]\n\n[logo]: https://raw.githubusercontent.com/o/r/HEAD/docs/logo.png\n[d]: other.md",
+  );
+});
+
+test("a title ending in # keeps it, and closing hashes still go", () => {
+  expect(pageOf("a.md", "# Using C#\n").title).toBe("Using C#");
+  expect(pageOf("a.md", "# Title ##\n").title).toBe("Title");
+});

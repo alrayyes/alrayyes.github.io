@@ -9,7 +9,10 @@ export interface DocsPage {
 
 // A line made of nothing but images, or images wrapped in links: a badge row.
 const BADGE_LINE = /^\s*(?:\[?!\[[^\]]*\]\([^)]*\)(?:\]\([^)]*\))?\s*)+$/;
-const H1 = /^#\s+(.+?)\s*#*\s*$/;
+// A closing run of hashes only counts after a space, so "C#" keeps its own.
+const H1 = /^#\s+(.+?)(?:\s+#+)?\s*$/;
+// A reference definition, `[label]: target "title"`. Footnotes (`[^n]:`) aren't.
+const DEFINITION = /^( {0,3}\[(?!\^)[^\]]+\]:\s*)<?([^\s>]+)>?(.*)$/;
 
 export const slugOf = (path: string): string =>
   (path.split("/").pop() ?? path).replace(/\.md$/i, "").toLowerCase();
@@ -132,18 +135,28 @@ export function rewriteLinks(
   dir = "",
 ): string {
   const byLower = new Map(Object.entries(docs).map(([path, slug]) => [path.toLowerCase(), slug]));
+  const route = (target: string): string | undefined => {
+    if (/^[a-z][a-z0-9+.-]*:|^\//i.test(target)) return undefined;
+    const path = resolvePath(dir, target);
+    if (path.toLowerCase() === "readme.md") return `/docs/${repo}/`;
+    const slug = byLower.get(path.toLowerCase());
+    return slug ? `/docs/${repo}/${slug}/` : undefined;
+  };
   const link = /\]\(<?([^)\s>]+?\.md)(#[^)\s>]*)?>?((?:\s+"[^"]*")?)\)/gi;
-  return walk(body, (line, fenced) =>
-    fenced
-      ? line
-      : line.replace(link, (whole, target: string, hash = "", title = "") => {
-          if (/^[a-z][a-z0-9+.-]*:|^\//i.test(target)) return whole;
-          const path = resolvePath(dir, target);
-          if (path.toLowerCase() === "readme.md") return `](/docs/${repo}/${hash}${title})`;
-          const slug = byLower.get(path.toLowerCase());
-          return slug ? `](/docs/${repo}/${slug}/${hash}${title})` : whole;
-        }),
-  ).join("\n");
+  return walk(body, (line, fenced) => {
+    if (fenced) return line;
+    const definition = DEFINITION.exec(line);
+    if (definition) {
+      const [, label, target = "", rest] = definition;
+      const [, file = "", hash = ""] = /^(.+?\.md)(#.*)?$/i.exec(target) ?? [];
+      const to = file && route(file);
+      return to ? `${label}${to}${hash}${rest}` : line;
+    }
+    return line.replace(link, (whole, target: string, hash = "", title = "") => {
+      const to = route(target);
+      return to ? `](${to}${hash}${title})` : whole;
+    });
+  }).join("\n");
 }
 
 // The file written for a page. `order` keeps the sidebar in the docs/ order.
@@ -166,17 +179,22 @@ export function absoluteImages(body: string, ownerRepo: string, dir: string): st
   };
   const image = /(!\[[^\]]*\]\()([^)\s]+)((?:\s+"[^"]*")?\))/g;
   const tag = /(<img\b[^>]*?\ssrc=(["']))([^"']+)(\2)/gi;
-  return walk(body, (line, fenced) =>
-    fenced
-      ? line
-      : line
-          .replace(image, (whole, a, target, c) => {
-            const url = resolve(target);
-            return url ? `${a}${url}${c}` : whole;
-          })
-          .replace(tag, (whole, a, _quote, target, c) => {
-            const url = resolve(target);
-            return url ? `${a}${url}${c}` : whole;
-          }),
-  ).join("\n");
+  return walk(body, (line, fenced) => {
+    if (fenced) return line;
+    const definition = DEFINITION.exec(line);
+    if (definition) {
+      const [, label, target = "", rest] = definition;
+      const url = /\.(png|jpe?g|gif|svg|webp|avif)(\?|$)/i.test(target) && resolve(target);
+      return url ? `${label}${url}${rest}` : line;
+    }
+    return line
+      .replace(image, (whole, a, target, c) => {
+        const url = resolve(target);
+        return url ? `${a}${url}${c}` : whole;
+      })
+      .replace(tag, (whole, a, _quote, target, c) => {
+        const url = resolve(target);
+        return url ? `${a}${url}${c}` : whole;
+      });
+  }).join("\n");
 }
