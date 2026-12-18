@@ -20,8 +20,8 @@ its badges in their own colours, without the CI, coverage and licence ones.
 The licence is plain text after the kind ("No licence" for `Unlicensed`). From
 a card width of 48rem the right side is five fixed columns: a CI pill, a
 Tests pill (the passing count, or "N failed"; it opens the runner's HTML
-report, or the per-suite page for a repo with several JUnit files, and is plain
-text for one), a coverage bar with its percent (it opens the HTML coverage
+report, or else the per-suite page for a repo with several JUnit files or its
+test results folder for one), a coverage bar with its percent (it opens the HTML coverage
 report), the lowest Lighthouse score as a number (the
 category is in its title and accessible name when under 100; it opens
 `/reports/<repo>/lighthouse/`, or the report itself for a repo with one

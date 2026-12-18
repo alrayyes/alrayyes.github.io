@@ -170,16 +170,21 @@ The Lighthouse pill SHALL open the page's HTML report when the repo has exactly 
 
 ### Requirement: Tests pill
 
-A row for a repo with test totals SHALL show a pill after CI: green with the passing count when nothing failed, red with "N failed" otherwise. Its accessible name SHALL give the count and whether all pass. It SHALL link straight to the runner's HTML report, or to the per-suite page when the repo has several JUnit files and no HTML report, and be plain text when it has neither.
+A row for a repo with test totals SHALL show a pill after CI: green with the passing count when nothing failed, red with "N failed" otherwise. Its accessible name SHALL give the count and whether all pass. It SHALL link straight to the runner's HTML report. Without one, it SHALL link to the per-suite page when the repo has several JUnit files, or to the repo's test results folder when it has one, and be plain text when the repo publishes only a bare XML file.
 
 #### Scenario: All passing
 
 - **WHEN** a repo's totals have no failures or errors
 - **THEN** the pill reads "✓" and the count, and its name says "all passing"
 
-#### Scenario: One JUnit file
+#### Scenario: One JUnit file in a folder
 
-- **WHEN** a repo publishes one JUnit file and no HTML report
+- **WHEN** a repo publishes a test results folder with one JUnit file and no HTML report
+- **THEN** the pill links to that folder
+
+#### Scenario: A bare XML file
+
+- **WHEN** a repo's `reports.tests` is a single XML file
 - **THEN** the pill is plain text, not a link
 
 ### Requirement: Coverage bar opens the report
