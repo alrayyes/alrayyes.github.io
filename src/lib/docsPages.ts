@@ -12,7 +12,10 @@ const BADGE_LINE = /^\s*(?:\[?!\[[^\]]*\]\([^)]*\)(?:\]\([^)]*\))?\s*)+$/;
 // A closing run of hashes only counts after a space, so "C#" keeps its own.
 const H1 = /^#\s+(.+?)(?:\s+#+)?\s*$/;
 // A reference definition, `[label]: target "title"`. Footnotes (`[^n]:`) aren't.
-const DEFINITION = /^( {0,3}\[(?!\^)[^\]]+\]:\s*)<?([^\s>]+)>?(.*)$/;
+// Only a title may follow the target, so prose such as "[NOTE]: read this"
+// stays prose.
+const DEFINITION =
+  /^( {0,3}\[(?!\^)[^\]]+\]:\s*)<?([^\s>]+)>?((?:\s+(?:"[^"]*"|'[^']*'|\([^)]*\)))?\s*)$/;
 
 export const slugOf = (path: string): string =>
   (path.split("/").pop() ?? path).replace(/\.md$/i, "").toLowerCase();
@@ -184,7 +187,7 @@ export function absoluteImages(body: string, ownerRepo: string, dir: string): st
     const definition = DEFINITION.exec(line);
     if (definition) {
       const [, label, target = "", rest] = definition;
-      const url = /\.(png|jpe?g|gif|svg|webp|avif)(\?|$)/i.test(target) && resolve(target);
+      const url = /\.(png|jpe?g|gif|svg|webp|avif)([?#]|$)/i.test(target) && resolve(target);
       return url ? `${label}${url}${rest}` : line;
     }
     return line

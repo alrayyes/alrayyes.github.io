@@ -162,3 +162,23 @@ test("a title ending in # keeps it, and closing hashes still go", () => {
   expect(pageOf("a.md", "# Using C#\n").title).toBe("Using C#");
   expect(pageOf("a.md", "# Title ##\n").title).toBe("Title");
 });
+
+test("a prose line that only looks like a definition keeps its inline links rewritten", () => {
+  const docs = { "setup.md": "setup" };
+  expect(rewriteLinks("[WARNING]: Read [setup](setup.md) first.", "r", docs)).toBe(
+    "[WARNING]: Read [setup](/docs/r/setup/) first.",
+  );
+  expect(absoluteImages("[NOTE]: see ![d](d.png) here", "o/r", "")).toBe(
+    "[NOTE]: see ![d](https://raw.githubusercontent.com/o/r/HEAD/d.png) here",
+  );
+});
+
+test("definitions in a CRLF file are rewritten and keep their line ending", () => {
+  expect(rewriteLinks("[x]: x.md\r\ntext", "r", { "x.md": "x" })).toBe("[x]: /docs/r/x/\r\ntext");
+});
+
+test("a reference image with a fragment points at the raw file", () => {
+  expect(absoluteImages("[l]: logo.png#gh-dark-mode-only", "o/r", "")).toContain(
+    "raw.githubusercontent.com/o/r/HEAD/logo.png",
+  );
+});
