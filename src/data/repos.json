@@ -212,7 +212,8 @@
       "repo": "https://github.com/alrayyes/scaffold-go-api",
       "language": "Go",
       "reports": {
-        "tests": "https://apis.ryankes.eu/scaffold-go-api/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/scaffold-go-api/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/scaffold-go-api/reports/tests/unit.xml"],
         "coverage": "https://apis.ryankes.eu/scaffold-go-api/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/scaffold-go-api/reports/coverage/coverage.xml",
         "coverageTool": "go"
@@ -306,7 +307,11 @@
       "language": "HTML",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/service-not-ready/reports/lighthouse/",
-        "tests": "https://apis.ryankes.eu/service-not-ready/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/service-not-ready/reports/tests/",
+        "testsXml": [
+          "https://apis.ryankes.eu/service-not-ready/reports/tests/unit.xml",
+          "https://apis.ryankes.eu/service-not-ready/reports/tests/e2e.xml"
+        ],
         "coverage": "https://apis.ryankes.eu/service-not-ready/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/service-not-ready/reports/coverage/coverage.xml"
       },
@@ -344,7 +349,8 @@
       "repo": "https://github.com/alrayyes/org-roam-to-obsidian",
       "language": "Python",
       "reports": {
-        "tests": "https://apis.ryankes.eu/org-roam-to-obsidian/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/org-roam-to-obsidian/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/org-roam-to-obsidian/reports/tests/unit.xml"],
         "coverage": "https://apis.ryankes.eu/org-roam-to-obsidian/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/org-roam-to-obsidian/reports/coverage/coverage.xml",
         "coverageTool": "coverage.py"
@@ -403,7 +409,12 @@
       "language": "Shell",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/tempus-fugit/reports/lighthouse/index/report.html",
-        "tests": "https://apis.ryankes.eu/tempus-fugit/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/tempus-fugit/reports/tests/",
+        "testsXml": [
+          "https://apis.ryankes.eu/tempus-fugit/reports/tests/unit.xml",
+          "https://apis.ryankes.eu/tempus-fugit/reports/tests/e2e.xml",
+          "https://apis.ryankes.eu/tempus-fugit/reports/tests/smoke.xml"
+        ],
         "coverage": "https://apis.ryankes.eu/tempus-fugit/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/tempus-fugit/reports/coverage/coverage.xml"
       },
@@ -435,7 +446,8 @@
       "repo": "https://github.com/alrayyes/forgejo-time-sync",
       "language": "Go",
       "reports": {
-        "tests": "https://apis.ryankes.eu/forgejo-time-sync/reports/tests/junit.xml",
+        "tests": "https://apis.ryankes.eu/forgejo-time-sync/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/forgejo-time-sync/reports/tests/junit.xml"],
         "coverage": "https://apis.ryankes.eu/forgejo-time-sync/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/forgejo-time-sync/reports/coverage/coverage.xml",
         "coverageTool": "go"
@@ -526,7 +538,8 @@
       "repo": "https://github.com/alrayyes/bot-pr-watchdog",
       "language": "Shell",
       "reports": {
-        "tests": "https://apis.ryankes.eu/bot-pr-watchdog/reports/tests/junit.xml",
+        "tests": "https://apis.ryankes.eu/bot-pr-watchdog/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/bot-pr-watchdog/reports/tests/junit.xml"],
         "coverage": "https://apis.ryankes.eu/bot-pr-watchdog/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/bot-pr-watchdog/reports/coverage/coverage.xml"
       },
@@ -546,7 +559,8 @@
       "repo": "https://github.com/alrayyes/forgejo-mirror-sync",
       "language": "Go",
       "reports": {
-        "tests": "https://apis.ryankes.eu/forgejo-mirror-sync/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/forgejo-mirror-sync/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/forgejo-mirror-sync/reports/tests/unit.xml"],
         "coverage": "https://apis.ryankes.eu/forgejo-mirror-sync/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/forgejo-mirror-sync/reports/coverage/coverage.xml",
         "coverageTool": "go"
@@ -592,7 +606,8 @@
       "repo": "https://github.com/alrayyes/movie-planner",
       "language": "Python",
       "reports": {
-        "tests": "https://apis.ryankes.eu/movie-planner/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/movie-planner/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/movie-planner/reports/tests/unit.xml"],
         "coverage": "https://apis.ryankes.eu/movie-planner/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/movie-planner/reports/coverage/coverage.xml",
         "coverageTool": "coverage.py"
@@ -633,7 +648,8 @@
       "language": "TypeScript",
       "docs": "https://alrayyes.github.io/washy-washy-pdf/",
       "reports": {
-        "tests": "https://apis.ryankes.eu/washy-washy-pdf/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/washy-washy-pdf/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/washy-washy-pdf/reports/tests/unit.xml"],
         "coverage": "https://apis.ryankes.eu/washy-washy-pdf/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/washy-washy-pdf/reports/coverage/coverage.xml"
       },
@@ -684,7 +700,8 @@
       "repo": "https://github.com/alrayyes/hush-hush-cli",
       "language": "Go",
       "reports": {
-        "tests": "https://apis.ryankes.eu/hush-hush-cli/reports/tests/junit.xml",
+        "tests": "https://apis.ryankes.eu/hush-hush-cli/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/hush-hush-cli/reports/tests/junit.xml"],
         "coverage": "https://apis.ryankes.eu/hush-hush-cli/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/hush-hush-cli/reports/coverage/coverage.xml",
         "coverageTool": "go"
@@ -718,7 +735,8 @@
       "repo": "https://github.com/alrayyes/backup-git-repos",
       "language": "Go",
       "reports": {
-        "tests": "https://apis.ryankes.eu/backup-git-repos/reports/tests/junit.xml",
+        "tests": "https://apis.ryankes.eu/backup-git-repos/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/backup-git-repos/reports/tests/junit.xml"],
         "coverage": "https://apis.ryankes.eu/backup-git-repos/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/backup-git-repos/reports/coverage/coverage.xml",
         "coverageTool": "go"
@@ -775,7 +793,8 @@
       "repo": "https://github.com/alrayyes/gwttr",
       "language": "Go",
       "reports": {
-        "tests": "https://apis.ryankes.eu/gwttr/reports/tests/junit.xml",
+        "tests": "https://apis.ryankes.eu/gwttr/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/gwttr/reports/tests/junit.xml"],
         "coverage": "https://apis.ryankes.eu/gwttr/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/gwttr/reports/coverage/coverage.xml",
         "coverageTool": "go"
@@ -838,7 +857,8 @@
       "repo": "https://github.com/alrayyes/forgejo-caldav-sync",
       "language": "Go",
       "reports": {
-        "tests": "https://apis.ryankes.eu/forgejo-caldav-sync/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/forgejo-caldav-sync/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/forgejo-caldav-sync/reports/tests/unit.xml"],
         "coverage": "https://apis.ryankes.eu/forgejo-caldav-sync/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/forgejo-caldav-sync/reports/coverage/coverage.xml",
         "coverageTool": "go"
@@ -878,7 +898,8 @@
       "repo": "https://github.com/alrayyes/linkwarden-obsidian-sync",
       "language": "Go",
       "reports": {
-        "tests": "https://apis.ryankes.eu/linkwarden-obsidian-sync/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/linkwarden-obsidian-sync/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/linkwarden-obsidian-sync/reports/tests/unit.xml"],
         "coverage": "https://apis.ryankes.eu/linkwarden-obsidian-sync/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/linkwarden-obsidian-sync/reports/coverage/coverage.xml",
         "coverageTool": "go"
@@ -924,7 +945,8 @@
       "repo": "https://github.com/alrayyes/form-handler",
       "language": "Go",
       "reports": {
-        "tests": "https://apis.ryankes.eu/form-handler/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/form-handler/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/form-handler/reports/tests/unit.xml"],
         "coverage": "https://apis.ryankes.eu/form-handler/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/form-handler/reports/coverage/coverage.xml",
         "coverageTool": "go"
@@ -988,7 +1010,8 @@
       "language": "TypeScript",
       "docs": "https://alrayyes.github.io/washy-washy-core/",
       "reports": {
-        "tests": "https://apis.ryankes.eu/washy-washy-core/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/washy-washy-core/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/washy-washy-core/reports/tests/unit.xml"],
         "coverage": "https://apis.ryankes.eu/washy-washy-core/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/washy-washy-core/reports/coverage/coverage.xml",
         "coverageTool": "genhtml"
@@ -1035,7 +1058,11 @@
       "language": "TypeScript",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/movie-planner-web/reports/lighthouse/",
-        "tests": "https://apis.ryankes.eu/movie-planner-web/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/movie-planner-web/reports/tests/",
+        "testsXml": [
+          "https://apis.ryankes.eu/movie-planner-web/reports/tests/unit.xml",
+          "https://apis.ryankes.eu/movie-planner-web/reports/tests/e2e.xml"
+        ],
         "coverage": "https://apis.ryankes.eu/movie-planner-web/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/movie-planner-web/reports/coverage/coverage.xml",
         "coverageTool": "genhtml"
@@ -1250,7 +1277,8 @@
       "repo": "https://github.com/alrayyes/hush-hush-action",
       "language": "Shell",
       "reports": {
-        "tests": "https://apis.ryankes.eu/hush-hush-action/reports/tests/unit.xml",
+        "tests": "https://apis.ryankes.eu/hush-hush-action/reports/tests/",
+        "testsXml": ["https://apis.ryankes.eu/hush-hush-action/reports/tests/unit.xml"],
         "coverage": "https://apis.ryankes.eu/hush-hush-action/reports/coverage/",
         "coverageXml": "https://apis.ryankes.eu/hush-hush-action/reports/coverage/coverage.xml"
       },

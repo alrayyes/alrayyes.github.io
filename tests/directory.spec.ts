@@ -526,8 +526,8 @@ test("the Tests pill links straight to the runner's report or the per-suite page
   // forge-dashboard has two JUnit files and no HTML report: the per-suite page.
   const suites = row(page, "forge-dashboard").locator("[data-tests-pill]");
   await expect(suites).toHaveAttribute("href", "/reports/forge-dashboard/tests/");
-  // tempus-fugit has one JUnit file, only a raw file: a pill, but nothing to open.
-  const one = row(page, "tempus-fugit").locator("[data-tests-pill]");
+  // gwttr has one JUnit file and no runner's report: a pill, but nothing to open.
+  const one = row(page, "gwttr").locator("[data-tests-pill]");
   await expect(one).toBeVisible();
   expect(await one.evaluate((el) => el.tagName)).toBe("SPAN");
 });
@@ -544,7 +544,7 @@ test("raw files sit in a closed details with a download link and a format note",
   page,
 }) => {
   await page.goto("/");
-  const details = row(page, "tempus-fugit").locator("[data-raw-files]");
+  const details = row(page, "gwttr").locator("[data-raw-files]");
   await expect(details).not.toHaveAttribute("open", "");
   await details.locator("summary").click();
   await expect(details).toHaveAttribute("open", "");
