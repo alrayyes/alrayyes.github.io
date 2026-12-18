@@ -1,11 +1,11 @@
 {
   "repos": {
     "alrayyes.github.io": {
-      "tests": 522,
+      "tests": 534,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 72.3,
+      "time": 60.6,
       "files": [
         "https://apis.ryankes.eu/reports/tests/unit.xml",
         "https://apis.ryankes.eu/reports/tests/playwright.xml"
@@ -33,19 +33,22 @@
       "files": ["https://apis.ryankes.eu/hush-hush-php/reports/tests/junit.xml"]
     },
     "hush-hush-node": {
-      "tests": 33,
+      "tests": 36,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
       "time": 0.1,
-      "files": ["https://apis.ryankes.eu/hush-hush-node/reports/tests/unit.xml"]
+      "files": [
+        "https://apis.ryankes.eu/hush-hush-node/reports/tests/unit.xml",
+        "https://apis.ryankes.eu/hush-hush-node/reports/tests/pact.xml"
+      ]
     },
     "hush-hush-python": {
       "tests": 31,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 17.9,
+      "time": 18.3,
       "files": ["https://apis.ryankes.eu/hush-hush-python/reports/tests/junit.xml"]
     },
     "hush-hush-go": {
@@ -53,15 +56,15 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 4,
+      "time": 3.9,
       "files": ["https://apis.ryankes.eu/hush-hush-go/reports/tests/junit.xml"]
     },
     "forge-dashboard": {
-      "tests": 17034,
+      "tests": 17038,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 394.5,
+      "time": 839.8,
       "files": [
         "https://apis.ryankes.eu/forge-dashboard/reports/tests/unit.xml",
         "https://apis.ryankes.eu/forge-dashboard/reports/tests/e2e.xml"
@@ -72,7 +75,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 3,
-      "time": 2.7,
+      "time": 2.6,
       "files": ["https://apis.ryankes.eu/forge-dashboard-sdk-php/reports/tests/junit.xml"]
     },
     "forge-dashboard-sdk-node": {
@@ -88,7 +91,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 1.3,
+      "time": 1.6,
       "files": ["https://apis.ryankes.eu/forge-dashboard-sdk-python/reports/tests/junit.xml"]
     },
     "forge-dashboard-sdk-go": {
@@ -131,7 +134,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 2.1,
+      "time": 2.2,
       "files": ["https://apis.ryankes.eu/scaffold-go-api/reports/tests/unit.xml"]
     },
     "washy-washy-cli": {
@@ -143,35 +146,42 @@
       "files": ["https://apis.ryankes.eu/washy-washy-cli/reports/tests/unit.xml"]
     },
     "service-not-ready": {
-      "tests": 168,
+      "tests": 192,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 0.6,
-      "files": ["https://apis.ryankes.eu/service-not-ready/reports/tests/unit.xml"]
+      "time": 19.4,
+      "files": [
+        "https://apis.ryankes.eu/service-not-ready/reports/tests/unit.xml",
+        "https://apis.ryankes.eu/service-not-ready/reports/tests/e2e.xml"
+      ]
     },
     "org-roam-to-obsidian": {
       "tests": 112,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 2.2,
+      "time": 2.1,
       "files": ["https://apis.ryankes.eu/org-roam-to-obsidian/reports/tests/unit.xml"]
     },
     "tempus-fugit": {
-      "tests": 16,
+      "tests": 67,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 0.1,
-      "files": ["https://apis.ryankes.eu/tempus-fugit/reports/tests/unit.xml"]
+      "time": 11,
+      "files": [
+        "https://apis.ryankes.eu/tempus-fugit/reports/tests/unit.xml",
+        "https://apis.ryankes.eu/tempus-fugit/reports/tests/e2e.xml",
+        "https://apis.ryankes.eu/tempus-fugit/reports/tests/smoke.xml"
+      ]
     },
     "forgejo-time-sync": {
       "tests": 124,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 4.9,
+      "time": 6.2,
       "files": ["https://apis.ryankes.eu/forgejo-time-sync/reports/tests/junit.xml"]
     },
     "washy-washy-web": {
@@ -190,7 +200,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 0.9,
+      "time": 1,
       "files": ["https://apis.ryankes.eu/bot-pr-watchdog/reports/tests/junit.xml"]
     },
     "forgejo-mirror-sync": {
@@ -206,7 +216,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 33,
+      "time": 94.6,
       "files": ["https://apis.ryankes.eu/movie-planner/reports/tests/unit.xml"]
     },
     "washy-washy-pdf": {
@@ -214,7 +224,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 50.3,
+      "time": 62.9,
       "files": ["https://apis.ryankes.eu/washy-washy-pdf/reports/tests/unit.xml"]
     },
     "hush-hush-cli": {
@@ -222,7 +232,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 6.3,
+      "time": 7.4,
       "files": ["https://apis.ryankes.eu/hush-hush-cli/reports/tests/junit.xml"]
     },
     "backup-git-repos": {
@@ -254,7 +264,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 3.5,
+      "time": 3.2,
       "files": ["https://apis.ryankes.eu/linkwarden-obsidian-sync/reports/tests/unit.xml"]
     },
     "form-handler": {
@@ -262,7 +272,7 @@
       "failed": 0,
       "errors": 0,
       "skipped": 3,
-      "time": 7.3,
+      "time": 7.8,
       "files": ["https://apis.ryankes.eu/form-handler/reports/tests/unit.xml"]
     },
     "washy-washy-core": {
@@ -270,23 +280,26 @@
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 1.3,
+      "time": 1.6,
       "files": ["https://apis.ryankes.eu/washy-washy-core/reports/tests/unit.xml"]
     },
     "movie-planner-web": {
-      "tests": 1764,
+      "tests": 2376,
       "failed": 0,
       "errors": 0,
       "skipped": 2,
-      "time": 5.8,
-      "files": ["https://apis.ryankes.eu/movie-planner-web/reports/tests/unit.xml"]
+      "time": 451.7,
+      "files": [
+        "https://apis.ryankes.eu/movie-planner-web/reports/tests/unit.xml",
+        "https://apis.ryankes.eu/movie-planner-web/reports/tests/e2e.xml"
+      ]
     },
     "hush-hush-action": {
       "tests": 55,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
-      "time": 1.7,
+      "time": 1.5,
       "files": ["https://apis.ryankes.eu/hush-hush-action/reports/tests/unit.xml"]
     }
   }

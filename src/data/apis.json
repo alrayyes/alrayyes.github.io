@@ -27,7 +27,8 @@
           "repo": "https://github.com/alrayyes/hush-hush-php",
           "docs": "https://alrayyes.github.io/hush-hush-php/",
           "reports": {
-            "tests": "https://apis.ryankes.eu/hush-hush-php/reports/tests/junit.xml",
+            "tests": "https://apis.ryankes.eu/hush-hush-php/reports/tests/",
+            "testsXml": ["https://apis.ryankes.eu/hush-hush-php/reports/tests/junit.xml"],
             "coverage": "https://apis.ryankes.eu/hush-hush-php/reports/coverage/",
             "coverageXml": "https://apis.ryankes.eu/hush-hush-php/reports/coverage/coverage.xml",
             "coverageTool": "phpunit"
@@ -71,7 +72,11 @@
           "repo": "https://github.com/alrayyes/hush-hush-node",
           "docs": "https://alrayyes.github.io/hush-hush-node/",
           "reports": {
-            "tests": "https://apis.ryankes.eu/hush-hush-node/reports/tests/unit.xml",
+            "tests": "https://apis.ryankes.eu/hush-hush-node/reports/tests/",
+            "testsXml": [
+              "https://apis.ryankes.eu/hush-hush-node/reports/tests/unit.xml",
+              "https://apis.ryankes.eu/hush-hush-node/reports/tests/pact.xml"
+            ],
             "coverage": "https://apis.ryankes.eu/hush-hush-node/reports/coverage/",
             "coverageXml": "https://apis.ryankes.eu/hush-hush-node/reports/coverage/coverage.xml"
           },
@@ -114,7 +119,8 @@
           "repo": "https://github.com/alrayyes/hush-hush-python",
           "docs": "https://alrayyes.github.io/hush-hush-python/",
           "reports": {
-            "tests": "https://apis.ryankes.eu/hush-hush-python/reports/tests/junit.xml",
+            "tests": "https://apis.ryankes.eu/hush-hush-python/reports/tests/",
+            "testsXml": ["https://apis.ryankes.eu/hush-hush-python/reports/tests/junit.xml"],
             "coverage": "https://apis.ryankes.eu/hush-hush-python/reports/coverage/",
             "coverageXml": "https://apis.ryankes.eu/hush-hush-python/reports/coverage/coverage.xml",
             "coverageTool": "coverage.py"
@@ -158,7 +164,8 @@
           "repo": "https://github.com/alrayyes/hush-hush-go",
           "docs": "https://pkg.go.dev/github.com/alrayyes/hush-hush-go",
           "reports": {
-            "tests": "https://apis.ryankes.eu/hush-hush-go/reports/tests/junit.xml",
+            "tests": "https://apis.ryankes.eu/hush-hush-go/reports/tests/",
+            "testsXml": ["https://apis.ryankes.eu/hush-hush-go/reports/tests/junit.xml"],
             "coverage": "https://apis.ryankes.eu/hush-hush-go/reports/coverage/",
             "coverageXml": "https://apis.ryankes.eu/hush-hush-go/reports/coverage/coverage.xml",
             "coverageTool": "go"
@@ -286,7 +293,10 @@
           "repo": "https://github.com/alrayyes/forge-dashboard-sdk-node",
           "docs": "https://alrayyes.github.io/forge-dashboard-sdk-node/",
           "reports": {
-            "tests": "https://apis.ryankes.eu/forge-dashboard-sdk-node/reports/tests/junit.xml",
+            "tests": "https://apis.ryankes.eu/forge-dashboard-sdk-node/reports/tests/",
+            "testsXml": [
+              "https://apis.ryankes.eu/forge-dashboard-sdk-node/reports/tests/junit.xml"
+            ],
             "coverage": "https://apis.ryankes.eu/forge-dashboard-sdk-node/reports/coverage/",
             "coverageXml": "https://apis.ryankes.eu/forge-dashboard-sdk-node/reports/coverage/coverage.xml",
             "coverageTool": "genhtml"
