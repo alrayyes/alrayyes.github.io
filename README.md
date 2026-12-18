@@ -18,21 +18,20 @@ latest run passed or failed. A row is the repo's name and its kind label, then
 the OpenAPI spec and component catalogue as text links where it has them, then
 its badges in their own colours, without the CI, coverage and licence ones.
 The licence is plain text after the kind ("No licence" for `Unlicensed`). From
-a card width of 48rem the right side is five fixed columns: a CI pill, a
-Tests pill (the passing count, or "N failed"; it opens the runner's HTML
-report, or the per-suite page for a repo with several JUnit files, and is plain
-text for one), a coverage bar with its percent (it opens the HTML coverage
-report), the lowest Lighthouse score as a number (the
-category is in its title and accessible name when under 100; it opens
-`/reports/<repo>/lighthouse/`, or the report itself for a repo with one
-audited page) and a Docs button. A repo with no value leaves its column
-empty. Under the badges, a closed "Raw files" list holds each XML or LCOV file
-with a download link and a line on its format. Each row has the id
-`repo-<name>`. Below 48rem
-they become labelled pills. Each SDK is its own row. The Docs button opens the
-repo's generated pages at `/docs/<repo>/` (see Project docs), and a repo with
-none has no Docs button. A repo whose `docs` field in `src/data/repos.json`
-names its own guide keeps that link when it has no generated pages.
+a card width of 48rem the right side is five fixed columns: a CI pill, a Tests
+pill (the passing count, or "N failed"; it opens the runner's HTML report, or
+else the per-suite page for a repo with several JUnit files or its test results
+folder for one), a coverage bar with its percent (it opens the HTML coverage
+report), the lowest Lighthouse score as a number (the category is in its title
+and accessible name when under 100; it opens `/reports/<repo>/lighthouse/`, or
+the report itself for a repo with one audited page) and a Docs button. A repo
+with no value leaves its column empty. Under the badges, a closed "Raw files"
+list holds each XML or LCOV file with a download link and a line on its format.
+Each row has the id `repo-<name>`. Below 48rem they become labelled pills. Each
+SDK is its own row. The Docs button opens the repo's generated pages at
+`/docs/<repo>/` (see Project docs), and a repo with none has no Docs button. A
+repo whose `docs` field in `src/data/repos.json` names its own guide keeps that
+link when it has no generated pages.
 
 The APIs and the SDK repos are in `src/data/apis.json`, validated by
 `src/data/apis.schema.json`. Adding a new API or SDK is a plain data-file edit,

@@ -20,21 +20,25 @@ export interface TestReportAction {
   href: string;
 }
 
-// The one button the Tests card gets. A runner's own HTML report comes first;
-// it is a link to an .html page. A link to a folder is only the index of
-// the JUnit files the pipeline wrote, so it doesn't count. Without one,
-// a repo with several JUnit files links the page that reads them one by one. With one file or none there is nothing to open.
+// The one button the Tests card gets. A runner's own HTML report comes first:
+// a link to an .html page. Without one, a repo with several JUnit files links
+// the page here that reads them one by one, and a repo with one links its
+// folder, whose index page shows the results. A bare XML file is not opened.
 export function testReport(
   section: RepoSection,
   name = section.name,
 ): TestReportAction | undefined {
   const tests = filesOf(section, "Tests");
-  const html = tests.find((file) => file.format === "HTML" && file.href.endsWith(".html"));
-  if (html) return { kind: "report", label: "Open test report", href: html.href };
-  if (tests.filter((file) => file.format === "JUnit XML").length > 1) {
+  const pages = tests.filter((file) => file.format === "HTML");
+  const report = (href: string) => ({ kind: "report" as const, label: "Open test report", href });
+  const html = pages.find((file) => file.href.endsWith(".html"));
+  if (html) return report(html.href);
+  const junit = tests.filter((file) => file.format === "JUnit XML").length;
+  if (junit > 1) {
     return { kind: "suites", label: "Results per test suite", href: `/reports/${name}/tests/` };
   }
-  return undefined;
+  const folder = pages.find((file) => file.href.endsWith("/"));
+  return folder && junit === 1 ? report(folder.href) : undefined;
 }
 
 export interface RawFormat {

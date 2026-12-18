@@ -62,12 +62,25 @@ describe("testReport", () => {
     });
   });
 
-  test("a link to a folder of JUnit files is not a report", () => {
+  test("opens the folder's page where the repo has one JUnit file", () => {
     const folder = withFiles([
       file("Tests", "Test results", "HTML", "https://x.test/svc/reports/tests/"),
       file("Tests", "unit.xml", "JUnit XML", "https://x.test/svc/reports/tests/unit.xml"),
     ]);
-    expect(testReport(folder)).toBeUndefined();
+    expect(testReport(folder)).toEqual({
+      kind: "report",
+      label: "Open test report",
+      href: "https://x.test/svc/reports/tests/",
+    });
+  });
+
+  test("prefers the per-suite page to the folder where there are several JUnit files", () => {
+    const folder = withFiles([
+      file("Tests", "Test results", "HTML", "https://x.test/svc/reports/tests/"),
+      file("Tests", "a.xml", "JUnit XML", "https://x.test/svc/reports/tests/a.xml"),
+      file("Tests", "b.xml", "JUnit XML", "https://x.test/svc/reports/tests/b.xml"),
+    ]);
+    expect(testReport(folder, "svc")?.href).toBe("/reports/svc/tests/");
   });
 
   test("links the per-suite page where there is no HTML report and more than one JUnit file", () => {

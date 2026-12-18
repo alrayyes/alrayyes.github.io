@@ -526,10 +526,9 @@ test("the Tests pill links straight to the runner's report or the per-suite page
   // forge-dashboard has two JUnit files and no HTML report: the per-suite page.
   const suites = row(page, "forge-dashboard").locator("[data-tests-pill]");
   await expect(suites).toHaveAttribute("href", "/reports/forge-dashboard/tests/");
-  // gwttr has one JUnit file and no runner's report: a pill, but nothing to open.
+  // gwttr has one JUnit file: the page in its own tests folder.
   const one = row(page, "gwttr").locator("[data-tests-pill]");
-  await expect(one).toBeVisible();
-  expect(await one.evaluate((el) => el.tagName)).toBe("SPAN");
+  await expect(one).toHaveAttribute("href", "https://apis.ryankes.eu/gwttr/reports/tests/");
 });
 
 test("the Tests pill is green with the count, and says so in its name", async ({ page }) => {
