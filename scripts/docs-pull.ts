@@ -186,6 +186,18 @@ function readEntries(): Entry[] {
   return [...seen.values()];
 }
 
+// The folders to clear before writing: all but those whose repo is still listed
+// and whose lookup failed, which have no files in this pull.
+export function staleDirs(
+  folders: string[],
+  pulled: { index: object; files: Record<string, string> },
+  dir: string,
+): string[] {
+  const refreshed = (name: string) =>
+    Object.keys(pulled.files).some((f) => f.startsWith(`${dir}/${name}/`));
+  return folders.filter((name) => !(name in pulled.index) || refreshed(name));
+}
+
 if (import.meta.main) {
   const out = "src/data/docs.json";
   let previous: DocsIndex = {};
@@ -205,13 +217,10 @@ if (import.meta.main) {
     // Every repo directory goes, then the pulled ones are written back, so a
     // page a repo dropped, and a repo no longer listed, leave with it. A repo
     // whose lookup failed has no files in this pull, so its directory stays.
-    const refreshed = (name: string) =>
-      Object.keys(pulled.files).some((f) => f.startsWith(`${DIR}/${name}/`));
-    const kept = (name: string) => name in pulled.index && !refreshed(name);
-    for (const name of existsSync(DIR) ? readdirSync(DIR) : []) {
-      if (statSync(`${DIR}/${name}`).isDirectory() && !kept(name)) {
-        rmSync(`${DIR}/${name}`, { recursive: true, force: true });
-      }
+    const dirs = existsSync(DIR) ? readdirSync(DIR) : [];
+    const folders = dirs.filter((name) => statSync(`${DIR}/${name}`).isDirectory());
+    for (const name of staleDirs(folders, pulled, DIR)) {
+      rmSync(`${DIR}/${name}`, { recursive: true, force: true });
     }
     for (const [path, text] of Object.entries(pulled.files)) {
       mkdirSync(path.slice(0, path.lastIndexOf("/")), { recursive: true });

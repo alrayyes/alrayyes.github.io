@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { pullDocs as pull, type Source } from "./docs-pull";
+import { pullDocs as pull, type Source, staleDirs } from "./docs-pull";
 
 // The pull result, which is null only when every lookup failed.
 const pullDocs = async (args: Parameters<typeof pull>[0]) => {
@@ -148,4 +148,10 @@ test("a failed lookup is logged with its repo", async () => {
     log: (message) => messages.push(message),
   });
   expect(messages).toEqual(["a: 403"]);
+});
+
+test("stale docs folders are the ones neither refreshed nor kept", () => {
+  const pulled = { index: { a: [], b: [] }, files: { "content/a/index.md": "" } };
+  // a was refreshed and is rewritten, b's lookup failed and stays, c is gone.
+  expect(staleDirs(["a", "b", "c"], pulled, "content")).toEqual(["a", "c"]);
 });
