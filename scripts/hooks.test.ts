@@ -30,6 +30,11 @@ describe("lefthook.yml", () => {
     expect(BROWSER_SUITE.test(run)).toBe(true);
   });
 
+  // A passing hook says nothing, so a failing one's error isn't buried.
+  test("prints only what failed", () => {
+    expect((hooks as { output?: unknown }).output).toEqual(["failure"]);
+  });
+
   test("finds a run in a nested group and in commands", () => {
     expect(
       runs({
