@@ -78,9 +78,9 @@ echo "ok: the secret scan fails when git does"
 # secret made here so none is committed.
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 hook_run() {
-	sed -n "s|^ *run: \./\(scripts/$1 .*\)|$root/\1|p" "$root/lefthook.yml"
+	sed -n "s|^ *run: \./\(scripts/$1.*\)|$root/\1|p" "$root/lefthook.yml"
 }
-pre_commit=$(hook_run gitleaks.sh)
+pre_commit=$(hook_run gitleaks-pre-commit.sh)
 pre_push=$(hook_run gitleaks-pre-push.sh | sed 's/{1} {files}/origin/')
 if [ -z "$pre_commit" ] || [ -z "$pre_push" ]; then
 	echo "lefthook.yml: a gitleaks job is missing" >&2
@@ -206,3 +206,84 @@ tagged -a -m "$(secret)" hidden-tag
 tagged -a -m "clean" shown-tag
 git -C "$hooked" replace "$(git -C "$hooked" rev-parse hidden-tag)" "$(git -C "$hooked" rev-parse shown-tag)"
 refused "pushing a tag a replace ref hides" push_tag hidden-tag
+
+# git prints no content for a file marked -diff or holding a NUL byte, and
+# converted text for one with a textconv driver.
+git -C "$hooked" reset -q --hard "$base"
+git -C "$hooked" config diff.hide.textconv true
+ci_scan() {
+	(cd "$hooked" && "$root/scripts/gitleaks.sh" git --redact --verbose --no-banner --log-opts="$opts" .)
+}
+for how in '-diff' nul 'diff=hide'; do
+	case "$how" in
+	nul) { printf '\0\n' && secret; } >"$hooked/hidden" ;;
+	*)
+		secret >"$hooked/hidden"
+		echo "hidden $how" >"$hooked/.git/info/attributes"
+		;;
+	esac
+	git -C "$hooked" add hidden
+	refused "committing a secret git won't diff ($how)" git -C "$hooked" commit -q -m x
+	git -C "$hooked" commit -q --no-verify -m secret
+	refused "pushing a secret git won't diff ($how)" push "$(git -C "$hooked" rev-parse HEAD)"
+	refused "CI's scan of a secret git won't diff ($how)" ci_scan
+	git -C "$hooked" reset -q --hard "$base"
+	rm -f "$hooked/.git/info/attributes"
+done
+# A file's name can't steer the scan: two that differ by a trailing space, and
+# one in a directory named " ..".
+echo 'hidden -diff' >"$hooked/.git/info/attributes"
+secret >"$hooked/hidden"
+echo clean >"$hooked/hidden "
+git -C "$hooked" add hidden "hidden "
+refused "committing a secret beside a name that differs by a space" git -C "$hooked" commit -q -m x
+git -C "$hooked" reset -q --hard "$base"
+rm -f "$hooked/.git/info/attributes"
+cp "$hooked/.git/config" "$repo/config.before"
+mkdir "$hooked/ .."
+echo clean >"$hooked/ ../config"
+git -C "$hooked" add " .."
+git -C "$hooked" commit -q -m "odd name" >/dev/null 2>&1
+if ! cmp -s "$repo/config.before" "$hooked/.git/config"; then
+	echo "a staged file's name overwrote .git/config" >&2
+	exit 1
+fi
+git -C "$hooked" reset -q --hard "$base"
+echo "ok: a staged file's name can't steer the scan"
+
+# A replace ref can't swap a clean blob in for the staged one.
+echo 'hidden -diff' >"$hooked/.git/info/attributes"
+secret >"$hooked/hidden"
+git -C "$hooked" add hidden
+clean=$(echo clean | git -C "$hooked" hash-object -w --stdin)
+git -C "$hooked" replace "$(git -C "$hooked" rev-parse :hidden)" "$clean"
+refused "committing a blob a replace ref hides" git -C "$hooked" commit -q -m x
+git -C "$hooked" replace -d "$(git -C "$hooked" rev-parse :hidden)" >/dev/null
+git -C "$hooked" reset -q --hard "$base"
+rm -f "$hooked/.git/info/attributes"
+
+# The repository's own log settings can't blank a patch: log.showRoot leaves a
+# first commit without one, and color.diff paints it.
+for setting in log.showRoot=false color.diff=always; do
+	git -C "$hooked" config "${setting%=*}" "${setting#*=}"
+	git -C "$hooked" checkout -q --orphan first
+	git -C "$hooked" rm -q -r -f .
+	secret >"$hooked/first"
+	git -C "$hooked" add first
+	refused "committing a secret under $setting" git -C "$hooked" commit -q -m x
+	git -C "$hooked" commit -q --no-verify -m secret
+	refused "pushing a secret under $setting" push "$(git -C "$hooked" rev-parse HEAD)"
+	git -C "$hooked" config --unset "${setting%=*}"
+	git -C "$hooked" checkout -q -f --detach "$base"
+	git -C "$hooked" branch -q -D first
+done
+
+printf '\0\1\2clean\n' >"$hooked/clean.bin"
+git -C "$hooked" add clean.bin
+git -C "$hooked" commit -q -m "clean binary" >/dev/null 2>&1
+push "$(git -C "$hooked" rev-parse HEAD)" >/dev/null 2>&1
+if [ -n "$(find "$hooked/.git" -maxdepth 1 -name 'gitleaks-*')" ]; then
+	echo "a scan left its copies behind" >&2
+	exit 1
+fi
+echo "ok: a clean binary file commits and pushes"
