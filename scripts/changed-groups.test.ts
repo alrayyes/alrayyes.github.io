@@ -60,6 +60,8 @@ describe("changed-groups.sh", () => {
     "scripts/gitleaks-pre-push.sh",
     "scripts/gitleaks.test.ts",
     "docker/gitleaks/Dockerfile",
+    "docker/vale/Dockerfile",
+    "docker/ltex/Dockerfile",
     "scripts/playwright-config.test.ts",
     "scripts/a-test-nobody-listed.test.ts",
     ".github/dependabot.yml",
@@ -78,6 +80,7 @@ describe("changed-groups.sh", () => {
     "scripts/lint-prose.sh",
     ".github/workflows/prose.yml",
     ".github/PULL_REQUEST_TEMPLATE.md",
+    "docker/vale/Dockerfile",
   ])("%s is scanned by semgrep", (file) => {
     expect(groups(file).security).toBe("true");
   });

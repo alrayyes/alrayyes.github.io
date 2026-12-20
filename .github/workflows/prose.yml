@@ -12,9 +12,9 @@ on:
       - "**/*.md"
       - .vale.ini
       - scripts/vale.sh
-      - .github/vale/**
+      - docker/vale/**
       - .ltex.json
-      - .github/ltex/**
+      - docker/ltex/**
       - styles/**
       - .github/workflows/prose.yml
   pull_request:
@@ -22,9 +22,9 @@ on:
       - "**/*.md"
       - .vale.ini
       - scripts/vale.sh
-      - .github/vale/**
+      - docker/vale/**
       - .ltex.json
-      - .github/ltex/**
+      - docker/ltex/**
       - styles/**
       - .github/workflows/prose.yml
   workflow_dispatch:

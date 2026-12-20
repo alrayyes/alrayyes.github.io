@@ -16,8 +16,8 @@ for whoever runs it.
   as CI does. The hooks run both prose checkers in containers too.
   [Vale](https://vale.sh) runs from
   [an image](https://github.com/alrayyes/vale) that carries both style packages,
-  pinned in `.github/vale/Dockerfile`. `ltex-cli-plus` runs from the image
-  pinned in `.github/ltex/Dockerfile`, or straight from your `PATH` if you have
+  pinned in `docker/vale/Dockerfile`. `ltex-cli-plus` runs from the image
+  pinned in `docker/ltex/Dockerfile`, or straight from your `PATH` if you have
   it. Dependabot watches all three pins.
 
 One command installs the linter, the git hooks, and their dependencies:
