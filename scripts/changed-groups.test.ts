@@ -37,6 +37,7 @@ describe("changed-groups.sh", () => {
     ".oxlintrc.json",
     "playwright.config.ts",
     "CHANGELOG.md",
+    "CLAUDE.md",
     "LICENSE",
     "scripts/changed-groups.sh",
     "scripts/changed-groups.test.ts",

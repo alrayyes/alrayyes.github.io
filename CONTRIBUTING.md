@@ -38,7 +38,7 @@ See [README.md](README.md#everyday-commands).
 
 ## Tests
 
-Two layers, each there because the other can't cover it:
+Three layers, each there because the others can't cover it:
 
 - **Unit** (`bun run test:unit`): `bun test` over the `*.test.ts` files
   beside the code in `src/lib` and `src/data`. They pin each branch and edge
@@ -47,6 +47,9 @@ Two layers, each there because the other can't cover it:
 - **End to end** (`bun run test:e2e`): Playwright against the built site,
   one journey per page with an axe scan inside it. They check what a
   visitor sees and does, which the unit layer can't.
+- **Storybook smoke** (`bun run test:storybook`): builds the
+  [component catalogue](docs/storybook.md) and checks it lists a story. It
+  builds, so it stays out of the unit layer.
 
 Logic goes in `src/lib` with a unit test beside it. A behaviour a visitor
 can see gets a Playwright journey. `bun run test` runs both.
