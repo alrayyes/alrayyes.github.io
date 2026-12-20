@@ -13,6 +13,8 @@ image=$(sed -n 's/^FROM //p' "$scripts/../docker/gitleaks/Dockerfile")
 top=$(git rev-parse --show-toplevel)
 common=$(cd "$(git rev-parse --git-common-dir)" && pwd -P)
 set -- "$image" "$@"
+# A push sends the objects themselves, never what a replace ref puts in their place.
+set -- -e GIT_NO_REPLACE_OBJECTS=1 "$@"
 
 # git names these by the path it was reached through, which may run through a
 # symlink or sit outside both mounts. git in the container would then read an

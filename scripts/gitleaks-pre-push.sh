@@ -5,6 +5,10 @@
 # hook on stdin. The refs matter: a commit pushed by its hash is on no branch.
 set -eu
 
+# A replace ref makes git read one object in place of another, while the push
+# sends the original. gitleaks.sh turns it off for git in the container too.
+export GIT_NO_REPLACE_OBJECTS=1
+
 scripts=$(dirname "$0")
 remote=${1:-}
 tags=""

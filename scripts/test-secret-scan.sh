@@ -187,3 +187,22 @@ if [ -n "$(find "$hooked/.git" -maxdepth 1 -name 'gitleaks-tags.*')" ]; then
 	exit 1
 fi
 echo "ok: a clean tag passes"
+
+# A replace ref makes git read one object in place of another, while a push
+# still sends the original.
+git -C "$hooked" reset -q --hard
+base=$(git -C "$hooked" rev-parse HEAD)
+secret >"$hooked/new"
+git -C "$hooked" add new
+git -C "$hooked" commit -q --no-verify -m secret
+hidden=$(git -C "$hooked" rev-parse HEAD)
+git -C "$hooked" reset -q --hard "$base"
+git -C "$hooked" commit -q --allow-empty --no-verify -m clean
+git -C "$hooked" replace "$hidden" HEAD
+git -C "$hooked" reset -q --hard "$base"
+refused "pushing a commit a replace ref hides" push "$hidden"
+git -C "$hooked" replace -d "$hidden" >/dev/null
+tagged -a -m "$(secret)" hidden-tag
+tagged -a -m "clean" shown-tag
+git -C "$hooked" replace "$(git -C "$hooked" rev-parse hidden-tag)" "$(git -C "$hooked" rev-parse shown-tag)"
+refused "pushing a tag a replace ref hides" push_tag hidden-tag
