@@ -50,7 +50,6 @@ pre-push:
       run: bun run test:unit
       glob:
         - "lefthook.yml"
-        - "scripts/*.test.ts"
         - ".github/workflows/**"
         - ".github/dependabot.yml"
         - "src/**"
