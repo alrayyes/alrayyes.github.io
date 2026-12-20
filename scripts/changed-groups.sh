@@ -28,7 +28,7 @@ while IFS= read -r file; do
       scripts/storybook-* | .storybook/* | lefthook.yml | \
       .github/workflows/* | .github/dependabot.yml | \
       src/* | public/* | tests/* | astro.config.mjs | tsconfig.json | package.json | bun.lock | \
-      biome.json | .oxlintrc.json | playwright.config.ts | CHANGELOG.md | LICENSE | \
+      biome.json | .oxlintrc.json | playwright.config.ts | CHANGELOG.md | CLAUDE.md | LICENSE | release-please-config.json | \
       scripts/gitleaks*.sh | docker/*)
       site=true
       ;;
