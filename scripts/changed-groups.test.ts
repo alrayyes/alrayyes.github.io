@@ -55,6 +55,8 @@ describe("changed-groups.sh", () => {
     "scripts/storybook-smoke.ts",
     "scripts/hooks.test.ts",
     "scripts/workflows.test.ts",
+    "scripts/dependabot.test.ts",
+    ".github/dependabot.yml",
     ".github/workflows/dependabot-auto-merge.yml",
     "lefthook.yml",
   ])("%s changes the site, the files lint, test and build read", (file) => {

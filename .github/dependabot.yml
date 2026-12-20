@@ -27,6 +27,10 @@ updates:
       bun-dependencies:
         patterns: ["*"]
         update-types: [minor, patch]
+      # Its own group, for the lowercase title commitlint accepts.
+      bun-major:
+        patterns: ["*"]
+        update-types: [major]
     # @astrojs/check (via @astrojs/language-server) depends on TypeScript's
     # Language Service API, which TS 7's native compiler ("Strada") doesn't
     # carry forward and hasn't replaced yet - confirmed live on #23,
@@ -54,6 +58,9 @@ updates:
       actions:
         patterns: ["*"]
         update-types: [minor, patch]
+      actions-major:
+        patterns: ["*"]
+        update-types: [major]
 
   # The stub Dockerfile that pins Vale for scripts/vale.sh. ci: because it
   # changes the pipeline, not what ships.
