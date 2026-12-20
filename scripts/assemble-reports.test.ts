@@ -93,7 +93,7 @@ describe("assembleReports", () => {
     expect(await read("tests/playwright/index.html")).toBe("playwright-report/html/index.html");
   });
 
-  test("writes an index in tests/ and none at the top, since the site's Reports page is the top", async () => {
+  test("writes an index in tests/ and none at the top, since the site's front page is the top", async () => {
     await seed();
     await assembleReports({ root, out });
     await expect(readFile(join(out, "index.html"), "utf8")).rejects.toThrow();

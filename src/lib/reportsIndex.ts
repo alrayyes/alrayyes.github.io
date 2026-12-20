@@ -1,4 +1,4 @@
-// What the Reports page lists: one section per repo, each with the report
+// What the report pages list: one section per repo, each with the report
 // files it publishes. Pure functions over the catalogue's `reports` entries,
 // so the page itself only renders.
 import type { Api } from "../data/apis";

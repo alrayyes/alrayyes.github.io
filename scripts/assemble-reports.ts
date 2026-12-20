@@ -2,7 +2,7 @@
 // /reports/, in the layout every repo in the catalogue publishes. (Other repos
 // serve it at /<repo>/reports/; this one is the user site, which has no
 // repo-name prefix.) It writes no /reports/index.html: that is the site's own
-// Reports page, src/pages/reports/index.astro. Run it as
+// redirect to the front page, src/pages/reports/index.astro. Run it as
 // `bun scripts/assemble-reports.ts <out-dir>` from the repo root, after the
 // test job has written its files.
 //

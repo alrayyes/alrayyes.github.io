@@ -289,39 +289,11 @@ test("a directory with no index page still lists the reports the catalogue links
     "https://apis.ryankes.eu/forge-dashboard/reports/tests/e2e.xml",
   );
   await expect(tests.getByRole("link", { name: "Raw XML for unit.xml" })).toBeVisible();
-});
-
-test("a tests folder with no index still shows the counts of the .xml file the catalogue names", async ({
-  page,
-}) => {
-  const base = "/hush-hush-action/reports/tests";
-  await page.route(`**${base}/**`, (route) => {
-    const path = new URL(route.request().url()).pathname;
-    if (path === `${base}/unit.xml`)
-      return route.fulfill({ status: 200, contentType: "application/xml", body: frontend });
-    return route.fulfill({ status: 404, body: "not found" });
-  });
-  await page.goto("/reports/hush-hush-action/tests/");
-  const tests = page.getByRole("region", { name: "Tests" });
-  const row = tests.getByRole("listitem").filter({ hasText: "unit.xml" });
-  await expect(row).toContainText("3 tests, 1 failed, 0 errors, 1 skipped");
-  await expect(row.getByRole("link", { name: "Raw XML for unit.xml" })).toHaveAttribute(
-    "href",
-    /\/hush-hush-action\/reports\/tests\/unit\.xml$/,
+  await expect(tests.getByRole("listitem").filter({ hasText: "e2e.xml" })).toContainText(
+    "51 tests",
   );
-});
-
-test("a tests folder with no index and an unreadable file keeps the catalogue's link", async ({
-  page,
-}) => {
-  await page.route("**/hush-hush-action/reports/tests/**", (route) =>
-    route.fulfill({ status: 404, body: "not found" }),
-  );
-  await page.goto("/reports/hush-hush-action/tests/");
-  const tests = page.getByRole("region", { name: "Tests" });
-  await expect(tests.getByRole("link", { name: /unit\.xml/ })).toHaveAttribute(
-    "href",
-    "https://apis.ryankes.eu/hush-hush-action/reports/tests/unit.xml",
+  await expect(tests.getByRole("listitem").filter({ hasText: "unit.xml" })).toContainText(
+    "Could not read this file",
   );
 });
 

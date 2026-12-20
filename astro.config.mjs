@@ -1,4 +1,5 @@
 // @ts-check
+import sitemap from "@astrojs/sitemap";
 import starlight from "@astrojs/starlight";
 import codecovAstroPlugin from "@codecov/astro-plugin";
 import tailwindcss from "@tailwindcss/vite";
@@ -57,6 +58,9 @@ export default defineConfig({
         })),
       ],
     }),
+    // Starlight adds this itself unless it's listed here, and it's listed to
+    // leave out /reports/, which only redirects to the front page.
+    sitemap({ filter: (page) => page !== "https://apis.ryankes.eu/reports/" }),
     // Bundle size analysis, uploaded to Codecov during the CI build. Last in
     // the list, as the plugin asks. With no CODECOV_TOKEN (a local build, a
     // Dependabot run) it runs dry instead of failing the build.
