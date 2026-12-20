@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.65.4](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.65.3...alrayyes.github.io-v0.65.4) (2026-12-20)
+
+
+### Bug Fixes
+
+* **hooks:** scan what a tag carries ([#478](https://github.com/alrayyes/alrayyes.github.io/issues/478)) ([82c572b](https://github.com/alrayyes/alrayyes.github.io/commit/82c572b3d41896fae5da0b65451da29f2031ded6))
+
 ## [0.65.3](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.65.2...alrayyes.github.io-v0.65.3) (2026-12-20)
 
 
