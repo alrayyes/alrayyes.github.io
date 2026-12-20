@@ -123,6 +123,7 @@ refused "a staged secret in a linked worktree" git -C "$repo/linked" commit -q -
 
 # git hands a partial commit its own index, named by the path it was reached by.
 secret >>"$hooked/tracked"
+# shellcheck disable=SC2016 # the inner shell expands $1
 refused "a partial commit through a symlink" sh -c 'cd "$1" && git commit -q -m x tracked' _ "$repo/link"
 
 cp "$hooked/.git/index" "$repo/index"
