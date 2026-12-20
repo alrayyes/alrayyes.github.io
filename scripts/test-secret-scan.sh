@@ -262,6 +262,22 @@ git -C "$hooked" replace -d "$(git -C "$hooked" rev-parse :hidden)" >/dev/null
 git -C "$hooked" reset -q --hard "$base"
 rm -f "$hooked/.git/info/attributes"
 
+# The repository's own log settings can't blank a patch: log.showRoot leaves a
+# first commit without one, and color.diff paints it.
+for setting in log.showRoot=false color.diff=always; do
+	git -C "$hooked" config "${setting%=*}" "${setting#*=}"
+	git -C "$hooked" checkout -q --orphan first
+	git -C "$hooked" rm -q -r -f .
+	secret >"$hooked/first"
+	git -C "$hooked" add first
+	refused "committing a secret under $setting" git -C "$hooked" commit -q -m x
+	git -C "$hooked" commit -q --no-verify -m secret
+	refused "pushing a secret under $setting" push "$(git -C "$hooked" rev-parse HEAD)"
+	git -C "$hooked" config --unset "${setting%=*}"
+	git -C "$hooked" checkout -q -f --detach "$base"
+	git -C "$hooked" branch -q -D first
+done
+
 printf '\0\1\2clean\n' >"$hooked/clean.bin"
 git -C "$hooked" add clean.bin
 git -C "$hooked" commit -q -m "clean binary" >/dev/null 2>&1

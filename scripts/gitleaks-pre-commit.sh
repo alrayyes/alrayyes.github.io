@@ -16,4 +16,4 @@ parent=$(git rev-parse --verify --quiet HEAD) || parent=""
 commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m staged)
 
 exec "$(dirname "$0")/gitleaks.sh" git --redact --verbose --no-banner \
-	--log-opts="-1 $commit --text --no-textconv" .
+	--log-opts="-1 $commit --root --no-color --text --no-textconv" .

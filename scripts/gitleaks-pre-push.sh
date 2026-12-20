@@ -81,4 +81,4 @@ fi
 # exec skips the trap, so the copies go first.
 [ -z "$tags" ] || rm -rf "$tags"
 exec "$scripts/gitleaks.sh" git --redact --verbose --no-banner \
-	--log-opts="${shas# } --not $remotes --diff-merges=remerge --text --no-textconv" .
+	--log-opts="${shas# } --not $remotes --diff-merges=remerge --root --no-color --text --no-textconv" .
