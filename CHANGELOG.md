@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.65.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.64.1...alrayyes.github.io-v0.65.0) (2026-12-20)
+
+
+### Features
+
+* link a project's public site from its row ([#432](https://github.com/alrayyes/alrayyes.github.io/issues/432)) ([2295ba7](https://github.com/alrayyes/alrayyes.github.io/commit/2295ba7716eadd26b3f28a7193b23c8551ff9e97))
+
 ## [0.64.1](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.64.0...alrayyes.github.io-v0.64.1) (2026-12-20)
 
 
