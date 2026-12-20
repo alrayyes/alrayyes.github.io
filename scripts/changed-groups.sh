@@ -25,7 +25,7 @@ while IFS= read -r file; do
   case "$file" in
     scripts/changed-groups.* | scripts/ci-gates.test.ts | scripts/assemble-reports.* | scripts/lighthouse.* | scripts/lighthouse-shard.* | \
       scripts/assemble-storybook.* | scripts/render-stories.* | scripts/story-exports.* | \
-      scripts/storybook-* | .storybook/* | \
+      scripts/storybook-* | .storybook/* | scripts/hooks.test.ts | lefthook.yml | \
       src/* | public/* | tests/* | astro.config.mjs | tsconfig.json | package.json | bun.lock | \
       biome.json | .oxlintrc.json | playwright.config.ts | CHANGELOG.md | LICENSE)
       site=true

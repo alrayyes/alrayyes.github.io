@@ -49,6 +49,8 @@ pre-push:
     - name: unit
       run: bun run test:unit
       glob:
+        - "lefthook.yml"
+        - "scripts/hooks.test.ts"
         - "src/**"
         - "public/**"
         - "tests/**"
