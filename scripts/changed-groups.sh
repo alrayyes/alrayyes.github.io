@@ -27,6 +27,7 @@ while IFS= read -r file; do
       scripts/assemble-storybook.* | scripts/render-stories.* | scripts/story-exports.* | \
       scripts/storybook-* | .storybook/* | scripts/hooks.test.ts | lefthook.yml | \
       scripts/workflows.test.ts | .github/workflows/* | \
+      scripts/dependabot.test.ts | .github/dependabot.yml | \
       src/* | public/* | tests/* | astro.config.mjs | tsconfig.json | package.json | bun.lock | \
       biome.json | .oxlintrc.json | playwright.config.ts | CHANGELOG.md | LICENSE)
       site=true

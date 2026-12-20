@@ -53,6 +53,8 @@ pre-push:
         - "scripts/hooks.test.ts"
         - "scripts/workflows.test.ts"
         - ".github/workflows/**"
+        - "scripts/dependabot.test.ts"
+        - ".github/dependabot.yml"
         - "src/**"
         - "public/**"
         - "tests/**"
