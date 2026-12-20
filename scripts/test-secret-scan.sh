@@ -171,6 +171,13 @@ tagged blob-tag "$blob"
 refused "pushing a tag on a file with a secret" push_tag blob-tag
 tagged -a -m clean tree-tag "$tree"
 refused "pushing a tag on a tree with a secret" push_tag tree-tag
+# gitleaks skips a file whose first bytes name a binary format.
+tagged pdf-tag "$({ echo %PDF-1.4; secret; } | git -C "$hooked" hash-object -w --stdin)"
+refused "pushing a tag on a file that starts like a PDF" push_tag pdf-tag
+clean_blob=$(echo clean | git -C "$hooked" hash-object -w --stdin)
+dir=$(printf '100644 blob %s\tinside\n' "$clean_blob" | git -C "$hooked" mktree)
+tagged name-tag "$(printf '040000 tree %s\t%s\n' "$dir" "$(secret)" | git -C "$hooked" mktree)"
+refused "pushing a tag on a tree with a secret for a name" push_tag name-tag
 tagged -a -m "clean" clean
 push_tag clean >/dev/null 2>&1
 tagged -a -m clean clean-blob "$(echo clean | git -C "$hooked" hash-object -w --stdin)"

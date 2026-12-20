@@ -13,11 +13,19 @@ trap '[ -z "$tags" ] || rm -rf "$tags"' EXIT
 # A tag's message, or a file or tree it points at, is in no patch `git log`
 # shows, so each is copied out to be scanned as a file. The copies sit in the
 # git directory, which gitleaks.sh mounts.
-copy() {
+scan_dir() {
 	if [ -z "$tags" ]; then
 		tags=$(mktemp -d "$(cd "$(git rev-parse --git-common-dir)" && pwd -P)/gitleaks-tags.XXXXXX")
 	fi
-	git cat-file "$1" "$2" >"$tags/$2"
+}
+copy() {
+	scan_dir
+	# The blank line stops gitleaks skipping a file whose first bytes name a
+	# binary format.
+	{
+		echo
+		git cat-file "$1" "$2"
+	} >"$tags/$2"
 }
 
 shas=""
@@ -36,7 +44,10 @@ while read -r _ sha _; do
 	commit) shas="$shas $sha" ;;
 	blob) copy blob "$sha" ;;
 	tree)
-		entries=$(git ls-tree -r "$sha")
+		entries=$(git ls-tree -r -t "$sha")
+		# The names are content too.
+		scan_dir
+		printf '%s\n' "$entries" >"$tags/$sha"
 		# A submodule's entry is a commit of another repository.
 		for blob in $(printf '%s\n' "$entries" | awk '$2 == "blob" { print $3 }'); do
 			copy blob "$blob"
