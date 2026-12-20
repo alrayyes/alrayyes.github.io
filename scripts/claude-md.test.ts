@@ -10,6 +10,11 @@ test.each(["test:unit", "test:storybook", "test:e2e"])("CLAUDE.md names `bun run
   expect(read("CLAUDE.md")).toContain(`\`bun run ${name}\``);
 });
 
+test("a change to CLAUDE.md alone cuts no release", () => {
+  const { packages } = JSON.parse(read("release-please-config.json"));
+  expect(packages["."]["exclude-paths"]).toContain("CLAUDE.md");
+});
+
 test("CLAUDE.md stays under 200 lines", () => {
   expect(read("CLAUDE.md").split("\n").length).toBeLessThan(200);
 });

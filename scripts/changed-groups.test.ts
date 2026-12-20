@@ -38,6 +38,7 @@ describe("changed-groups.sh", () => {
     "playwright.config.ts",
     "CHANGELOG.md",
     "CLAUDE.md",
+    "release-please-config.json",
     "LICENSE",
     "scripts/changed-groups.sh",
     "scripts/changed-groups.test.ts",

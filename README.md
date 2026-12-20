@@ -92,7 +92,7 @@ bun run dev
 bun run build
 bun run check                 # astro check, type-checks .astro and .ts together
 bun run test                  # unit, then playwright
-bun run test:unit             # bun test, for src/lib and src/data
+bun run test:unit             # bun test, for src/ and scripts/
 bun run test:coverage         # the same, writing coverage/lcov.info for Codecov
 bun run test:e2e              # playwright, against the built site
 

@@ -79,6 +79,7 @@ pre-push:
         - "CHANGELOG.md"
         - "CLAUDE.md"
         - "LICENSE"
+        - "release-please-config.json"
         - "scripts/gitleaks*.sh"
         - "docker/**"
 
