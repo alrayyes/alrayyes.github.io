@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.65.3](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.65.2...alrayyes.github.io-v0.65.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **site:** drop report pages nothing links ([#473](https://github.com/alrayyes/alrayyes.github.io/issues/473)) ([6d13e09](https://github.com/alrayyes/alrayyes.github.io/commit/6d13e09cfa7456dc56c924792afde859ec74c3f0))
+
 ## [0.65.2](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.65.1...alrayyes.github.io-v0.65.2) (2026-12-20)
 
 
