@@ -11,7 +11,8 @@ for whoever runs it.
 - **[Docker](https://docs.docker.com/get-docker/).** Every commit and push
   scans for secrets with [`gitleaks`](https://gitleaks.io), so both fail without
   it. A commit scans what's staged. A push scans the commits it sends that its
-  remote doesn't have.
+  remote doesn't have, and the message of each annotated tag and any file or tree
+  a tag points at directly, a tree's file names included. CI reads commits only.
   `scripts/gitleaks.sh` runs the image pinned in `docker/gitleaks/Dockerfile`,
   as CI does. The hooks run both prose checkers in containers too.
   [Vale](https://vale.sh) runs from

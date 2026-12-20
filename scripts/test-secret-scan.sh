@@ -152,3 +152,38 @@ refused "pushing a commit with a secret" push "$sha"
 push "$(git -C "$hooked" rev-parse HEAD)" >/dev/null 2>&1
 push 0000000000000000000000000000000000000000 >/dev/null 2>&1
 echo "ok: a clean push and a deletion pass"
+
+# A tag carries text no commit holds: its own message, and a file or a tree it
+# points at directly.
+tagged() {
+	git -C "$hooked" -c advice.nestedTag=false tag -f "$@" >/dev/null
+}
+push_tag() {
+	push "$(git -C "$hooked" rev-parse "refs/tags/$1")"
+}
+blob=$(secret | git -C "$hooked" hash-object -w --stdin)
+tree=$(printf '100644 blob %s\tleak\n' "$blob" | git -C "$hooked" mktree)
+tagged -a -m "$(secret)" message
+refused "pushing a tag with a secret in its message" push_tag message
+tagged -a -m "clean" nested message
+refused "pushing a tag of that tag" push_tag nested
+tagged blob-tag "$blob"
+refused "pushing a tag on a file with a secret" push_tag blob-tag
+tagged -a -m clean tree-tag "$tree"
+refused "pushing a tag on a tree with a secret" push_tag tree-tag
+# gitleaks skips a file whose first bytes name a binary format.
+tagged pdf-tag "$({ echo %PDF-1.4; secret; } | git -C "$hooked" hash-object -w --stdin)"
+refused "pushing a tag on a file that starts like a PDF" push_tag pdf-tag
+clean_blob=$(echo clean | git -C "$hooked" hash-object -w --stdin)
+dir=$(printf '100644 blob %s\tinside\n' "$clean_blob" | git -C "$hooked" mktree)
+tagged name-tag "$(printf '040000 tree %s\t%s\n' "$dir" "$(secret)" | git -C "$hooked" mktree)"
+refused "pushing a tag on a tree with a secret for a name" push_tag name-tag
+tagged -a -m "clean" clean
+push_tag clean >/dev/null 2>&1
+tagged -a -m clean clean-blob "$(echo clean | git -C "$hooked" hash-object -w --stdin)"
+push_tag clean-blob >/dev/null 2>&1
+if [ -n "$(find "$hooked/.git" -maxdepth 1 -name 'gitleaks-tags.*')" ]; then
+	echo "the tag scan left its copies behind" >&2
+	exit 1
+fi
+echo "ok: a clean tag passes"
