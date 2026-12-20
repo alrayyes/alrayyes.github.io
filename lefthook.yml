@@ -51,6 +51,8 @@ pre-push:
       glob:
         - "lefthook.yml"
         - "scripts/hooks.test.ts"
+        - "scripts/workflows.test.ts"
+        - ".github/workflows/**"
         - "src/**"
         - "public/**"
         - "tests/**"

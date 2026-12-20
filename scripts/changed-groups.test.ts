@@ -54,6 +54,8 @@ describe("changed-groups.sh", () => {
     "scripts/storybook-screenshots.ts",
     "scripts/storybook-smoke.ts",
     "scripts/hooks.test.ts",
+    "scripts/workflows.test.ts",
+    ".github/workflows/dependabot-auto-merge.yml",
     "lefthook.yml",
   ])("%s changes the site, the files lint, test and build read", (file) => {
     expect(groups(file).site).toBe("true");
