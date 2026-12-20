@@ -81,7 +81,7 @@ hook_run() {
 	sed -n "s|^ *run: \./\(scripts/$1 .*\)|$root/\1|p" "$root/lefthook.yml"
 }
 pre_commit=$(hook_run gitleaks.sh)
-pre_push=$(hook_run gitleaks-pre-push.sh | sed 's/{1}/origin/')
+pre_push=$(hook_run gitleaks-pre-push.sh | sed 's/{1} {files}/origin/')
 if [ -z "$pre_commit" ] || [ -z "$pre_push" ]; then
 	echo "lefthook.yml: a gitleaks job is missing" >&2
 	exit 1

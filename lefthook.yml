@@ -180,8 +180,13 @@ pre-push:
 
     # The commits about to leave, read from the refs git hands the hook.
     - name: gitleaks
-      run: ./scripts/gitleaks-pre-push.sh {1}
+      run: ./scripts/gitleaks-pre-push.sh {1} {files}
       use_stdin: true
+      # lefthook skips a pre-push job when HEAD changes no file against its
+      # upstream, so a tag or a commit pushed by its hash went unscanned. It
+      # skips that check for a job whose {files} isn't empty. The script ignores
+      # that argument.
+      files: echo lefthook.yml
 
     - name: sort-package-json
       run: bun run sort-package-json:check

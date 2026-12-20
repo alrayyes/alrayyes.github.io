@@ -32,7 +32,15 @@ test.each([
       run: "./scripts/gitleaks.sh git --pre-commit --staged --redact --verbose --no-banner .",
     },
   ],
-  ["pre-push", { name: "gitleaks", run: "./scripts/gitleaks-pre-push.sh {1}", use_stdin: true }],
+  [
+    "pre-push",
+    {
+      name: "gitleaks",
+      run: "./scripts/gitleaks-pre-push.sh {1} {files}",
+      use_stdin: true,
+      files: "echo lefthook.yml",
+    },
+  ],
 ])("%s always runs the secret scan", (hook, expected) => {
   const hooks = Bun.YAML.parse(read("lefthook.yml")) as Record<
     string,
