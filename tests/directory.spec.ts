@@ -597,9 +597,25 @@ test.describe("without JavaScript", () => {
   });
 });
 
-test("/reports/ points to the front page", async ({ page }) => {
+test("an old /reports/ URL lands on the front page", async ({ page }) => {
   await page.goto("/reports/");
-  await expect(page.getByRole("link", { name: "front page" })).toHaveAttribute("href", "/");
+  await expect(page).toHaveURL(/:\d+\/$/);
+});
+
+test("every report page in the sitemap, redirects aside, is linked from the front page", async ({
+  page,
+  request,
+}) => {
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  const listed = [...sitemap.matchAll(/<loc>https:\/\/apis\.ryankes\.eu(\/reports\/[^<]*)</g)]
+    .map((match) => match[1] as string)
+    .filter((path) => /\/(tests|lighthouse)\/$/.test(path));
+  expect(listed.length).toBeGreaterThan(0);
+  await page.goto("/");
+  const linked = await page
+    .locator("a[href^='/reports/']")
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  expect(listed.filter((path) => !linked.includes(path))).toEqual([]);
 });
 
 for (const scheme of ["light", "dark"] as const) {

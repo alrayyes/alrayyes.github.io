@@ -15,7 +15,9 @@ import { cellColour, pageLink, scoreBadge } from "../../../lib/reportClasses";
 import { bandLabel, scoreBand } from "../../../lib/reportDirectory";
 import type { RepoSection } from "../../../lib/reportsIndex";
 import { reportSections } from "../../../lib/reportsIndex";
-// One page per repo that publishes Lighthouse, at /reports/<repo>/lighthouse/. The server
+// One page per repo that publishes Lighthouse for more than one page, at
+// /reports/<repo>/lighthouse/. A repo with one audited page has no table to
+// show, so the front page links its report directly. The server
 // renders the links the catalogue holds, which is all a visitor without
 // JavaScript gets. The script then reads the repo's own directory from the same
 // origin and replaces those links with rows that say what each report found.
@@ -24,7 +26,11 @@ export function getStaticPaths() {
   // getStaticPaths runs outside this file's scope, so it can only use what it imports.
   const pages = Object.keys(import.meta.glob("/src/pages/**/*.astro"));
   return reportSections({ pages, apis, others: otherRepos, junit: junitFiles })
-    .filter((section) => filesOf(section, "Lighthouse").length > 0)
+    .filter(
+      (section) =>
+        filesOf(section, "Lighthouse").length > 0 &&
+        lighthousePagesByRepo[section.name]?.length !== 1,
+    )
     .map((section) => ({
       params: { repo: section.name },
       props: { section },

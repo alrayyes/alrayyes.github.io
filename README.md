@@ -231,32 +231,32 @@ the copy in git is a seed. Run it by hand with
 
 ## Reports
 
-[apis.ryankes.eu/reports](https://apis.ryankes.eu/reports/) lists every repo's
-published reports, one section per repo with a link to each file and its
-format, and a filter to find a repo by name. The page is built from this site's
-own reports and the two data files, so adding a repo's `reports` entry
-updates it with the next deploy.
+The [front page](https://apis.ryankes.eu/) lists every repo's published
+reports. There is no separate overview: `/reports/` redirects there, and
+`/reports/<repo>/` redirects to the repo's row.
 
-Each repo has a page for its Lighthouse reports, at `/reports/<repo>/lighthouse/`,
-and one for its test results, at `/reports/<repo>/tests/`, and only for a report
-it publishes. `/reports/<repo>/` redirects to the repo's row on the front
-page. A Lighthouse page is a table when the build holds the repo's scores
+A repo gets a page at `/reports/<repo>/lighthouse/` when it publishes
+Lighthouse reports for more than one audited page, and one at
+`/reports/<repo>/tests/` when it publishes several JUnit files and no HTML
+test report of its own. Otherwise its row links the report directly.
+
+A Lighthouse page is a table when the build holds the repo's scores
 (`src/data/lighthouse-pages.json`): an average row first, then one row per
 page, the lowest first, each score with a band word (Good, Needs improvement or
 Poor) and a link to the page's HTML report, with the JSON files in a collapsed
 Raw files list. A repo with no stored scores, and a test page, open the repo's
 directory in the browser and read the file names from the index page its
 pipeline wrote there (GitHub Pages can't list a directory). A test page shows
-one row per test file with its tests, failures, errors, skipped and time.
-Where a directory has no index page, or JavaScript is off, it shows the links
-the catalogue holds; a folder of test results with no index still reads the `.xml`
+one row per test file with its tests, failures, errors, skipped and time. Where
+a directory has no index page, or JavaScript is off, it shows the links the
+catalogue holds; a folder of test results with no index still reads the `.xml`
 files the catalogue names. It does the same when the first Lighthouse report it
 would link returns 404, with a note that the list is out of date: GitHub Pages
 lets a cache keep the index and manifest for ten minutes, and a deploy renames
 the report files, so a list read just after one can name files that are gone.
 
 Every deploy also publishes this repo's own test and coverage reports under
-that path:
+`/reports/`:
 
 - `tests/`: the JUnit XML of the unit and end-to-end runs, and Playwright's
   HTML report.
