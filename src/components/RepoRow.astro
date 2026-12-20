@@ -38,7 +38,7 @@ const categoryName = CATEGORY_LABELS[key]?.name ?? key;
 // must be at least as tall as the row, or axe and Lighthouse see its links
 // overlap the next row's (target-size). Rows wrap most on a phone, hence 24rem
 // below 48rem, and tests/target-size.spec.ts checks the widths that matter.
-// The OpenAPI and catalogue links are quiet text links, min-h-8 (32px), over
+// The OpenAPI, catalogue and live-site links are quiet text links, min-h-8 (32px), over
 // WCAG 2.5.8's 24px minimum. The buttons and pills are min-h-9 (36px).
 // biome-ignore lint/correctness/noUnusedVariables: used in the template below the frontmatter fence, which Biome does not parse for .astro files
 const quiet =
@@ -88,7 +88,7 @@ const slot = "hidden @3xl:block";
           {licenceLabel(row.license)}
         </span>
       </h3>
-      {(row.spec || row.storybook) && (
+      {(row.spec || row.storybook || row.site) && (
         <p class="flex flex-wrap gap-x-4 text-sm">
           {row.spec && (
             <a href={row.spec} class={quiet}>
@@ -100,6 +100,12 @@ const slot = "hidden @3xl:block";
             <a href={row.storybook} class={quiet}>
               <BrandIcon name="braces" class="size-3.5" />
               Component catalogue<span class="sr-only"> for {row.name}</span>
+            </a>
+          )}
+          {row.site && (
+            <a href={row.site} class={quiet}>
+              <BrandIcon name="open" class="size-3.5" />
+              Live site<span class="sr-only"> for {row.name}</span>
             </a>
           )}
         </p>

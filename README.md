@@ -45,7 +45,8 @@ README, in README order: each has a `kind` (`ci`, `coverage`, `release`,
 `ci`, which is how the CI status knows which workflows to look up (see CI status
 below). `license` is the SPDX id, or `Unlicensed`, and the licence filter lists
 each value found in the data. Copy both from the README when you add an entry,
-and leave `badges` empty when the README has none.
+and leave `badges` empty when the README has none. Skip a badge that only links
+to the address in `site`, since the row already has a "Live site" link.
 
 An API or SDK entry can also carry `reports`: links to the Lighthouse,
 test-result and coverage reports (`lighthouse`, `tests`, `coverage`,
@@ -58,7 +59,9 @@ and a repo's `language` are kept in the data; no page shows them now.
 A repo that isn't an API, such as a scaffold, a Docker image or an action, goes
 in `src/data/repos.json`, validated by `src/data/repos.schema.json`, in the same
 `reports` shape. Leave `reports` empty when the repo publishes none: it still
-gets a row with its badges and licence, but no report page. This site has an
+gets a row with its badges and licence, but no report page. Give an entry a
+`site` (its `https` address) when the project has a public site or demo, and its
+row gets a "Live site" link. This site has an
 entry there too, with empty `reports`, so its row gets badges and a licence like
 any other; its report links come from the build. The list and its sort, filters
 and kind chips are built from both files by `src/lib/repoDirectory.ts`.
