@@ -18,6 +18,8 @@ export interface OtherRepo {
   docs?: string;
   // The repo's component catalogue under /storybook/, if it publishes one.
   storybook?: string;
+  // The project's own public site or demo, linked from its row.
+  site?: string;
   reports: Reports;
   license: string;
   badges: Badge[];

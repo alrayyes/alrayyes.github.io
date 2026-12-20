@@ -166,6 +166,21 @@ test("this site's and forge-dashboard's rows link their component catalogue, no 
   await expect(page.getByRole("link", { name: /^Component catalogue/ })).toHaveCount(2);
 });
 
+test("a repo with a public site links it from its row, no other row does", async ({ page }) => {
+  await page.goto("/");
+  for (const [name, href] of [
+    ["tempus-fugit", "https://tempus-fugit.ryankes.eu/"],
+    ["washy-washy-web", "https://washy-washy.ryankes.eu/"],
+    ["movie-planner-web", "https://movie-planner.ryankes.eu/"],
+    ["wiki", "https://wiki.ryankes.eu/"],
+  ] as const) {
+    await expect(
+      row(page, name).getByRole("link", { name: `Live site for ${name}`, exact: true }),
+    ).toHaveAttribute("href", href);
+  }
+  await expect(page.getByRole("link", { name: /^Live site/ })).toHaveCount(4);
+});
+
 test("the filter narrows the repos, announces the count, and says when nothing matches", async ({
   page,
 }) => {

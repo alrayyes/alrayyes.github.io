@@ -60,6 +60,12 @@
           "description": "The repo's component catalogue, a path under /storybook/ on this site.",
           "$ref": "apis.schema.json#/$defs/storybook"
         },
+        "site": {
+          "description": "The project's own public site or demo, linked from its row.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
         "reports": {
           "$ref": "apis.schema.json#/$defs/reports"
         },

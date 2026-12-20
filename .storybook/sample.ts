@@ -71,6 +71,7 @@ export const sdkGo = row({
 
 export const apiPassing = row({
   spec: `${base}/openapi.yaml`,
+  site: "https://example.ryankes.eu/",
   docs: `${base}/docs/`,
   lighthouse: "/reports/example-api/lighthouse/",
   testsHref: `${base}/reports/tests/index.html`,

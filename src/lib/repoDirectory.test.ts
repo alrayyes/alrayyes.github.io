@@ -257,6 +257,20 @@ describe("directoryRows", () => {
     expect(byName("scaffold-go-api")?.storybook).toBeUndefined();
   });
 
+  test("carries a repo's public site only when its entry names one", () => {
+    const sited = flatten(
+      directoryRows({
+        pages: [],
+        apis: [],
+        others: [{ ...others[0]!, site: "https://scaffold.example.test/" }, others[1]!],
+      }),
+    );
+    expect(sited.find((r) => r.name === "scaffold-go-api")?.site).toBe(
+      "https://scaffold.example.test/",
+    );
+    expect(sited.find((r) => r.name === "bun-with-git")?.site).toBeUndefined();
+  });
+
   test("links this site's own Lighthouse page and its Playwright report", () => {
     expect(byName("alrayyes.github.io")).toMatchObject({
       lighthouse: "/reports/alrayyes.github.io/lighthouse/",

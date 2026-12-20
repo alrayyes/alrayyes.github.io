@@ -112,6 +112,11 @@ test("the schema accepts a docs link on a repo and rejects one that isn't https"
   expect(validate({ groups: [], repos: [repo({ docs: "http://example.test/docs" })] })).toBe(false);
 });
 
+test("the schema accepts a site link on a repo and rejects one that isn't https", () => {
+  expect(validate({ groups: [], repos: [repo({ site: "https://example.test/" })] })).toBe(true);
+  expect(validate({ groups: [], repos: [repo({ site: "http://example.test/" })] })).toBe(false);
+});
+
 // The Docs button opens the generated pages at /docs/<repo>/ (docs.json), so
 // a repo's entry only carries a docs link for an API reference elsewhere.
 test("no repo links its README as docs", () => {

@@ -34,6 +34,8 @@ export interface DirectoryRow {
   docs?: string;
   // The repo's component catalogue, a path under /storybook/.
   storybook?: string;
+  // The project's own public site or demo.
+  site?: string;
   lighthouse?: string;
   // Where the Tests pill goes: the runner's HTML report, or the per-suite page.
   testsHref?: string;
@@ -70,6 +72,7 @@ interface Known {
   spec?: string;
   docs?: string;
   storybook?: string;
+  site?: string;
   badges: Badge[];
   license: string;
   group?: string;
@@ -82,6 +85,7 @@ function knownAbout(apis: Api[], others: OtherRepo[]): Map<string, Known> {
     known.set(repoName(other.repo), {
       docs: other.docs,
       storybook: other.storybook,
+      site: other.site,
       badges: other.badges,
       license: other.license,
       group: other.group,

@@ -406,6 +406,7 @@
       "name": "tempus-fugit",
       "kind": "Site",
       "repo": "https://github.com/alrayyes/tempus-fugit",
+      "site": "https://tempus-fugit.ryankes.eu/",
       "language": "Shell",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/tempus-fugit/reports/lighthouse/index/report.html",
@@ -485,6 +486,7 @@
       "name": "washy-washy-web",
       "kind": "Site",
       "repo": "https://github.com/alrayyes/washy-washy-web",
+      "site": "https://washy-washy.ryankes.eu/",
       "language": "TypeScript",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/washy-washy-web/reports/lighthouse/",
@@ -521,12 +523,6 @@
           "label": "License: GPL-3.0-or-later",
           "image": "https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg",
           "href": "https://github.com/alrayyes/washy-washy-web/blob/HEAD/LICENSE"
-        },
-        {
-          "kind": "other",
-          "label": "Live site",
-          "image": "https://img.shields.io/badge/live-washy--washy.ryankes.eu-0891b2",
-          "href": "https://washy-washy.ryankes.eu/"
         }
       ],
       "license": "GPL-3.0-or-later",
@@ -1055,6 +1051,7 @@
       "name": "movie-planner-web",
       "kind": "Site",
       "repo": "https://github.com/alrayyes/movie-planner-web",
+      "site": "https://movie-planner.ryankes.eu/",
       "language": "TypeScript",
       "reports": {
         "lighthouse": "https://apis.ryankes.eu/movie-planner-web/reports/lighthouse/",
@@ -1317,6 +1314,7 @@
       "name": "wiki",
       "kind": "Site",
       "repo": "https://github.com/alrayyes/wiki",
+      "site": "https://wiki.ryankes.eu/",
       "language": "TypeScript",
       "reports": {},
       "badges": [],
