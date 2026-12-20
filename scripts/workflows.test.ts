@@ -12,8 +12,9 @@ function workflow(name: string) {
 // github.actor is whoever triggered the run, which another actor can arrange.
 // The author and the head repository belong to the pull request itself.
 test("dependabot auto-merge is gated on the pull request's author and head repository", () => {
-  const condition = workflow("dependabot-auto-merge").jobs["auto-merge"]?.if;
-  expect(condition).toContain("github.event.pull_request.user.login == 'dependabot[bot]'");
-  expect(condition).toContain("github.event.pull_request.head.repo.full_name == github.repository");
-  expect(condition).not.toContain("github.actor");
+  // The whole condition: a substring check would pass `||` for `&&`.
+  expect(workflow("dependabot-auto-merge").jobs["auto-merge"]?.if).toBe(
+    "github.event.pull_request.user.login == 'dependabot[bot]' && " +
+      "github.event.pull_request.head.repo.full_name == github.repository",
+  );
 });
