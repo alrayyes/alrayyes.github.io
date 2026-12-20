@@ -42,13 +42,15 @@ commit-msg:
       run: bunx commitlint --edit {1}
 
 # The globs below mirror scripts/changed-groups.sh, so the hook skips what the
-# pipeline skips: a docs-only push doesn't run Playwright locally either.
+# pipeline skips. The browser suite isn't here: CI runs it.
 pre-push:
   parallel: true
   jobs:
     - name: unit
       run: bun run test:unit
       glob:
+        - "lefthook.yml"
+        - "scripts/hooks.test.ts"
         - "src/**"
         - "public/**"
         - "tests/**"
@@ -79,28 +81,6 @@ pre-push:
         - "astro.config.mjs"
         - "package.json"
         - "bun.lock"
-
-    - name: e2e
-      run: bun run test:e2e
-      glob:
-        - "src/**"
-        - "public/**"
-        - "tests/**"
-        - "scripts/changed-groups.*"
-        - "scripts/ci-gates.test.ts"
-        - ".storybook/**"
-        - "scripts/*storybook*"
-        - "scripts/render-stories.*"
-        - "scripts/story-exports.*"
-        - "astro.config.mjs"
-        - "tsconfig.json"
-        - "package.json"
-        - "bun.lock"
-        - "biome.json"
-        - ".oxlintrc.json"
-        - "playwright.config.ts"
-        - "CHANGELOG.md"
-        - "LICENSE"
 
     - name: check
       run: bun run check

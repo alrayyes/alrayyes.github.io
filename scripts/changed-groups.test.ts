@@ -53,6 +53,8 @@ describe("changed-groups.sh", () => {
     "scripts/story-exports.test.ts",
     "scripts/storybook-screenshots.ts",
     "scripts/storybook-smoke.ts",
+    "scripts/hooks.test.ts",
+    "lefthook.yml",
   ])("%s changes the site, the files lint, test and build read", (file) => {
     expect(groups(file).site).toBe("true");
   });

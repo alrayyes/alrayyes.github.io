@@ -1,6 +1,6 @@
-# The gate. Every command in here has a twin in lefthook.yml, so a green
-# pre-commit means a green pipeline and neither can drift into being the only
-# place a rule is enforced.
+# The gate. The fast checks here have a twin in lefthook.yml, so they can't
+# drift into being enforced in one place only. The browser suite, Lighthouse,
+# audit and semgrep are CI-only: green hooks don't promise a green pipeline.
 name: ci
 
 on:
