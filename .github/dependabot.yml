@@ -83,7 +83,7 @@ updates:
   # The stub Dockerfile that pins Vale for scripts/vale.sh. ci: because it
   # changes the pipeline, not what ships.
   - package-ecosystem: docker
-    directory: /.github/vale
+    directory: /docker/vale
     schedule:
       interval: weekly
       day: monday
@@ -108,7 +108,7 @@ updates:
   # because Dependabot reads Dockerfiles and not a script. ci: because it
   # changes the pipeline, not what ships.
   - package-ecosystem: docker
-    directory: /.github/ltex
+    directory: /docker/ltex
     schedule:
       interval: weekly
     cooldown:

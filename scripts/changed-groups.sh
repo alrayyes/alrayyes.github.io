@@ -29,7 +29,7 @@ while IFS= read -r file; do
       .github/workflows/* | .github/dependabot.yml | \
       src/* | public/* | tests/* | astro.config.mjs | tsconfig.json | package.json | bun.lock | \
       biome.json | .oxlintrc.json | playwright.config.ts | CHANGELOG.md | LICENSE | \
-      scripts/gitleaks*.sh | docker/gitleaks/*)
+      scripts/gitleaks*.sh | docker/*)
       site=true
       ;;
   esac
@@ -42,7 +42,7 @@ while IFS= read -r file; do
   # semgrep scans the whole checkout; the site, the scripts and the pipeline
   # are the code in it.
   case "$file" in
-    src/* | public/* | tests/* | scripts/* | .github/* | astro.config.mjs | playwright.config.ts)
+    src/* | public/* | tests/* | scripts/* | .github/* | docker/* | astro.config.mjs | playwright.config.ts)
       security=true
       ;;
   esac
