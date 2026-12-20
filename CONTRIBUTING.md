@@ -26,6 +26,9 @@ bun install
 An uninstalled hook silently does nothing, which is worse than not having
 one, so the `prepare` script runs `lefthook install` for you.
 
+The hooks run lint, types and unit tests. CI runs the browser suite, so run
+`bun run test:e2e` yourself when you want its answer before pushing.
+
 ## Everyday commands
 
 See [README.md](README.md#everyday-commands).
