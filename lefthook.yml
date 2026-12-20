@@ -1,6 +1,10 @@
 # The same commands CI runs, so the two cannot drift. The hook catches it
 # early; CI is the gate that cannot be skipped.
 
+# Quiet when everything passes.
+output:
+  - failure
+
 pre-commit:
   jobs:
     - name: biome
