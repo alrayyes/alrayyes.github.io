@@ -8,13 +8,17 @@ for whoever runs it.
 - **[bun](https://bun.sh) 1.3 or newer.** Runtime, test runner, package
   manager for the linter, and the [lefthook](https://lefthook.dev) that
   runs the git hooks.
-- **[Docker](https://docs.docker.com/get-docker/).** The hooks run both prose
-  checkers in containers, so a commit or push that touches Markdown fails
-  without it. [Vale](https://vale.sh) runs from
+- **[Docker](https://docs.docker.com/get-docker/).** Every commit and push
+  scans for secrets with [`gitleaks`](https://gitleaks.io), so both fail without
+  it. A commit scans what's staged. A push scans the commits it sends that its
+  remote doesn't have.
+  `scripts/gitleaks.sh` runs the image pinned in `docker/gitleaks/Dockerfile`,
+  as CI does. The hooks run both prose checkers in containers too.
+  [Vale](https://vale.sh) runs from
   [an image](https://github.com/alrayyes/vale) that carries both style packages,
   pinned in `.github/vale/Dockerfile`. `ltex-cli-plus` runs from the image
   pinned in `.github/ltex/Dockerfile`, or straight from your `PATH` if you have
-  it. Dependabot watches both pins.
+  it. Dependabot watches all three pins.
 
 One command installs the linter, the git hooks, and their dependencies:
 

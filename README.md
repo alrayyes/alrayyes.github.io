@@ -79,8 +79,8 @@ undeclared id, or a group with no members, fails `bun run test:unit`.
 - **[bun](https://bun.sh) 1.3 or newer.** It's the package manager, the
   runner for every script below, and the [lefthook](https://lefthook.dev)
   that runs the git hooks.
-- **[Docker](https://docs.docker.com/get-docker/).** The prose checks, Vale and
-  `ltex-cli-plus`, run in containers.
+- **[Docker](https://docs.docker.com/get-docker/).** The secret scan and the
+  prose checks, Vale and `ltex-cli-plus`, run in containers.
 
 ## Everyday commands
 

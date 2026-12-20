@@ -67,8 +67,88 @@ if [ "$status" -ne 3 ]; then
 	echo "fail-on-git-error.sh: the scan's own exit code was lost" >&2
 	exit 1
 fi
-if ! grep -Eq 'fail-on-git-error.sh (docker run|gitleaks git)' "$(dirname "$0")/../.github/workflows/gitleaks.yml"; then
-	echo ".github/workflows/gitleaks.yml: the scan doesn't run through fail-on-git-error.sh" >&2
+if ! grep -q 'fail-on-git-error.sh" docker run' "$(dirname "$0")/gitleaks.sh" ||
+	! grep -q './scripts/gitleaks.sh git ' "$(dirname "$0")/../.github/workflows/gitleaks.yml"; then
+	echo "the secret scan doesn't run through gitleaks.sh and fail-on-git-error.sh" >&2
 	exit 1
 fi
 echo "ok: the secret scan fails when git does"
+
+# The hooks' own commands, taken from lefthook.yml and run by git, against a
+# secret made here so none is committed.
+root=$(cd "$(dirname "$0")/.." && pwd -P)
+hook_run() {
+	sed -n "s|^ *run: \./\(scripts/$1 .*\)|$root/\1|p" "$root/lefthook.yml"
+}
+pre_commit=$(hook_run gitleaks.sh)
+pre_push=$(hook_run gitleaks-pre-push.sh | sed 's/{1} {files}/origin/')
+if [ -z "$pre_commit" ] || [ -z "$pre_push" ]; then
+	echo "lefthook.yml: a gitleaks job is missing" >&2
+	exit 1
+fi
+secret() {
+	printf 'token = "%s%s"\n' ghp_ Z3kP9qLmX2vB7nR4tY8wC1dF6gH0jS5aUeIo
+}
+# The command must fail, and for the finding: redacted, not for a broken scan.
+refused() {
+	what=$1
+	shift
+	if out=$("$@" 2>&1); then
+		echo "$what passed" >&2
+		exit 1
+	fi
+	if ! echo "$out" | grep -q REDACTED || echo "$out" | grep -q Z3kP9qLm; then
+		echo "$what: the finding isn't redacted, or the scan failed for another reason:" >&2
+		echo "$out" >&2
+		exit 1
+	fi
+	echo "ok: $what fails, redacted"
+}
+
+hooked=$repo/hooked
+git init -q -b main "$hooked"
+echo clean >"$hooked/tracked"
+git -C "$hooked" add tracked
+git -C "$hooked" commit -q -m base
+printf '#!/bin/sh\n%s\n' "$pre_commit" >"$hooked/.git/hooks/pre-commit"
+chmod +x "$hooked/.git/hooks/pre-commit"
+git -C "$hooked" worktree add -q "$repo/linked"
+ln -s "$hooked" "$repo/link"
+
+echo more >>"$repo/linked/tracked"
+git -C "$repo/linked" commit -q -a -m "a clean commit passes" >/dev/null 2>&1
+secret >"$repo/linked/new"
+git -C "$repo/linked" add new
+refused "a staged secret in a linked worktree" git -C "$repo/linked" commit -q -m x
+
+# git hands a partial commit its own index, named by the path it was reached by.
+secret >>"$hooked/tracked"
+# shellcheck disable=SC2016 # the inner shell expands $1
+refused "a partial commit through a symlink" sh -c 'cd "$1" && git commit -q -m x tracked' _ "$repo/link"
+
+cp "$hooked/.git/index" "$repo/index"
+GIT_INDEX_FILE=$repo/index git -C "$hooked" add tracked
+refused "a secret staged in an index outside the tree" \
+	env GIT_INDEX_FILE="$repo/index" git -C "$hooked" commit -q -m x
+if (cd "$hooked" && GIT_INDEX_FILE=$repo/no-index "$root/scripts/gitleaks.sh" git --pre-commit --staged . >/dev/null 2>&1); then
+	echo "a scan of an index that isn't there passed" >&2
+	exit 1
+fi
+echo "ok: a scan of a missing index fails"
+
+# A commit pushed by its hash is on no branch, tag or HEAD, and one another
+# remote already has is still new to this one.
+git -C "$hooked" reset -q --hard
+secret >"$hooked/new"
+git -C "$hooked" add new
+git -C "$hooked" commit -q --no-verify -m secret
+sha=$(git -C "$hooked" rev-parse HEAD)
+git -C "$hooked" reset -q --hard HEAD^
+git -C "$hooked" update-ref refs/remotes/private/main "$sha"
+push() {
+	(cd "$hooked" && echo "x $1 refs/heads/x 0000000000000000000000000000000000000000" | sh -c "$pre_push")
+}
+refused "pushing a commit with a secret" push "$sha"
+push "$(git -C "$hooked" rev-parse HEAD)" >/dev/null 2>&1
+push 0000000000000000000000000000000000000000 >/dev/null 2>&1
+echo "ok: a clean push and a deletion pass"
