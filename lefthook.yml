@@ -156,7 +156,7 @@ pre-push:
     - name: prettier
       run: bun run format:check
       glob:
-        - "**/*.{md,yml,yaml,astro}"
+        - "*.{md,yml,yaml,astro}"
         - ".prettierrc.json"
         - ".prettierignore"
         - ".markdownlint-cli2.yaml"
@@ -164,7 +164,7 @@ pre-push:
     - name: markdownlint
       run: bun run lint:md
       glob:
-        - "**/*.{md,yml,yaml,astro}"
+        - "*.{md,yml,yaml,astro}"
         - ".prettierrc.json"
         - ".prettierignore"
         - ".markdownlint-cli2.yaml"
@@ -179,8 +179,8 @@ pre-push:
 
     - name: vale
       run: bun run lint:prose
-      glob: "**/*.md"
+      glob: "*.md"
 
     - name: mechanics
       run: bun run lint:mechanics
-      glob: "**/*.md"
+      glob: "*.md"
