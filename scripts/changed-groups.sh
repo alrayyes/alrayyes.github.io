@@ -23,11 +23,10 @@ while IFS= read -r file; do
   # test job is what runs that test. So do the scripts the test job runs to
   # assemble the published reports.
   case "$file" in
-    scripts/changed-groups.* | scripts/ci-gates.test.ts | scripts/assemble-reports.* | scripts/lighthouse.* | scripts/lighthouse-shard.* | \
+    scripts/changed-groups.* | scripts/*.test.ts | scripts/assemble-reports.* | scripts/lighthouse.* | scripts/lighthouse-shard.* | \
       scripts/assemble-storybook.* | scripts/render-stories.* | scripts/story-exports.* | \
-      scripts/storybook-* | .storybook/* | scripts/hooks.test.ts | lefthook.yml | \
-      scripts/workflows.test.ts | .github/workflows/* | \
-      scripts/dependabot.test.ts | .github/dependabot.yml | \
+      scripts/storybook-* | .storybook/* | lefthook.yml | \
+      .github/workflows/* | .github/dependabot.yml | \
       src/* | public/* | tests/* | astro.config.mjs | tsconfig.json | package.json | bun.lock | \
       biome.json | .oxlintrc.json | playwright.config.ts | CHANGELOG.md | LICENSE)
       site=true
