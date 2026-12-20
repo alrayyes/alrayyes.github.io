@@ -16,6 +16,9 @@ ignores:
   - "openspec/specs/**"
   # Other repos' READMEs and docs, pulled by scripts/docs-pull.ts.
   - "src/content/docs/**"
+  # Vale's own styles, supplied by its image and ignored by git.
+  - "styles/Google/**"
+  - "styles/proselint/**"
 
 config:
   # markdownlint/style/prettier drops MD013 because Prettier reflows prose on
