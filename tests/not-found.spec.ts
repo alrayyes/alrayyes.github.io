@@ -10,10 +10,8 @@ test("a path that doesn't exist answers 404 with a way back", async ({ page }) =
     "href",
     "/",
   );
-  await expect(main.getByRole("link", { name: "Browse the reports" })).toHaveAttribute(
-    "href",
-    "/reports/",
-  );
+  // /reports/ only points back here, so it isn't offered as a second way out.
+  await expect(main.locator('a[href="/reports/"]')).toHaveCount(0);
 });
 
 test("the 404 page has no axe violations in either theme or at 375px", async ({ page }) => {
