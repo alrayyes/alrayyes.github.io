@@ -10,8 +10,8 @@ for whoever runs it.
   runs the git hooks.
 - **[Docker](https://docs.docker.com/get-docker/).** Every commit and push
   scans for secrets with [`gitleaks`](https://gitleaks.io), so both fail without
-  it. A commit scans what's staged, and each staged file whole, so a diff setting
-  can't hide one. A push scans the commits it sends that its
+  it. A commit scans what's staged, whatever the diff settings say about a
+  file. A push scans the commits it sends that its
   remote doesn't have, and the message of each annotated tag and any file or tree
   a tag points at directly, a tree's file names included. CI reads commits only.
   `scripts/gitleaks.sh` runs the image pinned in `docker/gitleaks/Dockerfile`,

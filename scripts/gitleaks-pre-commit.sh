@@ -1,27 +1,19 @@
 #!/usr/bin/env sh
-# Scans what's staged: the diff, then each staged file whole. git prints no
+# Scans what's staged, as a throwaway commit on top of HEAD. git prints no
 # content for a file marked -diff or holding a NUL byte, and converted text for
-# one with a textconv driver, and gitleaks takes no diff options here.
+# one with a textconv driver, and `gitleaks git --staged` takes no diff options.
 set -eu
 
-scripts=$(dirname "$0")
-"$scripts/gitleaks.sh" git --pre-commit --staged --redact --verbose --no-banner .
+# A replace ref makes git read one object in place of another, while the commit
+# keeps the original.
+export GIT_NO_REPLACE_OBJECTS=1
+# commit-tree asks for an identity, and nobody sees this commit.
+export GIT_AUTHOR_NAME=scan GIT_AUTHOR_EMAIL=scan@localhost
+export GIT_COMMITTER_NAME=scan GIT_COMMITTER_EMAIL=scan@localhost
 
-copies=$(mktemp -d "$(cd "$(git rev-parse --git-common-dir)" && pwd -P)/gitleaks-staged.XXXXXX")
-trap 'rm -rf "$copies"' EXIT
+tree=$(git write-tree)
+parent=$(git rev-parse --verify --quiet HEAD) || parent=""
+commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m staged)
 
-# Lines of ":<mode> <mode> <sha> <sha> <status><tab><path>", deletions left out.
-staged=$(git diff --cached --raw --no-abbrev --no-renames --diff-filter=d)
-printf '%s\n' "$staged" | while read -r _ mode _ sha _ path; do
-	# A submodule's entry is a commit of another repository.
-	case "$mode" in "" | 160000) continue ;; esac
-	mkdir -p "$copies/$(dirname "$path")"
-	# The blank line stops gitleaks skipping a file whose first bytes name a
-	# binary format.
-	{
-		echo
-		git cat-file blob "$sha"
-	} >"$copies/$path"
-done
-
-"$scripts/gitleaks-dir.sh" "$copies"
+exec "$(dirname "$0")/gitleaks.sh" git --redact --verbose --no-banner \
+	--log-opts="-1 $commit --text --no-textconv" .

@@ -61,7 +61,12 @@ while read -r _ sha _; do
 done
 
 if [ -n "$tags" ]; then
-	"$scripts/gitleaks-dir.sh" "$tags"
+	config="$(git rev-parse --show-toplevel)/.gitleaks.toml"
+	set -- dir --redact --verbose --no-banner
+	if [ -f "$config" ]; then
+		set -- "$@" --config "$config"
+	fi
+	"$scripts/gitleaks.sh" "$@" "$tags"
 fi
 
 if [ -z "$shas" ]; then

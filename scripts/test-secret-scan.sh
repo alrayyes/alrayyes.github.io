@@ -230,6 +230,38 @@ for how in '-diff' nul 'diff=hide'; do
 	git -C "$hooked" reset -q --hard "$base"
 	rm -f "$hooked/.git/info/attributes"
 done
+# A file's name can't steer the scan: two that differ by a trailing space, and
+# one in a directory named " ..".
+echo 'hidden -diff' >"$hooked/.git/info/attributes"
+secret >"$hooked/hidden"
+echo clean >"$hooked/hidden "
+git -C "$hooked" add hidden "hidden "
+refused "committing a secret beside a name that differs by a space" git -C "$hooked" commit -q -m x
+git -C "$hooked" reset -q --hard "$base"
+rm -f "$hooked/.git/info/attributes"
+cp "$hooked/.git/config" "$repo/config.before"
+mkdir "$hooked/ .."
+echo clean >"$hooked/ ../config"
+git -C "$hooked" add " .."
+git -C "$hooked" commit -q -m "odd name" >/dev/null 2>&1
+if ! cmp -s "$repo/config.before" "$hooked/.git/config"; then
+	echo "a staged file's name overwrote .git/config" >&2
+	exit 1
+fi
+git -C "$hooked" reset -q --hard "$base"
+echo "ok: a staged file's name can't steer the scan"
+
+# A replace ref can't swap a clean blob in for the staged one.
+echo 'hidden -diff' >"$hooked/.git/info/attributes"
+secret >"$hooked/hidden"
+git -C "$hooked" add hidden
+clean=$(echo clean | git -C "$hooked" hash-object -w --stdin)
+git -C "$hooked" replace "$(git -C "$hooked" rev-parse :hidden)" "$clean"
+refused "committing a blob a replace ref hides" git -C "$hooked" commit -q -m x
+git -C "$hooked" replace -d "$(git -C "$hooked" rev-parse :hidden)" >/dev/null
+git -C "$hooked" reset -q --hard "$base"
+rm -f "$hooked/.git/info/attributes"
+
 printf '\0\1\2clean\n' >"$hooked/clean.bin"
 git -C "$hooked" add clean.bin
 git -C "$hooked" commit -q -m "clean binary" >/dev/null 2>&1
