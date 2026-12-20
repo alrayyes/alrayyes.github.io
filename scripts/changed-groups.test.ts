@@ -57,6 +57,7 @@ describe("changed-groups.sh", () => {
     "scripts/workflows.test.ts",
     "scripts/dependabot.test.ts",
     "scripts/gitleaks.sh",
+    "scripts/gitleaks-pre-push.sh",
     "scripts/gitleaks.test.ts",
     "docker/gitleaks/Dockerfile",
     "scripts/playwright-config.test.ts",

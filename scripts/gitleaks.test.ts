@@ -22,18 +22,22 @@ test("Dependabot watches the pin", () => {
   );
 });
 
+// The whole job, so nothing can be added that skips it, narrows it to some
+// files or swallows its exit code. test-secret-scan.sh runs these commands.
 test.each([
-  ["pre-commit", "--pre-commit --staged"],
-  ["pre-push", "--not --remotes"],
-])("%s scans with %s", (hook, flags) => {
+  [
+    "pre-commit",
+    {
+      name: "gitleaks",
+      run: "./scripts/gitleaks.sh git --pre-commit --staged --redact --verbose --no-banner .",
+    },
+  ],
+  ["pre-push", { name: "gitleaks", run: "./scripts/gitleaks-pre-push.sh {1}", use_stdin: true }],
+])("%s always runs the secret scan", (hook, expected) => {
   const hooks = Bun.YAML.parse(read("lefthook.yml")) as Record<
     string,
-    { jobs: { name: string; run: string; glob?: string }[] }
+    { jobs: { name: string }[] } & Record<string, unknown>
   >;
-  const job = hooks[hook]?.jobs.find((j) => j.name === "gitleaks");
-  expect(job?.run).toStartWith("./scripts/gitleaks.sh git ");
-  expect(job?.run).toContain(flags);
-  expect(job?.run).toContain("--redact");
-  // A secret can be in any file.
-  expect(job?.glob).toBeUndefined();
+  expect(hooks[hook]?.jobs.find((j) => j.name === "gitleaks")).toEqual(expected);
+  for (const key of ["skip", "only", "exclude_tags"]) expect(hooks[hook]?.[key]).toBeUndefined();
 });

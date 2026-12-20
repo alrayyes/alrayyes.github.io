@@ -2,10 +2,6 @@
 # here is pinned to an exact version, which is the whole reason this works —
 # a floating range drifts silently and there's nothing to raise a pull
 # request about.
-#
-# One pin Dependabot can't see, and which is updated by hand: the gitleaks
-# version in gitleaks.yml. It doesn't live anywhere Dependabot's ecosystems
-# look.
 version: 2
 
 updates:

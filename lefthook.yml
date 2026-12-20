@@ -78,7 +78,7 @@ pre-push:
         - "playwright.config.ts"
         - "CHANGELOG.md"
         - "LICENSE"
-        - "scripts/gitleaks.sh"
+        - "scripts/gitleaks*.sh"
         - "docker/gitleaks/**"
 
     - name: storybook
@@ -178,9 +178,10 @@ pre-push:
     - name: test-secret-scan
       run: ./scripts/test-secret-scan.sh
 
-    # The commits about to leave: what no remote has yet.
+    # The commits about to leave, read from the refs git hands the hook.
     - name: gitleaks
-      run: ./scripts/gitleaks.sh git --redact --verbose --no-banner --log-opts="HEAD --branches --tags --not --remotes --diff-merges=remerge" .
+      run: ./scripts/gitleaks-pre-push.sh {1}
+      use_stdin: true
 
     - name: sort-package-json
       run: bun run sort-package-json:check
