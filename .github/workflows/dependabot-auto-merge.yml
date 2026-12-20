@@ -4,18 +4,15 @@
 # other pull request waits for, then arm auto-merge the same way a human
 # would from the UI.
 #
-# pull_request, not pull_request_target: Dependabot's pull requests come
-# from a branch on this repo, never a fork, so there's no untrusted checkout
-# to guard against. GitHub grants the default GITHUB_TOKEN elevated
-# permissions for pull_request events actor'd by dependabot[bot]
-# specifically — pull_request_target would trade that away for nothing.
+# pull_request_target, not pull_request: a run Dependabot triggers with
+# pull_request can't read Actions secrets, and this needs RELEASE_TOKEN. It
+# runs main's copy of this file, so it must never check out or run anything
+# from the pull request.
 name: dependabot-auto-merge
 
-on: pull_request
+on: pull_request_target
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: dependabot-auto-merge-${{ github.event.pull_request.number }}
@@ -38,8 +35,11 @@ jobs:
       # for that gate itself, rather than polling it from inside the job.
       # Every update type: a SHA-pinned action bump reports no semver type,
       # and a major is covered by the same checks as anything else.
+      # RELEASE_TOKEN, not GITHUB_TOKEN: GitHub raises no push event for a
+      # merge GITHUB_TOKEN performs, so ci, release and advisory-scan would
+      # not run on main until their next schedule.
       - name: Enable auto-merge
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
