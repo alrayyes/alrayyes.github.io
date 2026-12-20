@@ -9,7 +9,7 @@ pre-commit:
   jobs:
     # Every file: a secret can be committed to any of them.
     - name: gitleaks
-      run: ./scripts/gitleaks.sh git --pre-commit --staged --redact --verbose --no-banner .
+      run: ./scripts/gitleaks-pre-commit.sh
 
     - name: biome
       glob: "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc,md,yml,yaml}"

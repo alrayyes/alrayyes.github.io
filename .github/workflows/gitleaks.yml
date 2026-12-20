@@ -29,7 +29,7 @@ jobs:
           fetch-depth: 0
       # Here, not in ci.yml: this job is never filtered out by what changed.
       - name: the secret scan reads a pull request's commits
-        run: ./scripts/test-secret-scan.sh && shellcheck scripts/test-secret-scan.sh scripts/fail-on-git-error.sh scripts/gitleaks.sh scripts/gitleaks-pre-push.sh
+        run: ./scripts/test-secret-scan.sh && shellcheck scripts/test-secret-scan.sh scripts/fail-on-git-error.sh scripts/gitleaks.sh scripts/gitleaks-dir.sh scripts/gitleaks-pre-commit.sh scripts/gitleaks-pre-push.sh
       # Scoped to branches and tags rather than every ref: GitHub keeps a
       # permanent refs/pull/<n>/head per pull request, which a rewritten
       # history would still leave pointing at pre-rewrite commits. HEAD, because
@@ -39,4 +39,4 @@ jobs:
       # leaves out. It writes temporary git objects, so the checkout has to stay
       # writable. An octopus merge gets no remerge diff, so it isn't read. The
       # image is the one docker/gitleaks pins, run by the script the hooks use.
-      - run: ./scripts/gitleaks.sh git --redact --no-banner --log-opts="HEAD --branches --tags --diff-merges=remerge" .
+      - run: ./scripts/gitleaks.sh git --redact --no-banner --log-opts="HEAD --branches --tags --diff-merges=remerge --text --no-textconv" .

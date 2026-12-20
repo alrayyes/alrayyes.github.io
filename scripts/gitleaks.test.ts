@@ -29,7 +29,7 @@ test.each([
     "pre-commit",
     {
       name: "gitleaks",
-      run: "./scripts/gitleaks.sh git --pre-commit --staged --redact --verbose --no-banner .",
+      run: "./scripts/gitleaks-pre-commit.sh",
     },
   ],
   [

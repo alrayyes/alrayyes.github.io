@@ -61,12 +61,7 @@ while read -r _ sha _; do
 done
 
 if [ -n "$tags" ]; then
-	config="$(git rev-parse --show-toplevel)/.gitleaks.toml"
-	set -- dir --redact --verbose --no-banner
-	if [ -f "$config" ]; then
-		set -- "$@" --config "$config"
-	fi
-	"$scripts/gitleaks.sh" "$@" "$tags"
+	"$scripts/gitleaks-dir.sh" "$tags"
 fi
 
 if [ -z "$shas" ]; then
@@ -81,4 +76,4 @@ fi
 # exec skips the trap, so the copies go first.
 [ -z "$tags" ] || rm -rf "$tags"
 exec "$scripts/gitleaks.sh" git --redact --verbose --no-banner \
-	--log-opts="${shas# } --not $remotes --diff-merges=remerge" .
+	--log-opts="${shas# } --not $remotes --diff-merges=remerge --text --no-textconv" .

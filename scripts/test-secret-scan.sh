@@ -78,9 +78,9 @@ echo "ok: the secret scan fails when git does"
 # secret made here so none is committed.
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 hook_run() {
-	sed -n "s|^ *run: \./\(scripts/$1 .*\)|$root/\1|p" "$root/lefthook.yml"
+	sed -n "s|^ *run: \./\(scripts/$1.*\)|$root/\1|p" "$root/lefthook.yml"
 }
-pre_commit=$(hook_run gitleaks.sh)
+pre_commit=$(hook_run gitleaks-pre-commit.sh)
 pre_push=$(hook_run gitleaks-pre-push.sh | sed 's/{1} {files}/origin/')
 if [ -z "$pre_commit" ] || [ -z "$pre_push" ]; then
 	echo "lefthook.yml: a gitleaks job is missing" >&2
@@ -206,3 +206,36 @@ tagged -a -m "$(secret)" hidden-tag
 tagged -a -m "clean" shown-tag
 git -C "$hooked" replace "$(git -C "$hooked" rev-parse hidden-tag)" "$(git -C "$hooked" rev-parse shown-tag)"
 refused "pushing a tag a replace ref hides" push_tag hidden-tag
+
+# git prints no content for a file marked -diff or holding a NUL byte, and
+# converted text for one with a textconv driver.
+git -C "$hooked" reset -q --hard "$base"
+git -C "$hooked" config diff.hide.textconv true
+ci_scan() {
+	(cd "$hooked" && "$root/scripts/gitleaks.sh" git --redact --verbose --no-banner --log-opts="$opts" .)
+}
+for how in '-diff' nul 'diff=hide'; do
+	case "$how" in
+	nul) { printf '\0\n' && secret; } >"$hooked/hidden" ;;
+	*)
+		secret >"$hooked/hidden"
+		echo "hidden $how" >"$hooked/.git/info/attributes"
+		;;
+	esac
+	git -C "$hooked" add hidden
+	refused "committing a secret git won't diff ($how)" git -C "$hooked" commit -q -m x
+	git -C "$hooked" commit -q --no-verify -m secret
+	refused "pushing a secret git won't diff ($how)" push "$(git -C "$hooked" rev-parse HEAD)"
+	refused "CI's scan of a secret git won't diff ($how)" ci_scan
+	git -C "$hooked" reset -q --hard "$base"
+	rm -f "$hooked/.git/info/attributes"
+done
+printf '\0\1\2clean\n' >"$hooked/clean.bin"
+git -C "$hooked" add clean.bin
+git -C "$hooked" commit -q -m "clean binary" >/dev/null 2>&1
+push "$(git -C "$hooked" rev-parse HEAD)" >/dev/null 2>&1
+if [ -n "$(find "$hooked/.git" -maxdepth 1 -name 'gitleaks-*')" ]; then
+	echo "a scan left its copies behind" >&2
+	exit 1
+fi
+echo "ok: a clean binary file commits and pushes"
