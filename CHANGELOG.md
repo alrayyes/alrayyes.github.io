@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.64.1](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.64.0...alrayyes.github.io-v0.64.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** update vulnerable transitive packages ([#433](https://github.com/alrayyes/alrayyes.github.io/issues/433)) ([6b3e670](https://github.com/alrayyes/alrayyes.github.io/commit/6b3e670f30e52a2eb0be9ee8dcdfd7da12f4aeac))
+
 ## [0.64.0](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.63.0...alrayyes.github.io-v0.64.0) (2026-12-18)
 
 
