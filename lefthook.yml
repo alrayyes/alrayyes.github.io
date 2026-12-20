@@ -7,6 +7,10 @@ output:
 
 pre-commit:
   jobs:
+    # Every file: a secret can be committed to any of them.
+    - name: gitleaks
+      run: ./scripts/gitleaks.sh git --pre-commit --staged --redact --verbose --no-banner .
+
     - name: biome
       glob: "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc,md,yml,yaml}"
       run: bunx biome check --write --no-errors-on-unmatched {staged_files}
@@ -74,6 +78,8 @@ pre-push:
         - "playwright.config.ts"
         - "CHANGELOG.md"
         - "LICENSE"
+        - "scripts/gitleaks.sh"
+        - "docker/gitleaks/**"
 
     - name: storybook
       run: bun run test:storybook
@@ -171,6 +177,10 @@ pre-push:
 
     - name: test-secret-scan
       run: ./scripts/test-secret-scan.sh
+
+    # The commits about to leave: what no remote has yet.
+    - name: gitleaks
+      run: ./scripts/gitleaks.sh git --redact --verbose --no-banner --log-opts="HEAD --branches --tags --not --remotes --diff-merges=remerge" .
 
     - name: sort-package-json
       run: bun run sort-package-json:check

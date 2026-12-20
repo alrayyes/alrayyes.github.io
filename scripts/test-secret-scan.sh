@@ -67,8 +67,36 @@ if [ "$status" -ne 3 ]; then
 	echo "fail-on-git-error.sh: the scan's own exit code was lost" >&2
 	exit 1
 fi
-if ! grep -Eq 'fail-on-git-error.sh (docker run|gitleaks git)' "$(dirname "$0")/../.github/workflows/gitleaks.yml"; then
-	echo ".github/workflows/gitleaks.yml: the scan doesn't run through fail-on-git-error.sh" >&2
+if ! grep -q 'fail-on-git-error.sh" docker run' "$(dirname "$0")/gitleaks.sh" ||
+	! grep -q './scripts/gitleaks.sh git ' "$(dirname "$0")/../.github/workflows/gitleaks.yml"; then
+	echo "the secret scan doesn't run through gitleaks.sh and fail-on-git-error.sh" >&2
 	exit 1
 fi
 echo "ok: the secret scan fails when git does"
+
+# The hooks' own commands, against a secret made here so none is committed.
+scan() {
+	(cd "$repo" && "$(cd "$(dirname "$script")" && pwd)/gitleaks.sh" git --redact --verbose --no-banner "$@" .)
+}
+script=$(cd "$(dirname "$0")" && pwd)/test-secret-scan.sh
+git -C "$repo" checkout -q --detach
+printf 'token = "%s%s"\n' ghp_ Z3kP9qLmX2vB7nR4tY8wC1dF6gH0jS5aUeIo >"$repo/secret"
+git -C "$repo" add secret
+if out=$(scan --pre-commit --staged 2>&1); then
+	echo "a staged secret passed the pre-commit scan" >&2
+	exit 1
+fi
+if ! echo "$out" | grep -q REDACTED || echo "$out" | grep -q Z3kP9qLm; then
+	echo "the finding isn't redacted, or the scan failed for another reason:" >&2
+	echo "$out" >&2
+	exit 1
+fi
+echo "ok: a staged secret fails the pre-commit scan, redacted"
+
+git -C "$repo" commit -q -m secret
+opts=$(sed -n 's/.*gitleaks.sh git .*--log-opts="\([^"]*\)".*/\1/p' "$(dirname "$script")/../lefthook.yml")
+if [ -z "$opts" ] || scan --log-opts="$opts" >/dev/null 2>&1; then
+	echo "lefthook.yml: the pre-push scan missed an unpushed secret" >&2
+	exit 1
+fi
+echo "ok: an unpushed secret fails the pre-push scan"
