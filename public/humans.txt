@@ -6,11 +6,12 @@ Contact: https://apis.ryankes.eu
 /* THANKS */
 Astro: https://astro.build
 Tailwind CSS: https://tailwindcss.com
+Starlight: https://starlight.astro.build
 
 /* SITE */
-Last update: 2026/10/03
+Last update: 2026/12/20
 Language: English
 Standards: HTML5, CSS3
-Components: Astro, Tailwind CSS
+Components: Astro, Starlight, Tailwind CSS
 Software: Bun, TypeScript
 Hosting: GitHub Pages

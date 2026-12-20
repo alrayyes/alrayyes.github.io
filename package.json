@@ -2,7 +2,7 @@
   "name": "alrayyes.github.io",
   "version": "0.65.0",
   "private": true,
-  "description": "A catalogue of the public HTTP APIs I maintain, and every SDK generated for each.",
+  "description": "A directory of my active public repos, with their APIs, SDKs, docs and published reports",
   "scripts": {
     "astro": "astro",
     "build": "astro build",
