@@ -1,6 +1,6 @@
 {
   "name": "alrayyes.github.io",
-  "version": "0.65.1",
+  "version": "0.65.2",
   "private": true,
   "description": "A directory of my active public repos, with their APIs, SDKs, docs and published reports",
   "scripts": {
