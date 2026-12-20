@@ -14,15 +14,21 @@ function workflow(name: string) {
 
 // Keyed on the pull request: under pull_request_target github.ref is the base
 // branch, which would let one pull request cancel another's run.
-test.each(["pr-title", "dependabot-auto-merge", "release-auto-merge"])(
-  "%s cancels the older run of the same pull request",
-  (name) => {
-    expect(workflow(name).concurrency).toEqual({
-      group: `${name}-\${{ github.event.pull_request.number }}`,
-      "cancel-in-progress": true,
-    });
-  },
-);
+const number = `\${{ github.event.pull_request.number }}`;
+// The release job's runs without the label are skipped, and a skipped run in the
+// same group would still cancel the one arming auto-merge.
+const labelled = `\${{ contains(github.event.pull_request.labels.*.name, 'autorelease: pending') }}`;
+
+test.each([
+  ["pr-title", `pr-title-${number}`],
+  ["dependabot-auto-merge", `dependabot-auto-merge-${number}`],
+  ["release-auto-merge", `release-auto-merge-${number}-${labelled}`],
+])("%s cancels the older run of the same pull request", (name, group) => {
+  expect(workflow(name).concurrency).toEqual({
+    group,
+    "cancel-in-progress": true,
+  });
+});
 
 // github.actor is whoever triggered the run, which another actor can arrange.
 // The author and the head repository belong to the pull request itself.
