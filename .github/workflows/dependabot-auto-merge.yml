@@ -1,6 +1,6 @@
 # Dependabot has no built-in `automerge: true` the way Renovate does — see
 # releases.md's "Dependency bots" section. This is that mechanism for a
-# GitHub-primary repo: gate on the actor, wait for the same checks every
+# GitHub-primary repo: gate on the pull request author and head repo, wait for the same checks every
 # other pull request waits for, then arm auto-merge the same way a human
 # would from the UI.
 #
@@ -22,7 +22,7 @@ env:
 
 jobs:
   auto-merge:
-    if: github.actor == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
