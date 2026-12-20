@@ -37,3 +37,8 @@ CHANGELOG.md
 # screenshots scripts/storybook-screenshots.ts takes of them.
 .storybook/rendered/
 docs/storybook/
+
+# The Vale image carries these styles, so a synced copy is never ours to commit.
+styles/Google/
+styles/proselint/
+styles/.synced
