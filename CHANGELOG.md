@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.65.5](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.65.4...alrayyes.github.io-v0.65.5) (2026-12-20)
+
+
+### Bug Fixes
+
+* **hooks:** scan files git won't diff ([#484](https://github.com/alrayyes/alrayyes.github.io/issues/484)) ([7c7beb6](https://github.com/alrayyes/alrayyes.github.io/commit/7c7beb630467a75ddcdea05e0e6ba52cff8c8f70))
+
 ## [0.65.4](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.65.3...alrayyes.github.io-v0.65.4) (2026-12-20)
 
 
