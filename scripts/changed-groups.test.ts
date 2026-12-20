@@ -56,6 +56,8 @@ describe("changed-groups.sh", () => {
     "scripts/hooks.test.ts",
     "scripts/workflows.test.ts",
     "scripts/dependabot.test.ts",
+    "scripts/playwright-config.test.ts",
+    "scripts/a-test-nobody-listed.test.ts",
     ".github/dependabot.yml",
     ".github/workflows/dependabot-auto-merge.yml",
     "lefthook.yml",

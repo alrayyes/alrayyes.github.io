@@ -13,6 +13,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
+  // A retry is a diagnostic: a test that needed one is named and fails.
+  failOnFlakyTests: !!process.env.CI,
   reporter: process.env.CI
     ? [
         ["list"],
@@ -25,6 +27,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "on-first-retry",
+    // Fixed, so a spec can't pass or fail by where it runs.
+    timezoneId: "UTC",
+    locale: "en-GB",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
