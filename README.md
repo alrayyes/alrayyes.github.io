@@ -79,6 +79,8 @@ undeclared id, or a group with no members, fails `bun run test:unit`.
 - **[bun](https://bun.sh) 1.3 or newer.** It's the package manager, the
   runner for every script below, and the [lefthook](https://lefthook.dev)
   that runs the git hooks.
+- **[Docker](https://docs.docker.com/get-docker/).** The prose checks, Vale and
+  `ltex-cli-plus`, run in containers.
 
 ## Everyday commands
 
@@ -119,7 +121,8 @@ The `build` and `deploy` jobs in `.github/workflows/ci.yml` build the site
 and deploy it to GitHub Pages on every push to `main`, served at the custom
 domain `apis.ryankes.eu` (`public/CNAME`, with a DNS `CNAME` record pointed
 at `alrayyes.github.io`). They need the `lint`, `audit`, `security`, `test`,
-`storybook` and `prose` jobs, so a red run on `main` deploys nothing. The
+`lighthouse`, `reports`, `storybook` and `prose` jobs, so a red run on `main`
+deploys nothing. The
 Actions tab's "Run workflow" button redeploys by hand, through the same
 gates, and so does a scheduled run every six hours. The reason for GitHub
 Pages over Cloudflare is in

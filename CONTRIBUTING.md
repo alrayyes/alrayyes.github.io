@@ -7,15 +7,14 @@ for whoever runs it.
 
 - **[bun](https://bun.sh) 1.3 or newer.** Runtime, test runner, package
   manager for the linter, and the [lefthook](https://lefthook.dev) that
-  runs the git hooks — bun is the only thing to install.
-- **[Vale](https://vale.sh)** needs nothing installed: `scripts/vale.sh` runs
-  it under docker from a
-  [container image](https://github.com/alrayyes/vale) that carries both style
-  packages. `.github/vale/Dockerfile` is the one place the image is pinned, and
-  Dependabot bumps it there.
-
-  `ltex-cli-plus` needs nothing installed: the hook fetches and caches it
-  on first use.
+  runs the git hooks.
+- **[Docker](https://docs.docker.com/get-docker/).** The hooks run both prose
+  checkers in containers, so a commit or push that touches Markdown fails
+  without it. [Vale](https://vale.sh) runs from
+  [an image](https://github.com/alrayyes/vale) that carries both style packages,
+  pinned in `.github/vale/Dockerfile`. `ltex-cli-plus` runs from the image
+  pinned in `.github/ltex/Dockerfile`, or straight from your `PATH` if you have
+  it. Dependabot watches both pins.
 
 One command installs the linter, the git hooks, and their dependencies:
 
