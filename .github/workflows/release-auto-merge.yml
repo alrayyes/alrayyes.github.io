@@ -19,6 +19,12 @@ permissions:
   contents: write
   pull-requests: write
 
+# The label is part of the group: a run without it is skipped, but would still
+# cancel the run arming auto-merge if the two shared one.
+concurrency:
+  group: "release-auto-merge-${{ github.event.pull_request.number }}-${{ contains(github.event.pull_request.labels.*.name, 'autorelease: pending') }}"
+  cancel-in-progress: true
+
 env:
   LEFTHOOK: "0"
 
