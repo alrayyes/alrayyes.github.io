@@ -39,3 +39,29 @@ test("dependabot auto-merge is gated on the pull request's author and head repos
       "github.event.pull_request.head.repo.full_name == github.repository",
   );
 });
+
+// A merge armed with GITHUB_TOKEN raises no push event, so nothing on main
+// runs. pull_request_target gives Dependabot's run the secret, and runs main's
+// copy of the workflow, so it must never check out the pull request.
+test("dependabot auto-merge arms with a token that triggers the push pipelines", () => {
+  const { on, permissions, jobs } = workflow("dependabot-auto-merge") as unknown as {
+    on: unknown;
+    permissions: unknown;
+    jobs: Record<string, { steps: unknown[] }>;
+  };
+  expect(on).toBe("pull_request_target");
+  expect(permissions).toEqual({});
+  // The whole job list and step: another job, or anything added to `run`,
+  // could check out and execute the pull request with the token.
+  expect(Object.keys(jobs)).toEqual(["auto-merge"]);
+  expect(jobs["auto-merge"]?.steps).toEqual([
+    {
+      name: "Enable auto-merge",
+      run: 'gh pr merge --auto --squash "$PR_URL"',
+      env: {
+        PR_URL: `\${{ github.event.pull_request.html_url }}`,
+        GH_TOKEN: `\${{ secrets.RELEASE_TOKEN }}`,
+      },
+    },
+  ]);
+});
