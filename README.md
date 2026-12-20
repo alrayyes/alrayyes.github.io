@@ -236,7 +236,7 @@ reports. There is no separate overview: `/reports/` redirects there, and
 `/reports/<repo>/` redirects to the repo's row.
 
 A repo gets a page at `/reports/<repo>/lighthouse/` when it publishes
-Lighthouse reports for more than one audited page, and one at
+Lighthouse reports, unless the build knows it audits only one page, and one at
 `/reports/<repo>/tests/` when it publishes several JUnit files and no HTML
 test report of its own. Otherwise its row links the report directly.
 

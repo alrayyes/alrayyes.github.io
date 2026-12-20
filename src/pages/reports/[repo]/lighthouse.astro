@@ -15,9 +15,9 @@ import { cellColour, pageLink, scoreBadge } from "../../../lib/reportClasses";
 import { bandLabel, scoreBand } from "../../../lib/reportDirectory";
 import type { RepoSection } from "../../../lib/reportsIndex";
 import { reportSections } from "../../../lib/reportsIndex";
-// One page per repo that publishes Lighthouse for more than one page, at
-// /reports/<repo>/lighthouse/. A repo with one audited page has no table to
-// show, so the front page links its report directly. The server
+// One page per repo that publishes Lighthouse, at /reports/<repo>/lighthouse/.
+// A repo the build knows audits only one page has no table to show, so the
+// front page links its report directly. The server
 // renders the links the catalogue holds, which is all a visitor without
 // JavaScript gets. The script then reads the repo's own directory from the same
 // origin and replaces those links with rows that say what each report found.

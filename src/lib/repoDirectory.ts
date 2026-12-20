@@ -121,7 +121,7 @@ function sdkParents(apis: Api[]): Map<string, string> {
 const byName = (a: { name: string }, b: { name: string }) =>
   a.name.localeCompare(b.name, "en", { sensitivity: "base" });
 
-// An API or SDK with no reports has no section in the reports index, but the
+// An API or SDK with no reports has no report section, but the
 // front page lists every repo, so it still gets a row.
 function unreportedCatalogue(
   apis: Api[],

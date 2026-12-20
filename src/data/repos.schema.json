@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://apis.ryankes.eu/schema/repos.schema.json",
   "title": "Other repos that publish reports",
-  "description": "Repos that publish test, coverage or Lighthouse reports but aren't APIs, so they have no card in the catalogue. Listed on the Reports page.",
+  "description": "Repos that publish test, coverage or Lighthouse reports but aren't APIs, so they have no card in the catalogue. Their report links sit in their rows on the front page.",
   "type": "object",
   "required": ["groups", "repos"],
   "additionalProperties": false,

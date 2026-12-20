@@ -602,6 +602,12 @@ test("an old /reports/ URL lands on the front page", async ({ page }) => {
   await expect(page).toHaveURL(/:\d+\/$/);
 });
 
+test("the sitemap no longer lists the /reports/ page", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  expect(sitemap).toContain("<loc>https://apis.ryankes.eu/</loc>");
+  expect(sitemap).not.toContain("<loc>https://apis.ryankes.eu/reports/</loc>");
+});
+
 test("every report page in the sitemap, redirects aside, is linked from the front page", async ({
   page,
   request,
