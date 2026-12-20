@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.65.2](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.65.1...alrayyes.github.io-v0.65.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **site:** drop the dead-end 404 link ([#468](https://github.com/alrayyes/alrayyes.github.io/issues/468)) ([5977f75](https://github.com/alrayyes/alrayyes.github.io/commit/5977f75e8895f60475dd92432e4d02b0e91f60ad))
+
 ## [0.65.1](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.65.0...alrayyes.github.io-v0.65.1) (2026-12-20)
 
 
