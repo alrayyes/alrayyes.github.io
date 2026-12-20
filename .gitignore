@@ -42,3 +42,6 @@ docs/storybook/
 styles/Google/
 styles/proselint/
 styles/.synced
+
+# scripts/biome.test.ts's bad snippets; lint skips what git ignores.
+scripts/.probe-*/

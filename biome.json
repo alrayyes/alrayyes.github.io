@@ -19,10 +19,28 @@
     "rules": {
       "preset": "recommended",
       "suspicious": {
-        "useBaseline": "warn"
+        "useBaseline": "warn",
+        "noSkippedTests": "error",
+        "noExportsInTest": "error"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": { "maxAllowedComplexity": 15 }
+        }
       }
     }
   },
+  "overrides": [
+    {
+      "includes": [
+        "scripts/storybook-screenshots.ts",
+        "src/lib/repoGroups.ts",
+        "src/scripts/repoReports.ts"
+      ],
+      "linter": { "rules": { "complexity": { "noExcessiveCognitiveComplexity": "off" } } }
+    }
+  ],
   "javascript": {
     "formatter": {
       "quoteStyle": "double"
