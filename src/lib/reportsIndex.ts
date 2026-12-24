@@ -8,7 +8,7 @@ import type { CoverageTool, Reports } from "./reportLinks";
 // A repo's JUnit file URLs by repo name, as scripts/tests-repos.ts found them.
 export type JunitFiles = Record<string, string[]>;
 
-export type ReportGroup = "Tests" | "Coverage" | "Lighthouse";
+type ReportGroup = "Tests" | "Coverage" | "Lighthouse";
 
 export interface ReportFile {
   group: ReportGroup;

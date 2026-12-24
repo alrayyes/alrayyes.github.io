@@ -41,7 +41,7 @@ export function testReport(
   return folder && junit === 1 ? report(folder.href) : undefined;
 }
 
-export interface RawFormat {
+interface RawFormat {
   what: string;
   name: string;
   href: string;

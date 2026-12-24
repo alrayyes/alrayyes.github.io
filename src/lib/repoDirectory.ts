@@ -24,8 +24,6 @@ export type CiFilter = (typeof CI_FILTERS)[number];
 // the data.
 export const ANY_LICENCE = "Any";
 
-export type { RawFile };
-
 export interface DirectoryRow {
   name: string;
   kind: RepoKind;
@@ -280,7 +278,7 @@ export interface DirectorySection {
   rows: DirectoryRow[];
 }
 
-export const OTHER_TITLE = "Everything else";
+const OTHER_TITLE = "Everything else";
 
 // The id of a group's heading, which the card and the jump nav both use.
 export const groupId = (section: Pick<DirectorySection, "type" | "title">): string =>
