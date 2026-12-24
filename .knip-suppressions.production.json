@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "suppressions": {
+    "package.json": {
+      "dependencies": {
+        "@astrojs/sitemap": {},
+        "@codecov/astro-plugin": {},
+        "@tailwindcss/vite": {}
+      }
+    },
+    "src/lib/docsPages.ts": {
+      "exports": {
+        "slugOf": {},
+        "splitFrontmatter": {}
+      }
+    },
+    "src/lib/repoGroups.ts": {
+      "exports": {
+        "groupProblems": {}
+      }
+    },
+    "src/lib/reportLinks.ts": {
+      "exports": {
+        "reportLinks": {}
+      },
+      "types": {
+        "ReportLink": {}
+      }
+    },
+    "src/lib/reportsIndex.ts": {
+      "exports": {
+        "catalogueRepos": {},
+        "lighthousePages": {},
+        "reportFiles": {},
+        "siteSection": {}
+      }
+    }
+  }
+}

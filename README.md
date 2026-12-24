@@ -104,6 +104,8 @@ bun run lint:md
 bun run lint:prose            # vale
 bun run lint:mechanics        # ltex-cli-plus
 bun run lint:tailwind         # oxlint, shadcn/lint's Tailwind rules
+bun run knip                  # unused files, exports and dependencies
+bun run knip:production       # code only tests reach, report only
 ```
 
 ## Component catalogue

@@ -10,6 +10,7 @@
       "Cobertura",
       "Codecov",
       "commitlint",
+      "Knip",
       "Dependabot",
       "forge-dashboard",
       "hush-hush",
