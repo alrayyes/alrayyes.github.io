@@ -62,7 +62,7 @@ export const sdkNode = row({
   badges: badges.slice(0, 2),
 });
 
-export const sdkGo = row({
+const sdkGo = row({
   name: "example-api-sdk-go",
   kind: "SDK",
   repo: "https://github.com/alrayyes/example-api-sdk-go",

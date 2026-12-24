@@ -5,7 +5,7 @@
 import type { Reports } from "../lib/reportLinks";
 import catalogue from "./apis.json";
 
-export type BadgeKind = "ci" | "coverage" | "release" | "license" | "deployment" | "other";
+type BadgeKind = "ci" | "coverage" | "release" | "license" | "deployment" | "other";
 
 // A badge from the repo's README, described by the `badge` definition in
 // apis.schema.json.
@@ -16,7 +16,7 @@ export interface Badge {
   href: string;
 }
 
-export interface Sdk {
+interface Sdk {
   language: string;
   repo: string;
   docs?: string;

@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "entry": [
+    "scripts/{assemble-reports,assemble-storybook,ci-status,coverage-repos,docs-pull,lighthouse-average,lighthouse-insights,lighthouse-pages,lighthouse-repos,render-stories,tests-repos}.ts!",
+    "src/**/*.fixtures.ts"
+  ],
+  "project": [
+    "**/*.{astro,js,jsx,mjs,cjs,ts,tsx,mts,cts,css,mdx}!",
+    "!**/*.fixtures.ts!",
+    "!.storybook/**!",
+    "!scripts/storybook-*.ts!",
+    "!tests/**!",
+    "!playwright.config.ts!"
+  ],
+  "ignoreDependencies": ["lighthouse"]
+}

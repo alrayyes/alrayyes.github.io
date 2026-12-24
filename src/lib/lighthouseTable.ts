@@ -12,13 +12,13 @@ const CATEGORIES = [
   ["seo", "SEO"],
 ] as const;
 
-export interface Cell {
+interface Cell {
   score: number | null;
   band?: ScoreBand;
   word?: string;
 }
 
-export interface TableRow {
+interface TableRow {
   page: string;
   html: string;
   json: string;

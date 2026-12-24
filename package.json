@@ -10,6 +10,8 @@
     "dev": "astro dev",
     "format": "biome check --write .",
     "format:check": "biome format . && prettier --check \"**/*.astro\"",
+    "knip": "knip",
+    "knip:production": "knip --production --no-exit-code",
     "lighthouse": "./scripts/lighthouse.sh",
     "lint": "biome check .",
     "lint:md": "markdownlint-cli2",
@@ -40,6 +42,7 @@
     "vite": "$vite"
   },
   "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
     "@astrojs/starlight": "0.43.3",
     "@codecov/astro-plugin": "2.0.1",
     "@fontsource-variable/inter": "5.3.2",
@@ -59,6 +62,7 @@
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "bun-types": "1.4.5",
+    "knip": "6.58.0",
     "lefthook": "2.3.2",
     "lighthouse": "13.8.0",
     "linkedom": "0.18.15",

@@ -23,12 +23,12 @@ while IFS= read -r file; do
   # test job is what runs that test. So do the scripts the test job runs to
   # assemble the published reports.
   case "$file" in
-    scripts/changed-groups.* | scripts/*.test.ts | scripts/assemble-reports.* | scripts/lighthouse.* | scripts/lighthouse-shard.* | \
+    scripts/*.ts | scripts/changed-groups.* | scripts/assemble-reports.* | scripts/lighthouse.* | scripts/lighthouse-shard.* | \
       scripts/assemble-storybook.* | scripts/render-stories.* | scripts/story-exports.* | \
       scripts/storybook-* | .storybook/* | lefthook.yml | \
       .github/workflows/* | .github/dependabot.yml | \
       src/* | public/* | tests/* | astro.config.mjs | tsconfig.json | package.json | bun.lock | \
-      biome.json | .oxlintrc.json | playwright.config.ts | CHANGELOG.md | CLAUDE.md | LICENSE | release-please-config.json | \
+      biome.json | .oxlintrc.json | knip.json | .knip-suppressions.production.json | playwright.config.ts | CHANGELOG.md | CLAUDE.md | LICENSE | release-please-config.json | \
       scripts/gitleaks*.sh | docker/*)
       site=true
       ;;

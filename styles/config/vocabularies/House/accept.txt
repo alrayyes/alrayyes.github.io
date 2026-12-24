@@ -12,6 +12,7 @@ commitlint
 Dependabot
 forge-dashboard
 GitHub
+Knip
 hush-hush
 JUnit
 lefthook

@@ -75,6 +75,8 @@ pre-push:
         - "bun.lock"
         - "biome.json"
         - ".oxlintrc.json"
+        - "knip.json"
+        - ".knip-suppressions.production.json"
         - "playwright.config.ts"
         - "CHANGELOG.md"
         - "CLAUDE.md"
@@ -113,6 +115,8 @@ pre-push:
         - "bun.lock"
         - "biome.json"
         - ".oxlintrc.json"
+        - "knip.json"
+        - ".knip-suppressions.production.json"
         - "playwright.config.ts"
         - "CHANGELOG.md"
         - "LICENSE"
@@ -135,6 +139,8 @@ pre-push:
         - "bun.lock"
         - "biome.json"
         - ".oxlintrc.json"
+        - "knip.json"
+        - ".knip-suppressions.production.json"
         - "playwright.config.ts"
         - "CHANGELOG.md"
         - "LICENSE"
@@ -157,9 +163,16 @@ pre-push:
         - "bun.lock"
         - "biome.json"
         - ".oxlintrc.json"
+        - "knip.json"
+        - ".knip-suppressions.production.json"
         - "playwright.config.ts"
         - "CHANGELOG.md"
         - "LICENSE"
+
+    # Unused files, exports and dependencies. `knip --production` is
+    # report-only, so it runs in CI and not here.
+    - name: knip
+      run: bun run knip
 
     - name: prettier
       run: bun run format:check

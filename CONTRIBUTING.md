@@ -94,6 +94,19 @@ When a job starts reading a new kind of file, add it to the script and a
 case to `scripts/changed-groups.test.ts`. The pre-push globs in
 `lefthook.yml` mirror the same groups.
 
+## Dead code
+
+[Knip](https://knip.dev) runs twice. `bun run knip` fails on an unused file,
+export or dependency, in the pre-push hook and in CI. `bun run knip:production`
+leaves the tests out, so it also lists code that only a test reaches. It runs
+in CI only and never fails on a finding. Read a finding before you delete
+anything: an export a test imports may still be used inside its own file.
+
+The findings that were there when the check arrived are listed in
+`.knip-suppressions.production.json`. Don't add to it. In `knip.json`, a
+trailing `!` marks what counts as production, and `entry` names the scripts CI
+runs.
+
 ## Commit messages
 
 [Conventional Commits](https://www.conventionalcommits.org/), enforced by
