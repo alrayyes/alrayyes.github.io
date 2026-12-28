@@ -15,12 +15,15 @@ function workflow(name: string) {
 // Keyed on the pull request: under pull_request_target github.ref is the base
 // branch, which would let one pull request cancel another's run.
 const number = `\${{ github.event.pull_request.number }}`;
+// A late `edited` event carries the old head, and would cancel the new head's
+// run unless the group names it.
+const head = `\${{ github.event.pull_request.head.sha }}`;
 // The release job's runs without the label are skipped, and a skipped run in the
 // same group would still cancel the one arming auto-merge.
 const labelled = `\${{ contains(github.event.pull_request.labels.*.name, 'autorelease: pending') }}`;
 
 test.each([
-  ["pr-title", `pr-title-${number}`],
+  ["pr-title", `pr-title-${number}-${head}`],
   ["dependabot-auto-merge", `dependabot-auto-merge-${number}`],
   ["release-auto-merge", `release-auto-merge-${number}-${labelled}`],
 ])("%s cancels the older run of the same pull request", (name, group) => {
