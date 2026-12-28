@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.65.6](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.65.5...alrayyes.github.io-v0.65.6) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** bump the bun-dependencies group with 11 updates ([#489](https://github.com/alrayyes/alrayyes.github.io/issues/489)) ([4530bfa](https://github.com/alrayyes/alrayyes.github.io/commit/4530bfa4ef42694a7fca219ed6149611fa9d47c9))
+
 ## [0.65.5](https://github.com/alrayyes/alrayyes.github.io/compare/alrayyes.github.io-v0.65.4...alrayyes.github.io-v0.65.5) (2026-12-20)
 
 
